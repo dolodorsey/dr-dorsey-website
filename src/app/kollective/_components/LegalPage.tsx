@@ -36,7 +36,7 @@ export default function LegalPage({ eyebrow, title, intro, children }: LegalPage
 
       <footer className={styles.footer}>
         <p>The Kollective</p>
-        <p>SMS messaging program legal sender: The Inner Circle LLC</p>
+        <p>SMS messaging program legal sender: Washington Parq LLC</p>
         <a href="mailto:thekollectivehospitality@gmail.com">thekollectivehospitality@gmail.com</a>
       </footer>
     </main>

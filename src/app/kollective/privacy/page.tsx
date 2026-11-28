@@ -3,7 +3,7 @@ import LegalPage from '../_components/LegalPage';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | The Kollective',
-  description: 'Privacy practices for The Kollective, including the SMS program legally sent by The Inner Circle LLC.',
+  description: 'Privacy practices for The Kollective, including the SMS program sent by Washington Parq LLC.',
 };
 
 export default function PrivacyPage() {
@@ -11,11 +11,11 @@ export default function PrivacyPage() {
     <LegalPage
       eyebrow="Privacy"
       title="Privacy Policy"
-      intro="This policy explains what information is collected through The Kollective websites, forms, services, email, and text-message programs, how it is used, and the choices available to you. For the SMS messaging program described on this site, The Inner Circle LLC is the legal sender."
+      intro="This policy explains what information is collected through The Kollective websites, forms, services, email, and text-message programs, how it is used, and the choices available to you. For the SMS messaging program described on this site, Washington Parq LLC (registered brand: Washington Parq) is the legal sender."
     >
       <section>
         <h2>SMS program identity</h2>
-        <p><strong>The Inner Circle LLC is the legal sender for The Kollective SMS messaging program available through thekollectivehospitality.com.</strong> The messaging program may be supported operationally by service providers that process communications on our behalf, but consent remains specific to this messaging program.</p>
+        <p><strong>Washington Parq LLC (registered brand: Washington Parq), 2811 Washington Ave, Houston, TX 77007, is the legal sender for The Kollective SMS messaging program available through thekollectivehospitality.com.</strong> Every message identifies the specific Kollective brand sending it. The messaging program may be supported operationally by service providers that process communications on our behalf, but consent remains specific to this messaging program.</p>
       </section>
 
       <section>
@@ -38,7 +38,8 @@ export default function PrivacyPage() {
 
       <section>
         <h2>SMS and mobile information</h2>
-        <p>When you provide a mobile number and expressly opt in, The Inner Circle LLC may use it to send the categories of messages described at the point of consent for The Kollective messaging program. Message frequency varies. Message and data rates may apply. You may reply STOP to opt out or HELP for help.</p>
+        <p>When you provide a mobile number and expressly opt in, Washington Parq LLC may use it to send the categories of messages described at the point of consent for The Kollective messaging program. Message frequency varies. Message and data rates may apply. You may reply STOP to opt out or HELP for help.</p>
+        <p><strong>We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.</strong></p>
         <p><strong>We do not sell, rent, or share mobile opt-in information, telephone numbers, or SMS consent with third parties or affiliates for their own marketing or promotional purposes.</strong> We may disclose information to service providers that process communications for us, but only as needed to provide those services and subject to appropriate restrictions.</p>
       </section>
 

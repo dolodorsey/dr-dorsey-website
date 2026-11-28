@@ -3,7 +3,7 @@ import LegalPage from '../_components/LegalPage';
 
 export const metadata: Metadata = {
   title: 'Terms of Service | The Kollective',
-  description: 'Terms governing The Kollective website, services, and SMS messaging program legally sent by The Inner Circle LLC.',
+  description: 'Terms governing The Kollective website, services, and SMS messaging program sent by Washington Parq LLC.',
 };
 
 export default function TermsPage() {
@@ -11,7 +11,7 @@ export default function TermsPage() {
     <LegalPage
       eyebrow="Legal"
       title="Terms of Service"
-      intro="These terms govern your use of The Kollective websites, forms, communications, events, booking requests, and related services. The SMS messaging program described below is legally sent by The Inner Circle LLC."
+      intro="These terms govern your use of The Kollective websites, forms, communications, events, booking requests, and related services. The SMS messaging program described below is sent by Washington Parq LLC (registered brand: Washington Parq)."
     >
       <section>
         <h2>Using our services</h2>
@@ -25,10 +25,10 @@ export default function TermsPage() {
 
       <section>
         <h2>SMS messaging terms</h2>
-        <p><strong>Legal SMS sender: The Inner Circle LLC. Messaging program: The Kollective.</strong></p>
-        <p>If you expressly opt in, The Inner Circle LLC may send recurring informational and marketing text messages for The Kollective messaging program about inquiries, bookings, services, events, customer care, updates, promotions, special offers, and related opportunities. Message frequency varies. Message and data rates may apply. Consent is not a condition of purchase.</p>
+        <p><strong>Legal SMS sender: Washington Parq LLC (registered brand: Washington Parq), 2811 Washington Ave, Houston, TX 77007. Messaging program: The Kollective.</strong></p>
+        <p>If you expressly opt in, Washington Parq LLC may send recurring informational and marketing text messages for The Kollective messaging program about inquiries, bookings, services, events, customer care, updates, promotions, special offers, and related opportunities. Message frequency varies. Message and data rates may apply. Consent is not a condition of purchase.</p>
         <p>Reply STOP to cancel. After a STOP request, you may receive one final confirmation message. Reply HELP for help or email <a href="mailto:thekollectivehospitality@gmail.com">thekollectivehospitality@gmail.com</a>. Carriers are not liable for delayed or undelivered messages. Your mobile carrier&apos;s terms also apply.</p>
-        <p>SMS consent applies only to the messaging program and disclosures presented when you opt in. Mobile opt-in information and SMS consent are not sold, rented, or shared with third parties or affiliates for their own marketing or promotional purposes.</p>
+        <p>SMS consent applies only to the messaging program and disclosures presented when you opt in. We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes. Mobile opt-in information and SMS consent are not sold, rented, or shared with third parties or affiliates for their own marketing or promotional purposes.</p>
       </section>
 
       <section>

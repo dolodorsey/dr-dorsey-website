@@ -5,7 +5,7 @@ import SmsOptInForm from './SmsOptInForm';
 
 export const metadata: Metadata = {
   title: 'SMS Consent | The Kollective',
-  description: 'SMS consent for The Kollective messaging program, legally sent by The Inner Circle LLC.',
+  description: 'SMS consent for The Kollective messaging program, legally sent by Washington Parq LLC.',
 };
 
 export default function SmsConsentPage() {
@@ -13,12 +13,12 @@ export default function SmsConsentPage() {
     <LegalPage
       eyebrow="Messaging"
       title="SMS Consent"
-      intro="The Inner Circle LLC is the legal sender for The Kollective SMS messaging program on this site. Text messaging is optional and begins only after a person provides a mobile number and gives clear, documented consent."
+      intro="Washington Parq LLC is the legal sender for The Kollective SMS messaging program on this site. Text messaging is optional and begins only after a person provides a mobile number and gives clear, documented consent."
     >
       <section>
         <h2>Messaging identity</h2>
         <div className={styles.notice}>
-          <p><strong>Legal SMS sender: The Inner Circle LLC</strong></p>
+          <p><strong>Legal SMS sender: Washington Parq LLC</strong></p>
           <p><strong>Messaging program: The Kollective</strong></p>
           <p>Website: thekollectivehospitality.com</p>
         </div>
@@ -26,13 +26,13 @@ export default function SmsConsentPage() {
 
       <section>
         <h2>What you may receive</h2>
-        <p>Depending on the request you make, messages may include inquiry follow-up, booking or scheduling information, customer support, service updates, event information, promotions, special offers, and other marketing or informational communications from The Inner Circle LLC for The Kollective messaging program.</p>
+        <p>Depending on the request you make, messages may include inquiry follow-up, booking or scheduling information, customer support, service updates, event information, promotions, special offers, and other marketing or informational communications from Washington Parq LLC for The Kollective messaging program.</p>
       </section>
 
       <section>
         <h2>Required consent disclosure</h2>
         <div className={styles.notice}>
-          <p><strong>By checking the SMS consent box, you agree to receive recurring informational and marketing text messages from The Inner Circle LLC, the legal sender for The Kollective messaging program, at the mobile number provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out and HELP for help. Consent is not a condition of purchase. Review our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Service</a>.</strong></p>
+          <p><strong>By checking the SMS consent box, you agree to receive recurring informational and marketing text messages from Washington Parq LLC, the legal sender for The Kollective messaging program, at the mobile number provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out and HELP for help. Consent is not a condition of purchase. Review our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Service</a>.</strong></p>
         </div>
       </section>
 
@@ -47,7 +47,7 @@ export default function SmsConsentPage() {
 
       <section>
         <h2>Opt in to SMS</h2>
-        <p>Use this dedicated form only if you want text messages from The Inner Circle LLC for The Kollective messaging program. The consent checkbox is never pre-selected.</p>
+        <p>Use this dedicated form only if you want text messages from Washington Parq LLC for The Kollective messaging program. The consent checkbox is never pre-selected.</p>
         <SmsOptInForm />
       </section>
 
