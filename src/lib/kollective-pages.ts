@@ -237,7 +237,7 @@ export const kollectivePages: Record<string, KollectivePage> = {
     facts: [['Reserve', 'Events, tables, and celebrations'], ['Build', 'Partnerships, vendors, and careers'], ['Protect', 'NDA and private enterprise review']],
     sections: [
       { title: 'Public and commercial access', body: ['Choose the lane that most closely matches the request.'], links: [['Reserve / RSVP', 'https://111atl.com/#forms'], ['Partner / Sponsor', 'https://doctordorsey.com/forms/sponsor'], ['Careers', 'https://doctordorsey.com/forms/hiring_inquiry'], ['Vendor network', 'https://doctordorsey.com/forms/vendor'], ['Media', 'https://doctordorsey.com/forms/media'], ['General inquiry', 'https://doctordorsey.com/forms/inquiry']] },
-      { title: 'Founder and protected access', body: ['Private strategy, speaking, book orders, and NDA requests are handled through dedicated routes.'], links: [['Private strategy', 'https://doctordorsey.com/forms/consultation'], ['Speaking', 'https://doctordorsey.com/forms/speaking'], ['Bulk books', 'https://doctordorsey.com/forms/bulk_orders'], ['Request NDA', 'https://doctordorsey.com/forms/nda']] },
+      { title: 'Founder and protected access', body: ['Private strategy, speaking, book orders, and NDA requests are handled through dedicated routes.'], links: [['Private strategy', '/consult'], ['Speaking', 'https://doctordorsey.com/forms/speaking'], ['Bulk books', 'https://doctordorsey.com/forms/bulk_orders'], ['Request NDA', 'https://doctordorsey.com/forms/nda']] },
     ],
   },
   events: {
@@ -301,7 +301,7 @@ export const kollectivePages: Record<string, KollectivePage> = {
     intro: 'Reserve, RSVP, buy, apply, partner, request service, enter a platform, or begin a protected enterprise conversation.',
     facts: [['EXPERIENCE', 'Events, tables, and culture'], ['ENTERPRISE', 'Partners, vendors, careers, and services'], ['FOUNDER', 'Strategy, speaking, and Hakuna Matata']],
     sections: [
-      { title: 'Choose the move', body: ['Use the shortest verified route to the action you need.'], links: [['Experience Atlanta', 'https://111atl.com'], ['Shop', '/store'], ['Partner', 'https://doctordorsey.com/forms/sponsor'], ['Careers', 'https://doctordorsey.com/forms/hiring_inquiry'], ['Private strategy', 'https://doctordorsey.com/forms/consultation'], ['Enterprise inquiry', 'https://doctordorsey.com/forms/inquiry']] },
+      { title: 'Choose the move', body: ['Use the shortest verified route to the action you need.'], links: [['Experience Atlanta', 'https://111atl.com'], ['Shop', '/store'], ['Partner', 'https://doctordorsey.com/forms/sponsor'], ['Careers', 'https://doctordorsey.com/forms/hiring_inquiry'], ['Private strategy', '/consult'], ['Enterprise inquiry', 'https://doctordorsey.com/forms/inquiry']] },
     ],
   },
 };

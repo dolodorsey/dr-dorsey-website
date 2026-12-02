@@ -1,0 +1,86 @@
+/* Consultation request form. Two themes: Dr. Dorsey (warm gold, serif) and The Kollective (bright gold, sans). */
+.form,
+.done {
+  --c-gold: #c8a35a;
+  --c-gold2: #e2c98d;
+  --c-bg: #0d0a07;
+  --c-field: #120f0b;
+  --c-line: #ffffff1f;
+  --c-ink: #f5efe5;
+  --c-mute: #ffffff99;
+  --c-head: Georgia, 'Cormorant Garamond', serif;
+  --c-body: 'DM Sans', Arial, sans-serif;
+  color: var(--c-ink);
+  font-family: var(--c-body);
+}
+.form[data-theme='kollective'],
+.done[data-theme='kollective'] {
+  --c-gold: #d8b04c;
+  --c-gold2: #f3d67d;
+  --c-bg: #080808;
+  --c-field: #0c0c0c;
+  --c-head: Manrope, Inter, Arial, sans-serif;
+  --c-body: Inter, Arial, sans-serif;
+}
+
+.form { display: grid; gap: 22px; }
+.form fieldset { margin: 0; padding: clamp(20px, 3vw, 30px); border: 1px solid var(--c-line); background: var(--c-bg); display: grid; gap: 16px; min-width: 0; }
+.form legend { float: left; width: 100%; padding: 0; margin: 0 0 4px; font: 400 clamp(26px, 3vw, 34px)/1 var(--c-head); letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 12px; }
+.form[data-theme='kollective'] legend { font-weight: 800; letter-spacing: -0.04em; }
+.form legend span { font: 700 11px/1 var(--c-body); letter-spacing: 0.18em; color: var(--c-gold); }
+.form legend + * { clear: both; }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: grid; gap: 8px; min-width: 0; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-ink); margin: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.label i { color: var(--c-gold); font-style: normal; }
+.label small { font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--c-mute); }
+
+.form input:not([type='radio']):not([type='checkbox']),
+.form textarea,
+.form select {
+  width: 100%; box-sizing: border-box; background: var(--c-field); color: var(--c-ink); border: 1px solid #ffffff2e; border-radius: 0;
+  padding: 14px 14px; font: 16px/1.45 var(--c-body); outline: none; appearance: none; -webkit-appearance: none;
+}
+.form select { background-image: linear-gradient(45deg, transparent 50%, var(--c-gold) 50%), linear-gradient(135deg, var(--c-gold) 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+.form textarea { resize: vertical; min-height: 84px; }
+.form input:focus, .form textarea:focus, .form select:focus { border-color: var(--c-gold); box-shadow: 0 0 0 1px var(--c-gold); }
+.form input::placeholder, .form textarea::placeholder { color: #ffffff55; }
+
+.sessions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.session { position: relative; display: grid; gap: 6px; padding: 16px 16px 16px 44px; border: 1px solid #ffffff26; cursor: pointer; background: var(--c-field); transition: border-color 0.2s, background 0.2s; }
+.session input { position: absolute; left: 16px; top: 19px; width: 16px; height: 16px; margin: 0; accent-color: var(--c-gold); }
+.session b { font: 400 22px/1.1 var(--c-head); }
+.form[data-theme='kollective'] .session b { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+.session em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-gold); }
+.session small { font-size: 14px; line-height: 1.5; color: var(--c-mute); }
+.session.on { border-color: var(--c-gold); background: color-mix(in srgb, var(--c-gold) 9%, var(--c-field)); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip, .chipOn { font: 600 14px/1.2 var(--c-body); padding: 11px 15px; border: 1px solid #ffffff33; background: transparent; color: var(--c-ink); cursor: pointer; border-radius: 999px; }
+.chipOn { background: var(--c-gold); color: #0b0906; border-color: var(--c-gold); }
+
+.tick { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--c-ink); cursor: pointer; }
+.tick input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--c-gold); }
+.tick i { color: var(--c-gold); font-style: normal; }
+
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.error { margin: 0; padding: 12px 14px; border: 1px solid #ef444466; background: #ef44441a; color: #fecaca; font-size: 15px; }
+.submit { width: 100%; padding: 19px 24px; border: 0; background: var(--c-gold); color: #0b0906; font: 800 13px/1 var(--c-body); letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+.submit:hover { background: var(--c-gold2); }
+.submit:disabled { opacity: 0.6; cursor: wait; }
+.fine { margin: 0; text-align: center; font-size: 13px; color: var(--c-mute); }
+
+.done { text-align: center; padding: clamp(36px, 6vw, 64px) 22px; border: 1px solid var(--c-line); background: var(--c-bg); display: grid; justify-items: center; gap: 14px; }
+.done h2 { margin: 0; font: 400 clamp(36px, 5vw, 56px)/1 var(--c-head); letter-spacing: -0.03em; }
+.done[data-theme='kollective'] h2 { font-weight: 800; letter-spacing: -0.05em; }
+.done p { margin: 0; max-width: 520px; color: var(--c-mute); font-size: 16px; line-height: 1.6; }
+.check { width: 68px; height: 68px; border-radius: 50%; border: 2px solid var(--c-gold); color: var(--c-gold); display: grid; place-items: center; font-size: 30px; }
+.ref { font-size: 13px !important; letter-spacing: 0.08em; color: var(--c-gold) !important; }
+.ghost { margin-top: 8px; color: var(--c-ink); border: 1px solid #ffffff40; padding: 14px 22px; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+
+@media (max-width: 720px) {
+  .grid2, .sessions { grid-template-columns: 1fr; }
+  .form fieldset { padding: 18px; }
+}

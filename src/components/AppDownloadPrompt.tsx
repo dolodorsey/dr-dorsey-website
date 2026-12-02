@@ -18,6 +18,8 @@ export default function AppDownloadPrompt() {
 
   useEffect(() => {
     if (window.location.pathname.startsWith('/app')) return;
+    // Never cover the consultation request form with the app popup.
+    if (/^\/(kollective\/)?consult(\/|$)/.test(window.location.pathname)) return;
     setHidden(false);
     setApple(/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
     const onPrompt = (event: Event) => { event.preventDefault(); setPrompt(event as InstallPrompt); };

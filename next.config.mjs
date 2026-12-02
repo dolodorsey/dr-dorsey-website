@@ -59,6 +59,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Consultation request form: one short link to promote (doctordorsey.com/consult).
+      { source: '/consultation', destination: '/consult', permanent: false },
+      { source: '/consultations', destination: '/consult', permanent: false },
+      { source: '/forms/consultation', destination: '/consult', permanent: false },
       // Keep secondary Ops OS domain from becoming a split-source dashboard.
       {
         source: '/ops-os',

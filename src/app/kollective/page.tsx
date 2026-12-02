@@ -1,6 +1,7 @@
 'use client';
 
 import styles from './kollective.module.css';
+import ConsultBand from '@/components/consult/ConsultBand';
 import upgradeStyles from './kollective-upgrade.module.css';
 import heroStyles from './kollective-hero-premium.module.css';
 import { accessLinks, SB } from '@/lib/enterprise';
@@ -110,9 +111,11 @@ export default function KollectivePage() {
           <h2>Hakuna Matata.<br />The mindset behind the machine.</h2>
           <p>A direct look at the philosophy, pressure, ambition, and discipline behind Dr. Dorsey’s approach to life, leadership, and enterprise building.</p>
           <div className={upgradeStyles.bookPrice}>Available now · $44.44</div>
-          <div className={upgradeStyles.bookActions}><a className={upgradeStyles.goldButton} href={BOOK_URL}>Buy the Book</a><a className={upgradeStyles.lineButton} href="/shop">Shop Kollective</a><a className={upgradeStyles.lineButton} href="https://doctordorsey.com/forms/bulk_orders">Bulk Orders</a><a className={upgradeStyles.lineButton} href="https://doctordorsey.com/forms/speaking">Book Dr. Dorsey</a></div>
+          <div className={upgradeStyles.bookActions}><a className={upgradeStyles.goldButton} href={BOOK_URL}>Buy the Book</a><a className={upgradeStyles.lineButton} href="/shop">Shop Kollective</a><a className={upgradeStyles.lineButton} href="https://doctordorsey.com/forms/bulk_orders">Bulk Orders</a><a className={upgradeStyles.lineButton} href="https://doctordorsey.com/forms/speaking">Book Dr. Dorsey</a><a className={upgradeStyles.lineButton} href="/consult">Consultation</a></div>
         </div>
       </section>
+
+      <ConsultBand theme="kollective" />
 
       <section className={`${styles.access} ${upgradeStyles.compactAccess} k-surface k-surface-deep k-edge`} id="access">
         <FilmBackdrop animation={motion.kollectiveNetwork} opacity={0.12} />

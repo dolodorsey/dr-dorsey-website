@@ -183,7 +183,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className={styles.architectActions}>
-            <a href="/forms/consultation">Private strategy ↗</a>
+            <a href="/consult">Private strategy ↗</a>
             <a href="/forms/speaking">Speaking & appearances ↗</a>
           </div>
         </div>
@@ -250,7 +250,7 @@ export default function HomePage() {
             “I don’t think bigger because the world told me to.
             I think bigger because I can see the architecture.”
           </blockquote>
-          <a href="/forms/consultation">Build with me ↗</a>
+          <a href="/consult">Build with me ↗</a>
         </div>
       </section>
 
@@ -262,7 +262,7 @@ export default function HomePage() {
           PARTNERSHIP. <em>ENTRY.</em>
         </h2>
         <div className={styles.accessGrid}>
-          <a href="/forms/consultation"><span>01</span><b>Private Strategy</b><small>Book a consultation</small><i>↗</i></a>
+          <a href="/consult"><span>01</span><b>Private Strategy</b><small>Book a consultation</small><i>↗</i></a>
           <a href="/forms/speaking"><span>02</span><b>Speaking</b><small>Keynotes and appearances</small><i>↗</i></a>
           <a href="/forms/sponsor"><span>03</span><b>Partnership</b><small>Enterprise and brand deals</small><i>↗</i></a>
           <a href={BOOK_URL}><span>04</span><b>Hakuna Matata</b><small>Order the book</small><i>↗</i></a>
