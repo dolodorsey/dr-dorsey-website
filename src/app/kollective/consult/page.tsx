@@ -11,6 +11,13 @@ export const metadata: Metadata = {
     url: 'https://thekollectivehospitality.com/consult',
     siteName: 'The Kollective',
     type: 'website',
+    images: ['https://thekollectivehospitality.com/dorsey/kollective.png'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Private Strategy with Dr. Dorsey — The Kollective',
+    description: 'Bring the bottleneck. Request a private strategy consultation with the founder of The Kollective.',
+    images: ['https://thekollectivehospitality.com/dorsey/kollective.png'],
   },
 };
 
