@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { COMPANIES } from '../../../app/forms/hiring/companies';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://dzlmtvodpyhetvektfuo.supabase.co';
 const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_ekvoOK6QQ05dUZuWgzQfUw_2RgbWPFR';
@@ -27,12 +28,17 @@ export async function POST(request) {
   const phone = cleanText(body.phone, 40) || null;
   const formData = body.form_data && typeof body.form_data === 'object' && !Array.isArray(body.form_data) ? body.form_data : {};
   const source = cleanText(body.source, 80) || 'website';
+  // The hiring + volunteer page files each application under the company it is for.
+  const HIRING_COMPANIES = new Set(COMPANIES.map((company) => company.key));
+  const companyKey = cleanText(body.company_key, 40);
   const brandKey =
-    source === 'kollective-app'
-      ? 'the_kollective'
-      : source === 'inner-circle'
-        ? 'inner_circle'
-        : 'dr_dorsey';
+    source === 'kollective-hiring'
+      ? HIRING_COMPANIES.has(companyKey) ? companyKey : 'the_kollective'
+      : source === 'kollective-app'
+        ? 'the_kollective'
+        : source === 'inner-circle'
+          ? 'inner_circle'
+          : 'dr_dorsey';
 
   if (!ALLOWED_FORMS.has(formType)) {
     return NextResponse.json({ error: 'Unsupported form type.' }, { status: 400 });
