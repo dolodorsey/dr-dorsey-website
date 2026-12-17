@@ -40,6 +40,17 @@ export async function POST(request) {
           ? 'inner_circle'
           : 'dr_dorsey';
 
+  // Hiring page bot trap: a hidden field people never see, plus a minimum fill time.
+  // Bots get a normal-looking answer and nothing is saved or emailed.
+  if (source === 'kollective-hiring') {
+    const elapsed = Number(body.elapsed_ms);
+    if (cleanText(formData.company_website, 200) || (Number.isFinite(elapsed) && elapsed < 3000)) {
+      const fakeRef = `KHG-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+      return NextResponse.json({ success: true, submission_ref: fakeRef }, { status: 201 });
+    }
+    delete formData.company_website;
+  }
+
   if (!ALLOWED_FORMS.has(formType)) {
     return NextResponse.json({ error: 'Unsupported form type.' }, { status: 400 });
   }

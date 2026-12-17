@@ -17,6 +17,12 @@ export type Company = {
   name: string;
   short: string;
   tagline: string;
+  descriptor: string; // short line under the name on its card
+  image: string; // card photo (logo is part of the photo unless `wordmark`/`overlay` is set)
+  tile: string; // small square logo
+  wordmark?: string; // text logo laid over the photo
+  overlay?: string; // logo image laid over the photo
+  explore: string; // line in "Explore our companies"
   accent: string;
   status: string;
   happening: string[];
@@ -39,6 +45,10 @@ export const COMPANIES: Company[] = [
     key: "sos",
     name: "S.O.S. — Superheros On Standby",
     short: "S.O.S.",
+    descriptor: "Roadside assistance",
+    image: "/careers/card-sos.jpg",
+    tile: "/careers/tile-sos.jpg",
+    explore: "Get the S.O.S. app",
     tagline: "Roadside help in Atlanta, 24/7.",
     accent: "#e0322b",
     status: "Hiring now",
@@ -62,7 +72,11 @@ export const COMPANIES: Company[] = [
   {
     key: "atf",
     name: "American Track & Field",
-    short: "ATF",
+    short: "American Track & Field",
+    descriptor: "Professional track & field",
+    image: "/careers/card-atf.jpg",
+    tile: "/careers/tile-atf.jpg",
+    explore: "americantnf.com",
     tagline: "The Fastest Show in America.",
     accent: "#2f6bff",
     status: "Hiring now",
@@ -86,6 +100,10 @@ export const COMPANIES: Company[] = [
     key: "sole_exchange",
     name: "Sole Exchange",
     short: "Sole Exchange",
+    descriptor: "Air Force One shoe drive",
+    image: "/careers/card-sole-exchange.jpg",
+    tile: "/careers/tile-sole-exchange.jpg",
+    explore: "Explore the shoe drive",
     tagline: "The Air Force One Drive.",
     accent: "#f2f0ea",
     status: "Volunteers needed",
@@ -106,6 +124,11 @@ export const COMPANIES: Company[] = [
     key: "stush",
     name: "STUSH",
     short: "STUSH",
+    descriptor: "Fashion & lifestyle",
+    image: "/careers/card-stush.jpg",
+    tile: "",
+    wordmark: "STUSH",
+    explore: "stushusa.com",
     tagline: "From Atlanta. For the world.",
     accent: "#c9a86a",
     status: "Hiring now",
@@ -123,6 +146,11 @@ export const COMPANIES: Company[] = [
     key: "the_kollective",
     name: "The Kollective Hospitality Group",
     short: "The Kollective",
+    descriptor: "Hospitality & ventures",
+    image: "/careers/card-kollective.jpg",
+    tile: "/careers/tile-kollective.jpg",
+    overlay: "/careers/kollective-emblem.png",
+    explore: "thekollectivehospitality.com",
     tagline: "The group behind it all.",
     accent: "#d8b04c",
     status: "Hiring now",
@@ -144,6 +172,10 @@ export const ANY_COMPANY: Company = {
   key: "any",
   name: "Wherever I fit",
   short: "Anywhere",
+  descriptor: "Pops will place you",
+  image: "",
+  tile: "/careers/tile-kollective.jpg",
+  explore: "",
   tagline: "Not sure yet? We'll place you.",
   accent: "#d8b04c",
   status: "Open",
