@@ -46,7 +46,31 @@ function Tile({ company, size = 56 }: { company: Company; size?: number }) {
   return <span className={`${styles.tileText} ${serif.className}`} style={{ width: size, height: size }}>{company.wordmark || company.short.slice(0, 2)}</span>;
 }
 
-function CardMedia({ company, sizes }: { company: Company; sizes: string }) {
+// Company animation: muted, looping, and only playing while it is on screen.
+function LoopVideo({ src, poster }: { src: string; poster?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.2 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return <video ref={ref} className={styles.mediaVideo} src={src} poster={poster} muted loop playsInline preload="metadata" aria-hidden="true" />;
+}
+
+function CardMedia({ company, sizes, still = false }: { company: Company; sizes: string; still?: boolean }) {
+  if (company.video && !still) {
+    return <span className={styles.media}><LoopVideo src={company.video} poster={company.poster} /></span>;
+  }
+  if (company.poster && still) {
+    return <span className={styles.media}><Image src={company.poster} alt="" fill sizes={sizes} className={styles.mediaImg} /></span>;
+  }
   return (
     <span className={styles.media}>
       {company.image ? <Image src={company.image} alt="" fill sizes={sizes} className={styles.mediaImg} /> : null}
@@ -471,7 +495,7 @@ function Success({ done }: { done: Done }) {
             const href = c.links[0]?.href;
             const inner = (
               <>
-                <span className={styles.exploreMedia}><CardMedia company={c} sizes="180px" /></span>
+                <span className={styles.exploreMedia}><CardMedia company={c} sizes="180px" still /></span>
                 <span className={styles.exploreText}><strong>{c.short}</strong><span>{c.explore}</span></span>
                 {href ? <Arrow /> : null}
               </>
