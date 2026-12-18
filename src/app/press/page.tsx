@@ -69,6 +69,19 @@ export default function PressPage() {
         </div>
       </section>
 
+      <section className={styles.section}>
+        <div className={styles.sectionInner}>
+          <div className={styles.sectionHeader}><p>Independent coverage</p><div><h2>External reporting.</h2><span>These links identify dated reporting by independent outlets. They do not establish present-day ownership or endorse any business.</span></div></div>
+          <div className={styles.list}>
+            <article className={styles.listItem}>
+              <small><time dateTime="2020-10-22">October 22, 2020</time></small>
+              <div><h3>What Now Atlanta — GoodFellas expansion</h3><p>Reported Bryan “Dolo” Dorsey among the new owners of the Midtown pizzeria and described a planned second location. The article also mentioned Alibi ATL and Opium ATL ownership at the time.</p></div>
+              <a className={styles.status} href="https://whatnow.com/atlanta/restaurants/goodfellas-grand-re-opening-in-midtown-includes-new-home-park-pizzeria/">Original report ↗</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <footer className={styles.footer}><span>© 2026 Dr. Dorsey · Official media center.</span><a href="/access">All access ↗</a></footer>
     </main>
   );
