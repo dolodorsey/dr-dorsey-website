@@ -11,18 +11,14 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', images: [portraits + 'IMG_9431.webp'] },
 };
 
+// Founder-selected homepage priorities; the existing registry-backed company
+// directory remains the full portfolio. The ATF domain is verified on its
+// existing Vercel project; no operational or launch-status claim is made here.
 const currentMoves = [
-  ['ICONIC', 'Live entertainment', 'https://iconic-atl.com'],
-  ['BEVCO INTL.', 'Beverage portfolio', 'https://bevco-intl.vercel.app'],
-  ['FĚNYX', 'Fashion and performance', 'https://fenyx-gules.vercel.app'],
-  ['GOOD TIMES', 'Culture and experience discovery', 'https://www.thegoodtimesworldwide.com'],
-  ['STUSH', 'Fashion', 'https://stushusa.com'],
-  ['Pronto Energy', 'Energy drinks', 'https://prontoenergydrink.com'],
-  ['Infinity Water', 'Premium water', 'https://watertoinfinity.com'],
+  ['Consultations', 'Private strategy', '/consult'],
   ['Sole Exchange', 'Community impact', 'https://soleexchangeworldwide.com'],
-  ['S.O.S.', 'Roadside assistance', 'https://sos-app-website.vercel.app'],
-  ['Mission 365', 'Productivity platform', 'https://mission-365.vercel.app'],
-  ['Hakuna Matata', 'Publishing', BOOK_URL],
+  ['American Track & Field', 'Track & field', 'https://americantnf.com'],
+  ['S.O.S.', 'Roadside assistance', 'https://superherosonstandby.com'],
 ] as const;
 
 const access = [
@@ -42,7 +38,7 @@ export default function HomePage() {
         <p className={styles.kicker}>Founder · Author · Lifestyle Specialist</p>
         <h1>Dr.<br/>Dorsey.</h1>
         <p className={styles.heroDeck}>Building businesses at the intersection of culture, hospitality, technology and experiences.</p>
-        <div className={styles.actions}><a className={styles.primary} href="/author/dr-dorsey">Meet Dr. Dorsey <span>↗</span></a><a className={styles.secondary} href="/forms/speaking">Speaking & appearances <span>↗</span></a></div>
+        <div className={styles.actions}><a className={styles.primary} href="/author/dr-dorsey">Meet Dr. Dorsey <span>↗</span></a><a className={styles.secondary} href="/consult">Book a consultation <span>↗</span></a></div>
       </div>
       <figure className={styles.heroPortrait}><img src={portraits + 'IMG_9431.webp'} alt="Dr. Dorsey seated in a white studio portrait" width={1365} height={2048} fetchPriority="high" /></figure>
     </header>
@@ -52,7 +48,7 @@ export default function HomePage() {
       <div><p className={styles.kicker}>The entrepreneur</p><h2>Separate brands.<br/><i>Shared leverage.</i></h2><p>Dr. Dorsey is the founder of The Kollective, a portfolio built across hospitality, culture, consumer brands, services and technology. Each company maintains its own identity, audience and operations.</p><div className={styles.actions}><a className={styles.primary} href="/kollective">Explore The Kollective ↗</a><a className={styles.secondary} href="/companies">Portfolio ↗</a></div><a href="https://thekollectivehospitality.com/entities">Open Entity Universe ↗</a></div>
     </section>
     <section className={`${styles.section} ${styles.darkSection}`} id="departments">
-      <div className={styles.sectionHeader}><div><p className={styles.kicker}>The portfolio</p><h2>Current ventures.</h2></div><p>Explore each brand independently.</p></div>
+      <div className={styles.sectionHeader}><div><p className={styles.kicker}>The portfolio</p><h2>Current focus.</h2></div><p>Explore the priorities independently. The full portfolio remains available in the company directory.</p></div>
       <div className={styles.linkGrid}>{currentMoves.map(([name,kind,href])=><a key={name} href={href}><h3>{name}</h3><small>{kind}<span>↗</span></small></a>)}</div>
       <details className={styles.departments}><summary>Explore the departments and operating divisions</summary><ul>{departments.map(({title,href})=><li key={title}><a href={href}>{title}<span>↗</span></a></li>)}</ul></details>
       <div className={styles.actions}><a className={styles.primary} href="/companies">All companies ↗</a><a className={styles.secondary} href="/directory">Full directory ↗</a><a className={styles.secondary} href="/events">Current events ↗</a></div>

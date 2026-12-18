@@ -30,6 +30,7 @@ export default function AuthorProfilePage() {
       '@type': 'Person',
       name: 'Dr. DoLo Dorsey',
       alternateName: ['Dr. Dorsey', 'DoLo Dorsey', 'DoloDorsey'],
+      mainEntityOfPage: 'https://doctordorsey.com/author/dr-dorsey',
       url: 'https://doctordorsey.com',
       jobTitle: 'Founder & CEO',
       description: 'Founder, author, operator and enterprise architect behind The Kollective.',

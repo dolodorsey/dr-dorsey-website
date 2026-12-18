@@ -31,3 +31,25 @@ test('dated independent evidence is presented as historical, not current ownersh
   assert.match(author, /not a statement about present-day ownership/);
 });
 
+
+test('Homepage and author metadata use a single stable Person identity', () => {
+  const layout = read('src/app/layout.tsx');
+  const id = 'https://doctordorsey.com/author/dr-dorsey#person';
+  for (const page of [layout, author, directory]) assert.ok(page.includes(id));
+  for (const page of [layout, author]) {
+    assert.ok(page.includes("mainEntityOfPage: 'https://doctordorsey.com/author/dr-dorsey'"));
+    assert.ok(page.includes('https://www.linkedin.com/in/dolodorsey'));
+    assert.ok(page.includes('https://www.instagram.com/dolodorsey'));
+  }
+});
+test('Homepage promotes only the four founder-selected priorities, retains portfolio access', () => {
+  const home = read('src/app/page.tsx');
+  const list = home.split('const currentMoves = [')[1].split('] as const;')[0];
+  for (const label of ['Consultations','Sole Exchange','American Track & Field','S.O.S.']) assert.ok(list.includes("'" + label + "'"),label);
+  assert.equal(list.split('\n').filter(line=>line.trimStart().startsWith("['")).length,4);
+  assert.ok(list.includes('https://superherosonstandby.com'));
+  assert.ok(list.includes('https://americantnf.com'));
+  assert.ok(home.includes('href="/companies"'));
+  assert.ok(home.includes('href="/directory"'));
+  assert.ok(home.includes('href="/consult"'));
+});
