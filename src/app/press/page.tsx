@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
-import styles from '../authority.module.css';
+import styles from '../personal.module.css';
+import { PersonalNavigation, PersonalFooter } from '@/components/PersonalNavigation';
 
 export const metadata: Metadata = {
   title: 'Press & Media — Dr. Dorsey',
   description: 'Official media center for Dr. DoLo Dorsey: approved positioning, interview topics, media requests, quotes and source standards.',
   alternates: { canonical: '/press' },
+  openGraph: { images: ['/dorsey/approved-portraits/IMG_9440.webp'] },
+  twitter: { card: 'summary_large_image', images: ['/dorsey/approved-portraits/IMG_9440.webp'] },
 };
 
 const lanes = [
@@ -33,43 +36,16 @@ export default function PressPage() {
     isPartOf: { '@id': 'https://doctordorsey.com/#website' },
   };
 
-  return (
-    <main className={styles.page}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <nav className={styles.nav}>
-        <a className={styles.navBrand} href="/">Dr. Dorsey / Media Center</a>
-        <div className={styles.navLinks}><a href="/author/dr-dorsey">Author</a><a href="/insights">Insights</a><a href="/companies">Companies</a><a href="/access">Access</a></div>
-      </nav>
-
-      <header className={styles.hero}>
-        <p className={styles.eyebrow}>Official source · media requests · verified facts</p>
-        <h1>Press needs a <em>source of truth.</em></h1>
-        <p className={styles.lead}>Use this media center for approved Dr. Dorsey positioning, attributable published ideas, interview topics and press requests. Owned statements and press releases are identified as owned sources; earned editorial coverage is tracked separately.</p>
-        <div className={styles.actions}><a href="/forms/media">Request interview / media access</a><a href="/insights">Read published ideas</a></div>
-      </header>
-
-      <section className={styles.section}>
-        <div className={styles.sectionInner}>
-          <div className={styles.sectionHeader}><p>Media positioning</p><div><h2>Founder. Author. Operator. Enterprise architect.</h2><span>Dr. Dorsey’s public work sits at the intersection of entrepreneurship, hospitality, culture, consumer brands, technology, operating systems and community infrastructure. Specific company, ownership, metric and launch claims are published only when the underlying fact pack is cleared.</span></div></div>
-          <div className={styles.grid}>{lanes.map(([title, copy]) => <article className={styles.card} key={title}><small>Interview lane</small><h3>{title}</h3><p>{copy}</p></article>)}</div>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionInner}>
-          <div className={styles.sectionHeader}><p>Fact standard</p><div><h2>What reporters can rely on.</h2><span>The public record should get stronger over time, not noisier. Facts are versioned, sources are retained, historical claims stay dated and confidential plans stay out of public copy until their release tier changes.</span></div></div>
-          <div className={styles.factBand}>{standards.map(([title, copy]) => <div className={styles.fact} key={title}><strong>{title}</strong><span>{copy}</span></div>)}</div>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionInner}>
-          <div className={styles.sectionHeader}><p>Source hierarchy</p><div><h2>Owned source is not the same thing as independent coverage.</h2><span>Official bios, essays, newsroom posts, transcripts and press releases are primary sources for what Dr. Dorsey or The Kollective says. Independent reporting, interviews and third-party profiles are stored as separate earned-media evidence.</span></div></div>
-          <div className={styles.actions}><a href="/forms/media">Send a media request</a><a href="/author/dr-dorsey">Verify author identity</a></div>
-        </div>
-      </section>
-
-      <footer className={styles.footer}><span>© 2026 Dr. Dorsey · Official media center.</span><a href="/access">All access ↗</a></footer>
-    </main>
-  );
+  return <main className={styles.page}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema)}} />
+    <PersonalNavigation active="/press"/>
+    <header className={styles.mediumHero}>
+      <div><p className={styles.kicker}>Official media center</p><h1>Press &<br/><i>Media.</i></h1><p className={styles.heroDeck}>Interview requests, speaking engagements, official biography and source materials for Dr. DoLo Dorsey.</p><div className={styles.actions}><a className={styles.primary} href="/forms/media">Request an interview ↗</a><a className={styles.secondary} href="/author/dr-dorsey">Official biography ↗</a></div></div>
+      <figure className={styles.heroPortrait}><img src="/dorsey/approved-portraits/IMG_9440.webp" alt="Dr. Dorsey in a black formal portrait looking to the side" width={1365} height={2048} fetchPriority="high"/></figure>
+    </header>
+    <section className={styles.section}><div className={styles.sectionHeader}><div><p className={styles.kicker}>Editorial & speaking</p><h2>Interview topics.</h2></div><p>First-hand perspectives across entrepreneurship, leadership, culture and business.</p></div><div className={styles.articleGrid}>{lanes.map(([title,copy])=><article key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
+    <section className={styles.section}><div className={styles.sectionHeader}><div><p className={styles.kicker}>Independent coverage</p><h2>In the news.</h2></div><p>Dated external reporting, distinct from official first-party materials.</p></div><article className={styles.coverage}><time dateTime="2020-10-22">October 22, 2020</time><div><h3>What Now Atlanta — GoodFellas expansion</h3><p>Reported Bryan “Dolo” Dorsey among the new owners of the Midtown pizzeria and described a planned second location. The article also mentioned Alibi ATL and Opium ATL ownership at the time. It does not establish present-day ownership.</p></div><a className={styles.secondary} href="https://whatnow.com/atlanta/restaurants/goodfellas-grand-re-opening-in-midtown-includes-new-home-park-pizzeria/">Original report ↗</a></article></section>
+    <section className={styles.section}><div className={styles.sectionHeader}><div><p className={styles.kicker}>Media resources</p><h2>Official materials.</h2></div><p>For factual verification or interview requests, use the official channels below. Owned materials are not independent coverage.</p></div><div className={styles.linkGrid}><a href="/author/dr-dorsey"><h3>Official biography</h3><small>Author profile ↗</small></a><a href="/insights"><h3>Published insights</h3><small>First-party writing ↗</small></a><a href="/dolodorsey"><h3>Portrait gallery</h3><small>Official public profile ↗</small></a></div><details className={styles.departments}><summary>Editorial and factual standards</summary><div className={styles.articleGrid}>{standards.map(([title,copy])=><article key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div></details><div className={styles.actions}><a className={styles.primary} href="/forms/media">Media requests ↗</a><a className={styles.secondary} href="/forms/speaking">Speaking inquiries ↗</a></div></section>
+    <PersonalFooter/>
+  </main>;
 }

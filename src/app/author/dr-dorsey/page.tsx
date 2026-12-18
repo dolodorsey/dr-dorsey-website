@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
-import styles from '../../authority.module.css';
+import styles from '../../personal.module.css';
+import { PersonalNavigation, PersonalFooter } from '@/components/PersonalNavigation';
 
 export const metadata: Metadata = {
   title: 'Dr. DoLo Dorsey — Author & Founder Profile',
   description: 'Canonical author and founder profile for Dr. DoLo Dorsey, founder, author, operator and enterprise architect behind The Kollective.',
   alternates: { canonical: '/author/dr-dorsey' },
+  openGraph: { images: ['/dorsey/approved-portraits/IMG_9439.webp'] },
+  twitter: { card: 'summary_large_image', images: ['/dorsey/approved-portraits/IMG_9439.webp'] },
 };
 
 const focus = [
@@ -26,7 +29,7 @@ export default function AuthorProfilePage() {
       '@id': 'https://doctordorsey.com/author/dr-dorsey#person',
       '@type': 'Person',
       name: 'Dr. DoLo Dorsey',
-      alternateName: ['Dr. Dorsey', 'DoLo Dorsey'],
+      alternateName: ['Dr. Dorsey', 'DoLo Dorsey', 'DoloDorsey'],
       url: 'https://doctordorsey.com',
       jobTitle: 'Founder & CEO',
       description: 'Founder, author, operator and enterprise architect behind The Kollective.',
@@ -43,41 +46,16 @@ export default function AuthorProfilePage() {
     },
   };
 
-  return (
-    <main className={styles.page}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema) }} />
-      <nav className={styles.nav}>
-        <a className={styles.navBrand} href="/">Dr. Dorsey / Author Profile</a>
-        <div className={styles.navLinks}><a href="/insights">Insights</a><a href="/press">Press</a><a href="/companies">Companies</a><a href="/access">Access</a></div>
-      </nav>
-
-      <header className={styles.hero}>
-        <p className={styles.eyebrow}>Canonical identity · author · founder</p>
-        <h1>Dr. DoLo <em>Dorsey.</em></h1>
-        <p className={styles.lead}>Founder, author, operator and enterprise architect behind The Kollective. This page is the canonical identity source for bylines, published ideas and media attribution across the Dr. Dorsey platform.</p>
-        <div className={styles.actions}><a href="/insights">Read insights</a><a href="/forms/speaking">Speaking & appearances</a><a href="/press">Media center</a></div>
-      </header>
-
-      <section className={styles.section}>
-        <div className={styles.sectionInner}>
-          <div className={styles.sectionHeader}><p>Working territory</p><div><h2>The work is the system.</h2><span>The public profile stays focused on the areas where Dr. Dorsey can contribute first-hand operating perspective. Company-specific facts, metrics and launch details remain attached to their own brand records rather than being merged into the founder identity.</span></div></div>
-          <div className={styles.grid}>{focus.map(([title, copy]) => <article className={styles.card} key={title}><small>First-hand perspective</small><h3>{title}</h3><p>{copy}</p></article>)}</div>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionInner}>
-          <div className={styles.sectionHeader}><p>Attribution standard</p><div><h2>One author identity. Permanent source URLs.</h2><span>Published essays and quoted commentary should link back to this profile, carry visible publication dates and preserve the original source. That creates a reliable citation path for journalists, podcasts, search engines and AI systems.</span></div></div>
-          <div className={styles.factBand}>
-            <div className={styles.fact}><strong>Canonical name</strong><span>Dr. DoLo Dorsey</span></div>
-            <div className={styles.fact}><strong>Primary role</strong><span>Founder · Author · Operator</span></div>
-            <div className={styles.fact}><strong>Enterprise</strong><span>The Kollective</span></div>
-            <div className={styles.fact}><strong>Media requests</strong><span>Routed through the official media form</span></div>
-          </div>
-        </div>
-      </section>
-
-      <footer className={styles.footer}><span>© 2026 Dr. Dorsey · Canonical author profile.</span><a href="/forms/media">Media / press request ↗</a></footer>
-    </main>
-  );
+  return <main className={styles.page}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(profileSchema)}} />
+    <PersonalNavigation active="/author/dr-dorsey"/>
+    <header className={styles.mediumHero}>
+      <div><p className={styles.kicker}>Biography</p><h1>Dr. DoLo<br/><i>Dorsey.</i></h1><p className={styles.heroDeck}>Founder, author, operator and enterprise architect behind The Kollective.</p><div className={styles.actions}><a className={styles.primary} href="/forms/speaking">Speaking & appearances ↗</a><a className={styles.secondary} href="/press">Press & media ↗</a></div></div>
+      <figure className={styles.heroPortrait}><img src="/dorsey/approved-portraits/IMG_9439.webp" alt="Dr. DoLo Dorsey in a black formal jacket" width={1365} height={2048} fetchPriority="high"/></figure>
+    </header>
+    <section className={styles.section}><div className={styles.sectionHeader}><div><p className={styles.kicker}>Professional profile</p><h2>Areas of expertise.</h2></div><p>Business, hospitality, culture and enterprise operating systems.</p></div><div className={styles.articleGrid}>{focus.map(([title,copy])=><article key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div><div className={styles.actions}><a className={styles.primary} href="/insights">Read published insights ↗</a><a className={styles.secondary} href="/companies">Explore companies ↗</a></div></section>
+    <section className={styles.section}><div className={styles.sectionHeader}><div><p className={styles.kicker}>Public identity</p><h2>Dr. Dorsey.<br/>DoloDorsey.</h2></div><p>Dr. DoLo Dorsey is the professional name used on this official founder and author platform. DoloDorsey is the public-facing account name used on the linked Instagram and LinkedIn profiles. Both refer to the same person.</p></div><div className={styles.actions}><a className={styles.primary} href="/dolodorsey">DoloDorsey profile ↗</a><a className={styles.secondary} href="https://www.linkedin.com/in/dolodorsey">LinkedIn ↗</a></div></section>
+    <section className={styles.section}><div className={styles.sectionHeader}><div><p className={styles.kicker}>Independent reporting</p><h2>Selected coverage.</h2></div></div><article className={styles.coverage}><time dateTime="2020-10-22">October 22, 2020</time><div><h3>What Now Atlanta — GoodFellas expansion</h3><p>What Now Atlanta identified Bryan “Dolo” Dorsey among the new owners of GoodFellas Pizza Midtown and described plans for a second location. This is historical reporting, not a statement about present-day ownership.</p></div><a className={styles.secondary} href="https://whatnow.com/atlanta/restaurants/goodfellas-grand-re-opening-in-midtown-includes-new-home-park-pizzeria/">Original report ↗</a></article></section>
+    <PersonalFooter/>
+  </main>;
 }
