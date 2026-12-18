@@ -1,0 +1,78 @@
+{
+  "scope": [
+    "/",
+    "/author/dr-dorsey",
+    "/press",
+    "/dolodorsey",
+    "/atlanta-hospitality"
+  ],
+  "policy": "Only these user-supplied, unmodified photo bytes may be displayed on the five personal-facing editorial routes. Existing brand sites and application assets are out of scope. Preserve the visible Prince Williams / ATLpics.net credit for ALM_7842.webp.",
+  "assets": [
+    {
+      "file": "A2060DE0-44B3-42AC-AE2D-35DEAE21A09B.webp",
+      "sha256": "a91400b93024336dba5f1dcd65df4451cf7cb0f7901024583f2a7da837aae7b5",
+      "git_blob_sha1": "42ee009501f59bdf191f2ec8f35c47b539202cef",
+      "bytes": 152568
+    },
+    {
+      "file": "A9AF7F6F-0CFF-4E7F-A10B-D01549336B9E.webp",
+      "sha256": "50804178e39db46b67dd615d03e979d8f4dca237812e2a0d62192cdbda4d2659",
+      "git_blob_sha1": "e38895a551bb146d6d7c7fe4d67674510c124cb1",
+      "bytes": 108458
+    },
+    {
+      "file": "ALM_7842.webp",
+      "sha256": "307fd152e1447b2622307e4eaab520d8394377bccc87f0a6d9a47f04e5ee155a",
+      "git_blob_sha1": "80189ff58f7e390243f936ffcc18864a909f1c7f",
+      "bytes": 269886
+    },
+    {
+      "file": "IMG_9430.webp",
+      "sha256": "061c4296f1c7c1cd25c8221d0861fbd4dfd7f43a55611dd05729eacf67136bb6",
+      "git_blob_sha1": "76614f6e1474650fe5e50585a3189ec61b42115b",
+      "bytes": 89814
+    },
+    {
+      "file": "IMG_9431.webp",
+      "sha256": "3d66285c8a8925eb2ba23b72b552168aeddb98e96f659d40d5355401c9e7888e",
+      "git_blob_sha1": "9cc51d41a2a3fdba4c8e434c02ea39f98396f4c8",
+      "bytes": 78080
+    },
+    {
+      "file": "IMG_9432.webp",
+      "sha256": "a124fc820f25d50cc81fdbb989ebec00306e72bf92e372371f6490ac4d09c1b7",
+      "git_blob_sha1": "2b4be43d583999e25e5534b1985c273e308a8c18",
+      "bytes": 70052
+    },
+    {
+      "file": "IMG_9434.webp",
+      "sha256": "d106f1ad4e3753bb8f30e1d350c500edbd960b43bfd48382fa6ee12309c2c8a4",
+      "git_blob_sha1": "d72544838a0009f6579030ff20194c0175491ecd",
+      "bytes": 63398
+    },
+    {
+      "file": "IMG_9436.webp",
+      "sha256": "4afbc477192b00b930a031f2d40eb7e43e63fdbb76bbe0793dd60a933f4e55e2",
+      "git_blob_sha1": "139ccef1437488177cf1882ab884049f473cf324",
+      "bytes": 60594
+    },
+    {
+      "file": "IMG_9439.webp",
+      "sha256": "4bcdbfd13cef47023c5a2dbddf72888410a2f3ba42d75ee6290d3f94b651f819",
+      "git_blob_sha1": "196f5f03f76ee7475d5de473646f1aa5a81c9494",
+      "bytes": 55700
+    },
+    {
+      "file": "IMG_9440.webp",
+      "sha256": "f17ed99977bde2c171a8ce86aa5e80f6cf5240a051bc2b51e893de41f6aeb818",
+      "git_blob_sha1": "f1a3d7b496281a2b0c5bfef81c8ed1d33e71e5d7",
+      "bytes": 61450
+    },
+    {
+      "file": "photo-output.webp",
+      "sha256": "281023890c3e430c7a7012083519c8de2a60ee918814bb6a9a4af34f7f324713",
+      "git_blob_sha1": "90c570e99c08d5ae459e3cce3ecc8bfd6ec9a5d4",
+      "bytes": 544748
+    }
+  ]
+}
