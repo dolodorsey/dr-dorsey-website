@@ -5,7 +5,7 @@ import { PersonalNavigation, PersonalFooter } from '@/components/PersonalNavigat
 const portraits = '/dorsey/approved-portraits/';
 export const metadata: Metadata = {
   title: 'DoloDorsey — Official Public Profiles',
-  description: 'The official public-facing profile of DoloDorsey. Photography, social accounts, and professional inquiries.',
+  description: 'The official public-facing profile of DoloDorsey: Atlanta culture, nightlife, events, photography and professional inquiries.',
   alternates: { canonical: '/dolodorsey' },
   openGraph: {title:'DoloDorsey — Official Public Profiles',description:'Find the official social profiles and professional biography of Dr. DoLo Dorsey.',url:'https://doctordorsey.com/dolodorsey',type:'website',images:[portraits + 'A9AF7F6F-0CFF-4E7F-A10B-D01549336B9E.webp']},
   twitter:{card:'summary_large_image',images:[portraits + 'A9AF7F6F-0CFF-4E7F-A10B-D01549336B9E.webp']},
@@ -30,6 +30,8 @@ const profiles = [
   ['Instagram', '@dolodorsey', 'https://www.instagram.com/dolodorsey/'],
   ['LinkedIn', 'Dr. Dorsey', 'https://www.linkedin.com/in/dolodorsey'],
   ['Professional biography', 'Dr. DoLo Dorsey', '/author/dr-dorsey'],
+  ['Atlanta hospitality & nightlife', 'Documented work and events', '/atlanta-hospitality'],
+  ['Contributed biography', 'Biographies.net', 'https://www.biographies.net/biography/dr.-dolo-dorsey/b/5e95b350'],
 ];
 export default function DoloDorseyProfileDirectory(){
   return <main className={`${styles.page} ${styles.culture}`}>

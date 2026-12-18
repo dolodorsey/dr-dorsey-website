@@ -9,7 +9,7 @@ const press = read('src/app/press/page.tsx');
 const sitemap = read('src/app/sitemap.ts');
 
 test('DoloDorsey resolves to the same canonical person, not a duplicate identity', () => {
-  assert.match(author, /alternateName: \['Dr\. Dorsey', 'DoLo Dorsey', 'DoloDorsey'\]/);
+  assert.match(author, /alternateName: \['Dr\. Dorsey', 'DoLo Dorsey', 'DoloDorsey', 'Bryan Dorsey', 'Bryan “Dolo” Dorsey'\]/);
   assert.match(directory, /mainEntity: \{ '@id': 'https:\/\/doctordorsey\.com\/author\/dr-dorsey#person' \}/);
   assert.doesNotMatch(directory, /'@type': 'Person'/);
 });
@@ -52,4 +52,25 @@ test('Homepage promotes only the four founder-selected priorities, retains portf
   assert.ok(home.includes('href="/companies"'));
   assert.ok(home.includes('href="/directory"'));
   assert.ok(home.includes('href="/consult"'));
+});
+
+test('Atlanta hospitality authority route is canonical, connected and source-backed', () => {
+  const page = read('src/app/atlanta-hospitality/page.tsx');
+  assert.ok(page.includes("canonical: '/atlanta-hospitality'"));
+  assert.ok(page.includes('https://doctordorsey.com/author/dr-dorsey#person'));
+  assert.ok(page.includes('https://whatnow.com/atlanta/restaurants/goodfellas-grand-re-opening-in-midtown-includes-new-home-park-pizzeria/'));
+  assert.ok(page.includes('https://www.eventbrite.com/e/thirsty-thursdays-at-seven-midtown-for-bdays-sections-text-4042450365-tickets-2002588229302?aff=ebdssbdestsearch'));
+  assert.ok(page.includes('https://www.biographies.net/biography/dr.-dolo-dorsey/b/5e95b350'));
+  assert.match(page, /does not establish current ownership/);
+  assert.match(page, /organizer-supplied attribution/);
+  assert.match(page, /submitted by an affiliate/);
+  for (const p of [author, press, directory]) assert.ok(p.includes('/atlanta-hospitality'));
+  assert.equal(sitemap.split('${site}/atlanta-hospitality').length - 1, 1);
+  assert.doesNotMatch(page, /'@type': 'Person'/);
+  for (const href of ['/consult','/events','/forms/media','/forms/sponsor']) assert.ok(page.includes('href="'+href+'"'));
+});
+test('public biography is an identity reference, not described as independent coverage', () => {
+  const layout = read('src/app/layout.tsx');
+  for (const page of [author, directory, press, layout]) assert.ok(page.includes('https://www.biographies.net/biography/dr.-dolo-dorsey/b/5e95b350'));
+  assert.match(press, /Affiliated contributor entry, not independent press/);
 });
