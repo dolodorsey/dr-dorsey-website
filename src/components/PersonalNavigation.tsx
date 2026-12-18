@@ -28,7 +28,7 @@ export function PersonalNavigation({ culture = false, active = '' }: { culture?:
 export function PersonalFooter({ culture = false }: { culture?: boolean }) {
   return <footer className={styles.foot}>
     <a className={styles.wordmark} href={culture ? '/dolodorsey' : '/'}>{culture ? 'DOLODORSEY' : 'DR. DORSEY.'}</a>
-    <div className={styles.footLinks}><a href="/author/dr-dorsey">Biography</a><a href="/press">Press & media</a><a href="/forms/media">Media requests</a><a href="/access">All access</a><a href="https://instagram.com/dolodorsey">Instagram ↗</a><a href="/app?install=1">App ↗</a></div>
+    <div className={styles.footLinks}><a href="/author/dr-dorsey">Biography</a><a href="/press">Press & media</a><a href="/forms/media">Media requests</a><a href="/access">All access</a><a href="https://instagram.com/dolodorsey">Instagram ↗</a><a href="/app?install=1">App ↗</a>{!culture&&<a href="https://111atl.com">111ATL ↗</a>}</div>
     <small>© 2026 Dr. Dorsey. All rights reserved.</small>
   </footer>;
 }
