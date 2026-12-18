@@ -116,6 +116,7 @@ export default function HiringHub({ initialPath = "work" }: { initialPath?: Path
   const [done, setDone] = useState<Done | null>(null);
   const [infoInView, setInfoInView] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [view, setView] = useState<"companies" | "all">("companies");
   const formRef = useRef<HTMLFormElement>(null);
   const infoRef = useRef<HTMLElement>(null);
   const startedAt = useRef<number>(Date.now());
@@ -128,6 +129,7 @@ export default function HiringHub({ initialPath = "work" }: { initialPath?: Path
     const nextPath: Path = p === "volunteer" || p === "work" ? p : initialPath;
     const c = findCompany(q.get("company"));
     setPath(nextPath);
+    if (q.get("view") === "all") setView("all");
     if (c && companyHas(c, nextPath)) {
       setCompany(c);
       const wanted = (q.get("role") || "").split(",").filter(Boolean);
@@ -141,11 +143,12 @@ export default function HiringHub({ initialPath = "work" }: { initialPath?: Path
     if (!ready.current || done) return;
     const q = new URLSearchParams();
     if (path !== "work") q.set("path", path);
+    if (view === "all") q.set("view", "all");
     if (company) q.set("company", company.key);
     if (roles.length) q.set("role", roles.join(","));
     const s = q.toString();
     history.replaceState(null, "", `${location.pathname}${s ? `?${s}` : ""}`);
-  }, [path, company, roles, done]);
+  }, [path, company, roles, done, view]);
 
   // Bottom bar appears once someone starts moving down the page.
   useEffect(() => {
@@ -166,6 +169,7 @@ export default function HiringHub({ initialPath = "work" }: { initialPath?: Path
 
   const available = useMemo(() => (company ? rolesFor(company, path) : []), [company, path]);
   const visible = useMemo(() => COMPANIES.filter((c) => companyHas(c, path)), [path]);
+  const jobCount = useMemo(() => visible.reduce((n, c) => n + rolesFor(c, path).length, 0), [visible, path]);
   const roleNames = available.filter((r) => roles.includes(r.id)).map((r) => r.name);
   const needsRoles = !!company && company.key !== "any" && roles.length === 0;
 
@@ -181,6 +185,12 @@ export default function HiringHub({ initialPath = "work" }: { initialPath?: Path
     setRoles([]);
     setError("");
     go("roles");
+  }
+  // From "View all jobs": picking a job picks its company too.
+  function pickJob(c: Company, id: string) {
+    setError("");
+    if (company?.key !== c.key) { setCompany(c); setRoles([id]); return; }
+    toggleRole(id);
   }
   function toggleRole(id: string) {
     setRoles((cur) => (cur.includes(id) ? cur.filter((r) => r !== id) : [...cur, id]));
@@ -266,30 +276,69 @@ export default function HiringHub({ initialPath = "work" }: { initialPath?: Path
       <section className={styles.section} id="companies">
         <div className={styles.sectionHead}>
           <div>
-            <h2>Choose your company</h2>
-            <p>Explore each brand and select where you want to start.</p>
+            <h2>{view === "all" ? "All jobs" : "Choose your company"}</h2>
+            <p>{view === "all" ? "Every open role across The Kollective, by company. Tap the ones you want." : "Explore each brand and select where you want to start."}</p>
           </div>
-          <span className={styles.count}>{visible.length} companies</span>
+          <div className={styles.viewSwitch} role="tablist" aria-label="How to browse">
+            <button type="button" role="tab" aria-selected={view === "companies"} className={view === "companies" ? styles.on : ""} onClick={() => setView("companies")}>By company <span>{visible.length}</span></button>
+            <button type="button" role="tab" aria-selected={view === "all"} className={view === "all" ? styles.on : ""} onClick={() => setView("all")}>View all jobs <span>{jobCount}</span></button>
+          </div>
         </div>
-        <div className={styles.cards}>
-          {visible.map((c) => {
-            const list = rolesFor(c, path);
-            const on = company?.key === c.key;
-            return (
-              <button type="button" key={c.key} className={`${styles.card} ${on ? styles.cardOn : ""}`} style={accent(c)} onClick={() => chooseCompany(c)} aria-pressed={on}>
-                <CardMedia company={c} sizes="(max-width: 700px) 80vw, (max-width: 1200px) 33vw, 20vw" />
-                <span className={styles.radio} aria-hidden="true">{on ? <Check /> : null}</span>
-                <span className={styles.cardBody}>
-                  <i className={styles.bar} />
-                  <small>{list.length} {list.length === 1 ? "role" : "roles"}</small>
-                  <strong>{c.short}</strong>
-                  <em>{c.descriptor}</em>
-                  <span className={styles.cardRoles}>{list.map((r) => r.name).join(" · ")}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        {view === "companies" ? (
+          <div className={styles.cards}>
+            {visible.map((c) => {
+              const list = rolesFor(c, path);
+              const on = company?.key === c.key;
+              const shown = list.slice(0, 5).map((r) => r.name).join(" · ");
+              return (
+                <button type="button" key={c.key} className={`${styles.card} ${on ? styles.cardOn : ""}`} style={accent(c)} onClick={() => chooseCompany(c)} aria-pressed={on}>
+                  <CardMedia company={c} sizes="(max-width: 700px) 80vw, (max-width: 1200px) 33vw, 20vw" />
+                  <span className={styles.radio} aria-hidden="true">{on ? <Check /> : null}</span>
+                  <span className={styles.cardBody}>
+                    <i className={styles.bar} />
+                    <small>{list.length} {list.length === 1 ? "role" : "roles"}</small>
+                    <strong>{c.short}</strong>
+                    <em>{c.descriptor}</em>
+                    <span className={styles.cardRoles}>{shown}{list.length > 5 ? ` · +${list.length - 5} more` : ""}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className={styles.allJobs}>
+            {visible.map((c) => {
+              const list = rolesFor(c, path);
+              const mine = company?.key === c.key;
+              return (
+                <div key={c.key} className={`${styles.jobGroup} ${list.length > 6 ? styles.jobGroupWide : ""} ${mine ? styles.jobGroupOn : ""}`} style={accent(c)}>
+                  <div className={styles.jobGroupHead}>
+                    <Tile company={c} size={44} />
+                    <div>
+                      <strong>{c.short}</strong>
+                      <span>{c.descriptor} · {list.length} {list.length === 1 ? "role" : "roles"}</span>
+                    </div>
+                  </div>
+                  <div className={styles.jobList}>
+                    {list.map((r) => {
+                      const on = mine && roles.includes(r.id);
+                      return (
+                        <button type="button" key={r.id} className={`${styles.job} ${on ? styles.jobOn : ""}`} onClick={() => pickJob(c, r.id)} aria-pressed={on}>
+                          <span className={styles.roleCheck} aria-hidden="true">{on ? <Check /> : null}</span>
+                          <span className={styles.jobText}>
+                            <strong>{r.name}</strong>
+                            <span>{r.detail}</span>
+                          </span>
+                          <span className={styles.jobWhere}>{r.where}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
         <button type="button" className={`${styles.anyLink} ${company?.key === "any" ? styles.anyOn : ""}`} onClick={() => chooseCompany(ANY_COMPANY)}>
           Not sure where you fit? Let {CONTACT_NAME} place you <Arrow />
         </button>
