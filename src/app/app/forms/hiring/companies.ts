@@ -1,4 +1,5 @@
 // One list drives the whole hiring + volunteer page.
+// Order here is the order on the page. The Kollective stays first.
 // To add a company later, add one object to COMPANIES. Nothing else changes.
 // Only put real, confirmed facts in `happening` — this page is public.
 
@@ -43,6 +44,41 @@ const streetTeam = (detail: string): Role => ({ id: "street-team", name: "Canvas
 const projectManager = (detail: string): Role => ({ id: "project-manager", name: "Project Manager", detail, where: "Atlanta + remote", path: "work" });
 
 export const COMPANIES: Company[] = [
+  {
+    key: "the_kollective",
+    name: "The Kollective Hospitality Group",
+    short: "The Kollective",
+    descriptor: "Hospitality & ventures",
+    image: "/careers/card-kollective.jpg",
+    video: "/careers/anim-kollective.mp4",
+    poster: "/careers/anim-kollective.jpg",
+    tile: "/careers/tile-kollective.jpg",
+    overlay: "/careers/kollective-emblem.png",
+    explore: "thekollectivehospitality.com",
+    tagline: "The group behind it all.",
+    accent: "#d8b04c",
+    status: "Hiring now",
+    happening: [
+      "The Atlanta group behind Tulum, Sea Salt, Goodfellas, Hungry AF and Opium.",
+      "Now hiring for our restaurants, bars and events: kitchen, bar, floor, DJs, promoters and managers.",
+      "Home of S.O.S., American Track & Field, Sole Exchange and STUSH.",
+    ],
+    links: [{ label: "thekollectivehospitality.com", href: "https://www.thekollectivehospitality.com" }],
+    roles: [
+      { id: "general-manager", name: "General Manager", detail: "Run a restaurant or venue: staff, service, standards and the numbers.", where: "Atlanta", path: "work" },
+      { id: "chef-cook", name: "Chef / Cook", detail: "Run the kitchen or work the line at our restaurants.", where: "Atlanta", path: "work" },
+      { id: "bartender", name: "Bartender", detail: "Make the drinks and run the bar at our restaurants and events.", where: "Atlanta", path: "work" },
+      { id: "barback", name: "Barback", detail: "Keep the bar stocked, iced and moving on busy nights.", where: "Atlanta", path: "work" },
+      { id: "waitress", name: "Waitress / Server", detail: "Take care of guests on the floor at our restaurants.", where: "Atlanta", path: "work" },
+      { id: "dj", name: "DJ", detail: "Play our restaurants, brunches, nights and events.", where: "Atlanta", path: "work" },
+      { id: "promoter", name: "Promoter", detail: "Fill the room. Bring guests to our restaurants, nights and events.", where: "Atlanta", path: "work" },
+      { id: "marketing-agent", name: "Marketing Agent", detail: "Market Kollective brands: social media, partnerships and campaigns.", where: "Atlanta + remote", path: "work" },
+      callCenter("Make calls for any Kollective company. Work from anywhere."),
+      streetTeam("Promote Kollective companies and events around Atlanta."),
+      projectManager("Run projects across the Kollective companies."),
+      { id: "community", name: "Community Projects", detail: "Help with giveaways, drives and community days.", where: "Atlanta", path: "volunteer" },
+    ],
+  },
   {
     key: "sos",
     name: "S.O.S. — Superheros On Standby",
@@ -150,32 +186,6 @@ export const COMPANIES: Company[] = [
     roles: [
       streetTeam("Represent STUSH at pop-ups, events and around the city."),
       projectManager("Help run drops, pop-ups and the ambassador program."),
-    ],
-  },
-  {
-    key: "the_kollective",
-    name: "The Kollective Hospitality Group",
-    short: "The Kollective",
-    descriptor: "Hospitality & ventures",
-    image: "/careers/card-kollective.jpg",
-    video: "/careers/anim-kollective.mp4",
-    poster: "/careers/anim-kollective.jpg",
-    tile: "/careers/tile-kollective.jpg",
-    overlay: "/careers/kollective-emblem.png",
-    explore: "thekollectivehospitality.com",
-    tagline: "The group behind it all.",
-    accent: "#d8b04c",
-    status: "Hiring now",
-    happening: [
-      "The Atlanta group behind Tulum, Sea Salt, Goodfellas, Hungry AF and Opium.",
-      "Home of S.O.S., American Track & Field, Sole Exchange and STUSH.",
-    ],
-    links: [{ label: "thekollectivehospitality.com", href: "https://www.thekollectivehospitality.com" }],
-    roles: [
-      callCenter("Make calls for any Kollective company. Work from anywhere."),
-      streetTeam("Promote Kollective companies and events around Atlanta."),
-      projectManager("Run projects across the Kollective companies."),
-      { id: "community", name: "Community Projects", detail: "Help with giveaways, drives and community days.", where: "Atlanta", path: "volunteer" },
     ],
   },
 ];
