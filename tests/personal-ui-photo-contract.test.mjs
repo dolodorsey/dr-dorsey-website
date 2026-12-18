@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 const root=new URL('../',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
 const allow=JSON.parse(read('docs/dorsey-personal-photo-allowlist.json'));
-const routes=['src/app/page.tsx','src/app/author/dr-dorsey/page.tsx','src/app/press/page.tsx','src/app/dolodorsey/page.tsx'];
+const routes=['src/app/page.tsx','src/app/author/dr-dorsey/page.tsx','src/app/press/page.tsx','src/app/dolodorsey/page.tsx','src/app/atlanta-hospitality/page.tsx'];
 test('Exactly eleven original photos; each file checksum matches original allowlist',()=>{
  const dir=new URL('public/dorsey/approved-portraits/',root);
  assert.equal(allow.assets.length,11);
@@ -23,4 +23,12 @@ test('All image references in personal pages are approved; no background films o
 test('Original business conversion and navigation paths are retained',()=>{
  const content=read(routes[0])+read('src/components/PersonalNavigation.tsx');
  for(const path of ['/companies','/directory','/events','/app?install=1','/network','/links','/forms/speaking','/consult','/forms/sponsor','/forms/book_club','/forms/bulk_orders','/kollective','/access','/forms/media','BOOK_URL']) assert.ok(content.includes(path),path);
+});
+
+test('New Atlanta editorial route has only approved photo assets and no unsolicited app image overlay',()=>{
+ assert.ok(allow.scope.includes('/atlanta-hospitality'));
+ const prompt=read('src/components/AppDownloadPrompt.tsx');
+ assert.match(prompt, /\['\/', '\/author\/dr-dorsey', '\/press', '\/dolodorsey', '\/atlanta-hospitality'\]\.includes\(path\)/);
+ assert.match(prompt, /!sharedHosts\.has\(window\.location\.hostname\)/);
+ assert.ok(read(routes[4]).includes('/dorsey/approved-portraits/IMG_9439.webp'));
 });

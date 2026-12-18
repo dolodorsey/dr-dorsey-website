@@ -22,7 +22,7 @@ export default function AppDownloadPrompt() {
     // Shared company hosts keep the existing app-install experience.
     const sharedHosts = new Set(['thekollectivehospitality.com','www.thekollectivehospitality.com','innercircle.thekollectivehospitality.com','houstatlantavegas.com','www.houstatlantavegas.com']);
     const path = window.location.pathname.replace(/\/$/, '') || '/';
-    if (!sharedHosts.has(window.location.hostname) && ['/', '/author/dr-dorsey', '/press', '/dolodorsey'].includes(path)) return;
+    if (!sharedHosts.has(window.location.hostname) && ['/', '/author/dr-dorsey', '/press', '/dolodorsey', '/atlanta-hospitality'].includes(path)) return;
     // Never cover the consultation request form with the app popup.
     if (/^\/(kollective\/)?consult(\/|$)/.test(window.location.pathname)) return;
     setHidden(false);
