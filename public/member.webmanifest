@@ -1,0 +1,38 @@
+{
+  "shortcuts": [
+    {
+      "name": "Event RSVP",
+      "url": "/app#events"
+    },
+    {
+      "name": "Reserve a table",
+      "url": "/app/forms/reserve-table"
+    },
+    {
+      "name": "Member perks",
+      "url": "/app/forms/member-offers"
+    }
+  ],
+  "name": "The Kollective",
+  "short_name": "Kollective",
+  "id": "/app",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#090909",
+  "background_color": "#090909",
+  "icons": [
+    {
+      "src": "/k192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/k512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
