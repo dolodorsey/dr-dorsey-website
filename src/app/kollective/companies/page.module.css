@@ -3,7 +3,7 @@
   --gold2: var(--k-gold-soft, #f3d67d);
   min-height: 100vh;
   color: #f4efe6;
-  font-family: 'Manrope', var(--font-geist), Arial, sans-serif;
+  font-family: var(--type-text);
 }
 
 .nav {
@@ -38,10 +38,10 @@
 }
 
 .nav div a {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
 }
 
 .hero {
@@ -54,17 +54,17 @@
 .kicker {
   margin: 0 0 12px;
   color: var(--gold2);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
 }
 
 .hero h1 {
   max-width: 980px;
   margin-inline: auto;
-  font: 800 clamp(42px, 5.5vw, 78px) / 0.93 Manrope, Arial, sans-serif;
-  letter-spacing: -0.05em;
+  font: 800 clamp(42px, 5.5vw, 78px) / 1 var(--type-sans);
+  letter-spacing: -.028em;
 }
 
 .hero h1 em {
@@ -76,7 +76,7 @@
   max-width: 620px;
   margin: 20px auto 0;
   color: #ffffff9c;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -111,18 +111,18 @@
 .footer p {
   margin: 0;
   color: #ffffff7a;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
 }
 
 .footer a {
   color: var(--gold);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
   text-decoration: none;
 }
 

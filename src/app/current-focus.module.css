@@ -2,10 +2,10 @@
   max-width: 100%;
   padding: 12px;
   color: #f0d995;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--type-serif);
   font-size: clamp(24px, 2.5vw, 40px);
   font-weight: 500;
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.025em;
   text-align: center;
   text-wrap: balance;
@@ -14,11 +14,11 @@
 .actionLabel {
   max-width: 110px;
   color: #f0d995;
-  font-family: 'DM Mono', monospace;
-  font-size: 7px;
+  font-family: var(--type-text);
+  font-size: 15px;
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing:0;
   line-height: 1.35;
   text-align: right;
-  text-transform: uppercase;
+  text-transform:none;
 }

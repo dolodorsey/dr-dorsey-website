@@ -32,9 +32,9 @@ export default function CompaniesPage() {
         <FilmBackdrop animation={motion.drDorsey} opacity={0.2} />
         <p className={styles.kicker}>Companies / current sales focus</p>
         <h1>
-          WHAT WE’RE SELLING.
+          What we’re selling.
           <br />
-          <em>RIGHT NOW.</em>
+          <em>Right now.</em>
         </h1>
         <p>
           The current sales focus across Dr. Dorsey and The Kollective. Every company keeps its own identity,

@@ -35,9 +35,9 @@ export default function KollectiveCompaniesPage() {
         <FilmBackdrop animation={motion.kollectiveGlobal} opacity={0.2} />
         <p className={styles.kicker}>Companies / current sales focus</p>
         <h1>
-          WHAT WE’RE SELLING.
+          What we’re selling.
           <br />
-          <em>RIGHT NOW.</em>
+          <em>Right now.</em>
         </h1>
         <p>
           The current sales focus across The Kollective. Every company stays independent; this page gives

@@ -25,16 +25,16 @@ type CurrentMove = {
  * Everything after them renders four across.
  */
 const currentMoves: CurrentMove[] = [
-  { name: 'ICONIC', kind: 'Live entertainment · concerts · music', href: 'https://iconic-atl.com' },
-  { name: 'BEVCO INTL.', kind: 'Beverage house · 11 distinct consumer brands', href: 'https://bevco-intl.vercel.app' },
-  { name: 'FĚNYX', kind: 'Fashion · performance · lifestyle', href: 'https://fenyx-gules.vercel.app' },
+  { name: 'ICONIC', kind: 'Live entertainment, concerts, music', image: 'https://cdn.shopify.com/s/files/1/0759/7506/5791/files/iconic-concert-animation-v2.webp?v=1789373250', href: 'https://iconic-atl.com' },
+  { name: 'BEVCO INTL.', kind: 'Beverage house with 11 consumer brands', animation: motion.infinityWater, href: 'https://bevco-intl.vercel.app' },
+  { name: 'FĚNYX', kind: 'Fashion, performance, lifestyle', image: 'https://cdn.shopify.com/s/files/1/0759/7506/5791/files/bodega-fenyx-card.webp?v=1790286517', href: 'https://fenyx-gules.vercel.app' },
   { name: 'GOOD TIMES', kind: 'Culture and experience discovery', image: '/dorsey/current/good-times.jpg', href: 'https://www.thegoodtimesworldwide.com' },
   { name: 'STUSH', kind: 'Fashion', image: '/dorsey/current/stush-fashion.jpg', href: 'https://stushusa.com' },
-  { name: 'Pronto Energy', kind: 'BEVCO · energy drink', image: '/dorsey/current/pronto-energy.jpg', href: 'https://prontoenergydrink.com' },
-  { name: 'Infinity Water', kind: 'BEVCO · premium water', image: '/dorsey/current/infinity-water.jpg', href: 'https://watertoinfinity.com' },
-  { name: 'Sole Exchange', kind: 'Community impact · sneaker recovery', href: 'https://soleexchangeworldwide.com' },
+  { name: 'Pronto Energy', kind: 'BEVCO energy drink', image: '/dorsey/current/pronto-energy.jpg', href: 'https://prontoenergydrink.com' },
+  { name: 'Infinity Water', kind: 'BEVCO premium water', image: '/dorsey/current/infinity-water.jpg', href: 'https://watertoinfinity.com' },
+  { name: 'Sole Exchange', kind: 'Community impact, sneaker recovery', href: 'https://soleexchangeworldwide.com' },
   { name: 'S.O.S.', kind: 'Roadside assistance platform', href: 'https://sos-app-website.vercel.app' },
-  { name: 'Mission 365', kind: 'Mission · productivity platform', href: 'https://mission-365.vercel.app' },
+  { name: 'Mission 365', kind: 'Mission and productivity platform', href: 'https://mission-365.vercel.app' },
   { name: 'Hakuna Matata', kind: 'The founder’s field manual', href: BOOK_URL },
 ];
 
@@ -64,7 +64,7 @@ export default function HomePage() {
           <a href="/app">App</a>
           <a href="/links">Links</a>
         </div>
-        <a className={styles.navCta} href="/app?install=1">Download App ↗</a>
+        <a className={styles.navCta} href="/app?install=1">Get the app</a>
         <button
           className={styles.menuButton}
           onClick={() => setMenu((open) => !open)}
@@ -109,7 +109,7 @@ export default function HomePage() {
         <FilmBackdrop animation={motion.kollectiveGlobal} opacity={0.16} />
         <header>
           <p className={styles.kicker}>The departments</p>
-          <h2>FOCUSED DEPARTMENTS. <em>ONE ENTERPRISE.</em></h2>
+          <h2>Focused departments. <em>One enterprise.</em></h2>
           <span>Every department runs its own companies, audience, economics, and atmosphere.</span>
         </header>
         <DepartmentGrid items={departments} />
@@ -123,7 +123,7 @@ export default function HomePage() {
       <section className={`${styles.current} k-surface k-emblem k-edge`}>
         <header>
           <p className={styles.kicker}>Current / moving now</p>
-          <h2>THE WORK IS <em>ALIVE.</em></h2>
+          <h2>The work is <em>alive.</em></h2>
           <span>Events, products, campaigns, and releases with a direct route to action.</span>
         </header>
         <div className={styles.currentGrid}>
@@ -143,11 +143,11 @@ export default function HomePage() {
         <div className={styles.manifestoCopy}>
           <p>The founder’s code</p>
           <h2>
-            LIVE FOR TODAY.
+            Live for today.
             <br />
-            PLAN FOR TOMORROW.
+            Plan for tomorrow.
             <br />
-            <em>PARTY TONIGHT.</em>
+            <em>Party tonight.</em>
           </h2>
           <p>
             Ambition without a life is empty. A life without a plan is fragile.
@@ -165,11 +165,11 @@ export default function HomePage() {
         <div className={styles.architectCopy}>
           <p className={styles.kicker}>The architect / not the influencer</p>
           <h2>
-            THE WORK ISN’T
+            The work isn’t
             <br />
-            ONE COMPANY.
+            one company.
             <br />
-            <em>IT’S THE SYSTEM.</em>
+            <em>It’s the system.</em>
           </h2>
           <div className={styles.architectBody}>
             <p>
@@ -202,9 +202,9 @@ export default function HomePage() {
           <img src="/dorsey/kollective.png" alt="The Kollective" />
           <p className={styles.kicker}>The enterprise expression</p>
           <h2>
-            SEPARATE BRANDS.
+            Separate brands.
             <br />
-            <em>SHARED LEVERAGE.</em>
+            <em>Shared leverage.</em>
           </h2>
           <p>
             The Kollective is where the method becomes an ecosystem: independent
@@ -222,9 +222,9 @@ export default function HomePage() {
         <div className={styles.bookCopy}>
           <p className={styles.kicker}>The founder’s field manual</p>
           <h2>
-            HAKUNA
+            Hakuna
             <br />
-            <em>MATATA.</em>
+            <em>Matata.</em>
           </h2>
           <blockquote>“The mindset behind the machine.”</blockquote>
           <p>
@@ -257,9 +257,9 @@ export default function HomePage() {
       <section className={`${styles.access} k-surface k-surface-deep k-edge`} id="access">
         <p className={styles.kicker}>Direct access / choose the move</p>
         <h2>
-          STRATEGY. SPEAKING.
+          Strategy. Speaking.
           <br />
-          PARTNERSHIP. <em>ENTRY.</em>
+          Partnership. <em>Entry.</em>
         </h2>
         <div className={styles.accessGrid}>
           <a href="/consult"><span>01</span><b>Private Strategy</b><small>Book a consultation</small><i>↗</i></a>
@@ -273,7 +273,7 @@ export default function HomePage() {
 
       <footer className={styles.footer}>
         <img src="/dorsey/logo.png" alt="Dr. Dorsey" />
-        <p>LIVE FOR TODAY. PLAN FOR TOMORROW. PARTY TONIGHT.</p>
+        <p>Live for today. Plan for tomorrow. Party tonight.</p>
         <div>
           <a href="/kollective">The Kollective</a>
           <a href="https://111atl.com">111ATL</a>

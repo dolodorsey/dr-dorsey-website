@@ -51,9 +51,9 @@ export default function KollectivePage() {
         <div className={heroStyles.heroShade} aria-hidden="true" />
         <div className={heroStyles.heroGhost} aria-hidden="true">KOLLECTIVE</div>
         <div className={heroStyles.heroIdentity}>
-          <p>THE KOLLECTIVE HOSPITALITY GROUP</p>
+          <p>The Kollective Hospitality Group</p>
           <h1>A house of<br /><em>independent brands.</em></h1>
-          <div><span>HOSPITALITY</span><i>•</i><span>ENTERTAINMENT</span><i>•</i><span>CONSUMER</span><i>•</i><span>TECHNOLOGY</span></div>
+          <div><span>Hospitality</span><i>•</i><span>Entertainment</span><i>•</i><span>Consumer</span><i>•</i><span>Technology</span></div>
         </div>
         <a className={styles.scrollCue} href="#departments"><span /></a>
       </section>
@@ -71,12 +71,12 @@ export default function KollectivePage() {
         <FilmBackdrop animation={motion.kollectiveGlobal} opacity={0.15} />
         <header className={`${styles.sectionHead} ${upgradeStyles.compactSectionHead}`}>
           <div><p className={styles.kicker}>The companies</p><h2>Live for today.<br />Plan for tomorrow.<br />Party tonight!</h2></div>
-          <p>Every division runs its own companies, audience, economics, and atmosphere. Every card routes to a direct company site or the correct internal access page.</p>
+          <p>Every division runs its own companies, audience, economics, and atmosphere.</p>
         </header>
         <DepartmentGrid items={kollectiveDepartments} />
         <div className={upgradeStyles.bookActions} style={{ marginTop: 30, justifyContent: 'center' }}>
           <a className={upgradeStyles.goldButton} href="/companies">See every company</a>
-          <a className={upgradeStyles.lineButton} href="/events">Open Current Culture</a>
+          <a className={upgradeStyles.lineButton} href="/events">See what’s current</a>
         </div>
       </section>
 
