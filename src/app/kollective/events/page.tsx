@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import SectionHub from '../_components/SectionHub';
 import { eventMotion } from '@/lib/event-motion';
-import { BLACK_BALL_TICKETS, kollectiveSeason } from '@/lib/kollective-season';
+import { CHAMPAGNE_BALL_TICKETS, kollectiveSeason } from '@/lib/kollective-season';
 
 export const metadata: Metadata = {
   title: 'Current — The Kollective',
@@ -12,14 +12,14 @@ export default function CurrentPage() {
   return (
     <SectionHub
       active="current"
-      eyebrow="CURRENT CULTURE"
+      eyebrow="Current culture"
       title="What is moving now."
       intro="The live calendar, featured experiences, reservations, RSVPs, and the shortest path into what The Kollective is producing right now."
-      heroAnimation={eventMotion.blackBall}
+      heroAnimation={eventMotion.champagneBall}
       metrics={[
-        { value: 'NOV 21–DEC 31', label: 'The current season in Atlanta' },
-        { value: '4 LIVE', label: 'Focused event discovery without portfolio clutter' },
-        { value: 'ONE APP', label: 'RSVP, reserve, discover, and receive updates' },
+        { value: 'New Year’s Eve', label: 'Champagne Ball closes the season in Atlanta' },
+        { value: `${kollectiveSeason.length} live`, label: 'Events open right now' },
+        { value: 'One app', label: 'RSVP, reserve, discover, and receive updates' },
       ]}
       features={kollectiveSeason.map((event) => ({
         eyebrow: event.date,
@@ -32,7 +32,7 @@ export default function CurrentPage() {
       }))}
       groups={[
         {
-          eyebrow: 'PLAN THE NIGHT',
+          eyebrow: 'Plan the night',
           title: 'Access before arrival.',
           description: 'Handle the practical move first. Use the correct path for guest lists, tables, celebrations, and event questions.',
           items: [
@@ -42,7 +42,7 @@ export default function CurrentPage() {
           ],
         },
         {
-          eyebrow: 'CURRENT PLATFORMS',
+          eyebrow: 'Current platforms',
           title: 'Keep discovery live.',
           description: 'Use the customer platforms for ongoing discovery while every event keeps its own verified listing and terms.',
           items: [
@@ -52,7 +52,7 @@ export default function CurrentPage() {
           ],
         },
       ]}
-      primaryAction={{ label: 'Get Black Ball Tickets', href: BLACK_BALL_TICKETS }}
+      primaryAction={{ label: 'Get Champagne Ball tickets', href: CHAMPAGNE_BALL_TICKETS }}
       secondaryAction={{ label: 'Reserve a Table', href: '/app/forms/reserve-table' }}
     />
   );

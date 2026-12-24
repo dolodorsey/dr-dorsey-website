@@ -18,7 +18,7 @@
   padding-bottom: 140px;
   background: var(--bg);
   color: var(--text);
-  font-family: Manrope, Inter, system-ui, sans-serif;
+  font-family: var(--type-sans);
   font-weight: 500;
   -webkit-font-smoothing: antialiased;
   /* step out of the app shell's rounded frame so the page runs edge to edge */

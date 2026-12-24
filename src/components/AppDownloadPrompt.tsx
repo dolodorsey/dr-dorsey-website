@@ -24,10 +24,8 @@ export default function AppDownloadPrompt() {
     setApple(/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
     const onPrompt = (event: Event) => { event.preventDefault(); setPrompt(event as InstallPrompt); };
     window.addEventListener('beforeinstallprompt', onPrompt);
-    const timer = window.setTimeout(() => {
-      if (sessionStorage.getItem('kollective-download-prompt') !== 'seen') setOpen(true);
-    }, 1100);
-    return () => { window.clearTimeout(timer); window.removeEventListener('beforeinstallprompt', onPrompt); };
+    // The sheet opens only when a visitor taps the button. It never covers a page on its own.
+    return () => window.removeEventListener('beforeinstallprompt', onPrompt);
   }, []);
 
   async function install() {
@@ -36,7 +34,6 @@ export default function AppDownloadPrompt() {
       await prompt.userChoice;
       setPrompt(null);
       setOpen(false);
-      sessionStorage.setItem('kollective-download-prompt', 'seen');
       return;
     }
     window.location.href = '/app?install=1';
@@ -44,24 +41,23 @@ export default function AppDownloadPrompt() {
 
   function close() {
     setOpen(false);
-    sessionStorage.setItem('kollective-download-prompt', 'seen');
   }
 
   if (hidden) return null;
 
   return (
     <>
-      <button className={styles.floating} onClick={() => setOpen(true)} type="button">DOWNLOAD APP</button>
+      <button className={styles.floating} onClick={() => setOpen(true)} type="button">Get the app</button>
       {open ? (
         <div className={styles.overlay} role="dialog" aria-modal="true" aria-labelledby="download-app-title" onMouseDown={(event) => event.target === event.currentTarget && close()}>
           <section className={styles.sheet}>
             <button className={styles.close} type="button" onClick={close} aria-label="Close">×</button>
-            <div className={styles.visual} style={{ backgroundImage: `url("${DOOR}")` }}><span>YOUR ACCESS STARTS HERE</span></div>
+            <div className={styles.visual} style={{ backgroundImage: `url("${DOOR}")` }}><span>Your access starts here</span></div>
             <div className={styles.copy}>
-              <p>THE KOLLECTIVE CUSTOMER APP</p>
+              <p>The Kollective app</p>
               <h2 id="download-app-title">One icon. Direct access.</h2>
               <span>RSVP, reserve, join, shop, and reach the right Kollective team without searching through multiple sites.</span>
-              <button type="button" onClick={install}>{prompt ? 'INSTALL KOLLECTIVE NOW' : apple ? 'OPEN iPHONE INSTALL STEPS' : 'DOWNLOAD APP'}</button>
+              <button type="button" onClick={install}>{prompt ? 'Install now' : apple ? 'See iPhone steps' : 'Get the app'}</button>
               <small>{apple ? 'On iPhone: Safari → Share → Add to Home Screen.' : 'The browser will open its secure installation prompt when supported.'}</small>
             </div>
           </section>

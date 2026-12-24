@@ -56,9 +56,9 @@ export const brands: Record<BrandKey, BrandTokens> = {
     surface: '#100d09',
     cream: '#f4efe6',
     paper: '#eae3d6',
-    display: "Georgia, 'Times New Roman', serif",
+    display: "'Dorsey Display', Georgia, 'Times New Roman', serif",
     displayWeight: 400,
-    displayTracking: '-0.04em',
+    displayTracking: '-0.02em',
   },
   kollective: {
     name: 'The Kollective',
@@ -70,9 +70,9 @@ export const brands: Record<BrandKey, BrandTokens> = {
     surface: '#111110',
     cream: '#f2f0ea',
     paper: '#f2f0ea',
-    display: 'Manrope, Inter, Arial, sans-serif',
-    displayWeight: 800,
-    displayTracking: '-0.055em',
+    display: "'Kollective Display', Manrope, Inter, Arial, sans-serif",
+    displayWeight: 700,
+    displayTracking: '-0.03em',
   },
 };
 

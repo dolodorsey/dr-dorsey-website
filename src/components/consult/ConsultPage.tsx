@@ -27,7 +27,6 @@ export default function ConsultPage({ theme }: { theme: 'dorsey' | 'kollective' 
 
       <div className={styles.heroWrap}>
       <header className={styles.hero}>
-        <p className={styles.kicker}>{k ? 'The Kollective · Private strategy with the founder' : 'Dr. Dorsey · Private strategy'}</p>
         <h1>
           Bring the <em>bottleneck.</em>
         </h1>
@@ -44,15 +43,14 @@ export default function ConsultPage({ theme }: { theme: 'dorsey' | 'kollective' 
       </figure>
       </div>
 
-      <section className={styles.steps} aria-label="How it works">
+      <ol className={styles.steps} aria-label="How it works">
         {STEPS.map(([t, b], i) => (
-          <div key={t}><span>{String(i + 1).padStart(2, '0')}</span><b>{t}</b><p>{b}</p></div>
+          <li key={t}><span>{i + 1}</span><b>{t}</b><p>{b}</p></li>
         ))}
-      </section>
+      </ol>
 
       <section className={styles.formWrap} id="request" aria-label="Consultation request form">
         <div className={styles.formHead}>
-          <p className={styles.kicker}>Consultation request</p>
           <h2>Tell us where you are.</h2>
           <p>Takes about five minutes. The more specific you are, the better the session.</p>
         </div>

@@ -36,7 +36,7 @@ const items = [
 
 export default function EventsPage() {
   return (
-    <main style={{ minHeight: '100svh', background: '#050505', color: '#f5f0e8', fontFamily: 'Manrope, Inter, sans-serif' }}>
+    <main style={{ minHeight: '100svh', background: '#050505', color: '#f5f0e8', fontFamily: 'var(--type-sans)' }}>
       <nav style={{ position: 'sticky', top: 0, zIndex: 30, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18, padding: '18px clamp(18px,4vw,64px)', background: 'rgba(5,5,5,.9)', backdropFilter: 'blur(18px)', borderBottom: '1px solid rgba(216,176,76,.18)' }}>
         <a href="/" style={{ color: '#f5f0e8', textDecoration: 'none', fontWeight: 900, letterSpacing: '.18em' }}>DR. DORSEY</a>
         <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
