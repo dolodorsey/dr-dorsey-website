@@ -13,12 +13,14 @@ const routes = [
   { title: 'Media & press', text: 'Editorial inquiries, interview requests, and the official source center.', href: '/press', action: 'Visit the media center' },
   { title: 'The work', text: 'Explore the independent companies and initiatives across The Kollective.', href: 'https://thekollectivehospitality.com', action: 'Explore the enterprise' },
 ];
-function campaignURL(href: string, lane: string) {
+function campaignURL(href: string, lane: string, input: Record<string, string | string[] | undefined>) {
   const [path, hash] = href.split('#');
-  const url = path + (path.includes('?') ? '&' : '?') + 'utm_source=reintroduction&utm_medium=site&utm_campaign=dorsey_2027&utm_content=' + encodeURIComponent(lane);
+  const choose = (key: string, fallback: string) => typeof input[key] === 'string' ? (input[key] as string).slice(0,100) : fallback;
+  const track = new URLSearchParams({utm_source:choose('utm_source','reintroduction'),utm_medium:choose('utm_medium','site'),utm_campaign:choose('utm_campaign','dorsey_2027'),utm_content:choose('utm_content',lane),ref:lane});
+  const url = path + (path.includes('?') ? '&' : '?') + track.toString();
   return hash ? url + '#' + hash : url;
 }
-export default function ReintroductionPage() {
+export default function ReintroductionPage({ searchParams = {} }: { searchParams?: Record<string, string | string[] | undefined> }) {
   return <main className="dorsey-reintro">
     <style>{`
       .dorsey-reintro{background:#0a0a0a;color:#f4efe5;min-height:100vh;font-family:Inter,Arial,sans-serif;overflow:hidden}
@@ -32,8 +34,8 @@ export default function ReintroductionPage() {
       .dorsey-reintro h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(48px,7vw,100px);letter-spacing:-.06em;line-height:.95;margin:0 0 30px}
       .dorsey-reintro h1 em{color:#d6b673;font-weight:400}
       .dorsey-reintro .hero p.description{font-size:clamp(16px,2vw,20px);line-height:1.6;max-width:550px;color:#dad2c4;margin:0 0 30px}
-      .dorsey-reintro .portrait{min-height:420px;position:relative;background:#191715}
-      .dorsey-reintro .portrait img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 30%}
+      .dorsey-reintro .portrait{min-height:420px;position:relative;background:#dfc9a1}
+      .dorsey-reintro .portrait img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;object-position:center}
       .dorsey-reintro .actions{display:flex;gap:12px;flex-wrap:wrap}.dorsey-reintro .button{display:inline-flex;align-items:center;padding:15px 20px;background:#d6b673;color:#0a0a0a;font-size:14px;font-weight:750}.dorsey-reintro .outline{background:transparent;color:#f4efe5;border:1px solid #82745b}
       .dorsey-reintro .directory{max-width:1420px;margin:auto;padding:70px clamp(22px,6vw,84px)}
       .dorsey-reintro h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,5vw,62px);margin:0 0 30px;line-height:1.05}
@@ -50,12 +52,12 @@ export default function ReintroductionPage() {
         <p className="eyebrow">The reintroduction · 2027</p>
         <h1>Allow me to <em>reintroduce myself.</em></h1>
         <p className="description">Entrepreneur. Author. Cultural operator. Calculated crazy. I’m entering a season of deliberate execution, bigger vision, and work that speaks for itself.</p>
-        <div className="actions"><a className="button" href={campaignURL('/consult','strategy')}>Work with me ↗</a><a className="button outline" href="#connect">Explore the work</a></div>
+        <div className="actions"><a className="button" href={campaignURL('/consult','strategy',searchParams)}>Work with me ↗</a><a className="button outline" href="#connect">Explore the work</a></div>
       </div>
-      <div className="portrait"><img src="/dorsey/profile.webp" alt="Dr. DoLo Dorsey" /></div>
+      <div className="portrait"><img src="/dorsey/profile.webp" alt="Existing Dr. Dorsey founder editorial profile" /></div>
     </section>
     <section className="directory" id="connect"><p className="eyebrow">Connect with Dr. Dorsey</p><h2>Choose your next move.</h2>
-      <div className="routes">{routes.map(r=><a className="route" href={campaignURL(r.href,r.title.toLowerCase().replace(/[^a-z]+/g,'_'))} key={r.title}><h3>{r.title}</h3><p>{r.text}</p><strong>{r.action} ↗</strong></a>)}</div>
+      <div className="routes">{routes.map(r=><a className="route" href={campaignURL(r.href,r.title.toLowerCase().replace(/[^a-z]+/g,'_'),searchParams)} key={r.title}><h3>{r.title}</h3><p>{r.text}</p><strong>{r.action} ↗</strong></a>)}</div>
     </section>
     <footer><span>Dr. DoLo Dorsey</span><a href="/author/dr-dorsey">About the founder</a><a href="/privacy">Privacy</a><a href="/">Official website</a></footer>
   </main>;
