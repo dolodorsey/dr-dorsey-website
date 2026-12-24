@@ -33,6 +33,20 @@ export function middleware(request: NextRequest) {
     }
   }
 
+  // Private teammate dashboards. Each person opens theirs from a link (#t=...); the page itself holds no data.
+  // Only The Kollective's address serves it. The public team page stays at /team.
+  if (pathname === '/team-dashboard' || pathname === '/team-dashboard/index.html') {
+    const url = request.nextUrl.clone();
+    if (!KOLLECTIVE_HOSTS.has(hostname) && !hostname.endsWith('.vercel.app') && hostname !== 'localhost') return new NextResponse('Not found', { status: 404 });
+    url.pathname = '/team-dashboard/index.html';
+    const page = NextResponse.rewrite(url);
+    page.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    page.headers.set('Referrer-Policy', 'no-referrer');
+    page.headers.set('X-Frame-Options', 'DENY');
+    page.headers.set('Cache-Control', 'no-store');
+    return page;
+  }
+
   if (KOLLECTIVE_HOSTS.has(hostname) && pathname === '/inner-circle') {
     return NextResponse.redirect(new URL('https://innercircle.thekollectivehospitality.com'));
   }
@@ -64,5 +78,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)'],
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)', '/team-dashboard/index.html'],
 };
