@@ -26,7 +26,7 @@ export default function AuthorProfilePage() {
       '@id': 'https://doctordorsey.com/author/dr-dorsey#person',
       '@type': 'Person',
       name: 'Dr. DoLo Dorsey',
-      alternateName: ['Dr. Dorsey', 'DoLo Dorsey'],
+      alternateName: ['Dr. Dorsey', 'DoLo Dorsey', 'DoloDorsey'],
       url: 'https://doctordorsey.com',
       jobTitle: 'Founder & CEO',
       description: 'Founder, author, operator and enterprise architect behind The Kollective.',
@@ -55,7 +55,7 @@ export default function AuthorProfilePage() {
         <p className={styles.eyebrow}>Canonical identity · author · founder</p>
         <h1>Dr. DoLo <em>Dorsey.</em></h1>
         <p className={styles.lead}>Founder, author, operator and enterprise architect behind The Kollective. This page is the canonical identity source for bylines, published ideas and media attribution across the Dr. Dorsey platform.</p>
-        <div className={styles.actions}><a href="/insights">Read insights</a><a href="/forms/speaking">Speaking & appearances</a><a href="/press">Media center</a></div>
+        <div className={styles.actions}><a href="/insights">Read insights</a><a href="/forms/speaking">Speaking & appearances</a><a href="/press">Media center</a><a href="/dolodorsey">DoloDorsey public profiles</a></div>
       </header>
 
       <section className={styles.section}>
@@ -74,6 +74,20 @@ export default function AuthorProfilePage() {
             <div className={styles.fact}><strong>Enterprise</strong><span>The Kollective</span></div>
             <div className={styles.fact}><strong>Media requests</strong><span>Routed through the official media form</span></div>
           </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.sectionInner}>
+          <div className={styles.sectionHeader}><p>Public identity</p><div><h2>Dr. Dorsey and DoloDorsey.</h2><span>Dr. DoLo Dorsey is the professional name used on this official founder and author platform. DoloDorsey is the public-facing account name used on the linked Instagram and LinkedIn profiles. Both refer to the same person.</span></div></div>
+          <div className={styles.actions}><a href="/dolodorsey">DoloDorsey profile directory</a><a href="/press">Media sources</a></div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.sectionInner}>
+          <div className={styles.sectionHeader}><p>Independent reporting</p><div><h2>A documented hospitality milestone.</h2><span>On October 22, 2020, What Now Atlanta identified Bryan “Dolo” Dorsey among the new owners of GoodFellas Pizza Midtown and described plans for a second location. The report also identified his club ownership at that time. This is historical reporting, not a statement about present-day ownership.</span></div></div>
+          <div className={styles.actions}><a href="https://whatnow.com/atlanta/restaurants/goodfellas-grand-re-opening-in-midtown-includes-new-home-park-pizzeria/">Read the original report ↗</a></div>
         </div>
       </section>
 
