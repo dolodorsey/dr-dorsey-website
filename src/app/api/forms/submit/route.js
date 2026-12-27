@@ -32,13 +32,30 @@ export async function POST(request) {
   const HIRING_COMPANIES = new Set(COMPANIES.map((company) => company.key));
   const companyKey = cleanText(body.company_key, 40);
   const brandKey =
-    source === 'kollective-hiring'
+    source === 'nfc-donation'
+      ? (formData.donation_kind === 'shoes' ? 'sole_exchange' : ({dorsey:'dr_dorsey',kollective:'the_kollective','sole-exchange':'sole_exchange'})[formData.source_card])
+      : source === 'kollective-hiring'
       ? HIRING_COMPANIES.has(companyKey) ? companyKey : 'the_kollective'
       : source === 'kollective-app'
         ? 'the_kollective'
         : source === 'inner-circle'
           ? 'inner_circle'
           : 'dr_dorsey';
+
+  // NFC donation inquiries reuse the existing receipt flow; no payment is collected.
+  if (source === 'nfc-donation') {
+    const kinds = new Set(['shoes','items','money','time']);
+    const cards = new Set(['dorsey','kollective','sole-exchange']);
+    if (formType !== 'inquiry' || !kinds.has(formData.donation_kind) || !cards.has(formData.source_card) || !brandKey || cleanText(formData.message,3000).length < 2) {
+      return NextResponse.json({ error: 'Choose a donation type and provide donation details.' }, { status: 400 });
+    }
+    formData.message = cleanText(formData.message,3000);
+    formData.subject = 'Donation inquiry — ' + ({shoes:'Shoes / sneakers',items:'Other items',money:'Money pledge',time:'Time / services'})[formData.donation_kind];
+    formData.donation_payment = false;
+    delete formData.sms_consent;
+    delete formData.request_type;
+    delete formData.email_marketing_consent;
+  }
 
   // Hiring page bot trap: a hidden field people never see, plus a minimum fill time.
   // Bots get a normal-looking answer and nothing is saved or emailed.
