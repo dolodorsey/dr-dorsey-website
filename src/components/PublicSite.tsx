@@ -1,6 +1,6 @@
 import s from './PublicSite.module.css';
 import { motion } from '@/lib/motion';
-import { SB, BOOK_URL } from '@/lib/enterprise';
+import { BOOK_URL } from '@/lib/enterprise';
 import { withoutRetired } from '@/lib/roster';
 import { getCollectionProducts, productPageUrl, formatPrice, CART_ORIGIN } from '@/lib/shopify';
 
@@ -30,11 +30,11 @@ const more = [
   ['Infinity Water', 'Premium water', 'watertoinfinity.com'],
 ];
 const originals = [
-  ['Opium ATL', 'Nightlife', motion.opium],
-  ['Goodfellas Pizza & Wings', 'Pizza and wings', motion.goodfellasAlt],
-  ['Hungry AF', 'Fast casual', motion.hungryAf],
-  ['Sea Salt ATL', 'Seafood', motion.seaSaltAlt],
-  ['Tulum ATL', 'Dining and nightlife', motion.tulum],
+  ['Opium ATL', 'Nightlife', 'opium', 'opiumatl.com'],
+  ['Goodfellas Pizza & Wings', 'Pizza and wings', 'goodfellas', 'tharealgoodfellas.com'],
+  ['Hungry AF', 'Fast casual', 'hungry-af', 'thehungryaf.com'],
+  ['Sea Salt ATL', 'Seafood', 'sea-salt', 'seasalthowellmill.com'],
+  ['Tulum ATL', 'Dining and nightlife', 'tulum', 'tulumatl.com'],
 ] as const;
 const bio = 'Dr. DoLo Dorsey founded The Kollective Hospitality Group. His work in Atlanta spans restaurants, nightlife and live events, from Goodfellas Pizza & Wings to the Parking Lot Concerts.';
 function Actions({links}:{links:string[][]}) {
@@ -44,7 +44,7 @@ export function Frame({k,children}:{k:boolean;children:React.ReactNode}) {
   const links = k ? [['Events','/events'],['Brands','/companies'],['The OGs','/companies#originals'],['Merch','/shop'],['Join','/team']] : [['About','/author/dr-dorsey'],['Events','/events'],['Portfolio','/companies'],['Book & merch','/shop'],['Press','/press']];
   return <div className={s.site} data-house={k?'group':'founder'}>
     <header className={s.head}>
-      <a href="/" className={s.brand}><img src={k?SB+'/dr_dorsey/00-brand-assets/logos/kollective-emblem-gold-white.png':'/dorsey/logo.png'} alt={k?'The Kollective':'Dr. Dorsey'}/>{k&&<b>The Kollective</b>}</a>
+      <a href="/" className={s.brand}><img src={k?'/tap/logos/kollective-emblem.webp':'/dorsey/logo.png'} alt={k?'The Kollective':'Dr. Dorsey'}/>{k&&<b>The Kollective</b>}</a>
       <nav aria-label="Main">{links.map(([label,url])=><a key={label} href={url}>{label}</a>)}</nav>
       <a className={s.cta} href={k?partner:'/consult'}>{k?'Partner with us':'Consulting'} ↗</a>
     </header>
@@ -56,17 +56,18 @@ export function Frame({k,children}:{k:boolean;children:React.ReactNode}) {
     </footer>
   </div>;
 }
+const marks:Record<string,string>={'S.O.S.':'sos','Good Times':'good-times','Sole Exchange':'sole-exchange','American Track & Field':'atf'};
 function Brands({rows}:{rows:string[][]}) {
   return <div className={s.grid}>{withoutRetired(rows,r=>r[0]).map(([name,desc,host,color])=>
     <a className={s.tile} key={name} href={'https://'+host+'/'} style={{borderTopColor:color||'var(--accent)'}}>
-      <span style={{color:color||'var(--accent)'}}>{desc} ↗</span><strong>{name}</strong>
+      <span style={{color:color||'var(--accent)'}}>{desc} ↗</span>{marks[name]&&<img className={s.mark} loading="lazy" src={'/tap/logos/'+marks[name]+'.webp'} alt=""/>}<strong>{name}</strong>
     </a>)}</div>;
 }
 function History(){
   return <section id="originals" className={s.block}><small>Atlanta · Hospitality history</small><h2>The OGs</h2>
     <p>Five of the original names behind The Kollective’s restaurants and nightlife.</p>
-    <div className={s.archive}>{originals.map(([name,category,asset])=><figure key={name}>
-      <img loading="lazy" src={asset.poster} alt=""/><figcaption>{name}<span>{category}</span></figcaption>
+    <div className={s.archive}>{originals.map(([name,category,asset,host])=><figure key={name}>
+      <a href={'https://'+host+'/'}><img loading="lazy" src={'/tap/logos/'+asset+'.webp'} alt=""/>{name}<span>{category} ↗</span></a>
     </figure>)}</div>
   </section>;
 }
@@ -88,12 +89,12 @@ export function PublicPage({k=false,view='home'}:{k?:boolean;view?:string}){
     {home&&!k&&<section className={s.split}><img loading="lazy" src="/dorsey/architect.webp" alt="Dr. Dorsey"/><div><small>Atlanta · Washington, D.C.</small><h2>Meet the founder</h2><p>{bio}</p><Actions links={[[ 'Explore the portfolio','/companies'],['Private strategy','/consult']]}/></div></section>}
     {(portfolio||(home&&k))&&<section className={s.block} id="focus"><small>{k?'The Kollective':'Dr. Dorsey · Portfolio'}</small>
       {home?<h2>In focus</h2>:<h1>In focus</h1>}<Brands rows={focus}/>
-      {home?<Actions links={[[ 'More brands','/companies#brands'],['The OGs','/companies#originals']]}/>:<Actions links={[[ 'All public brands','#brands'],['The OGs','#originals'],['Shop merch','/shop']]}/>}
+      {home?<Actions links={[[ 'More brands','/companies#brands'],['The OGs','/companies#originals']]}/>:<Actions links={[[ 'More brands','#brands'],['The OGs','#originals'],['Shop merch','/shop']]}/>}
     </section>}
     {portfolio&&<><section id="brands" className={s.block}><h2>More brands</h2><Brands rows={k?more:[...more,['Casper Group','Restaurant concepts','caspergroupworldwide.com']]}/></section><History/></>}
     {home&&!k&&<Book/>}
     {home&&k&&<section className={s.block}><small>Partnerships & careers</small><h2>Work with us</h2><Actions links={[[ 'Propose a partnership',partner],['Join the team','/team']]}/></section>}
-    {view==='events'&&<section className={s.block}><small>Atlanta</small><h1>Events</h1><p>Find a night out, explore live shows or follow a team. Check each organizer’s page for dates and availability.</p><Brands rows={[focus[2],more[2],more[0],focus[1]]}/><Actions links={k?[['Event partnerships',partner]]:[['Book Dr. Dorsey',speaking]]}/></section>}
+    {view==='events'&&<section className={s.block}><small>Atlanta</small><h1>Events</h1><p>Find a night out, explore live shows or follow a team. Check each organizer’s page for dates and availability.</p><Brands rows={[focus[2],more[2],more[0],focus[1]]}/><Actions links={k?[['RSVP','/app/forms/rsvp'],['Reserve a table','/app/forms/reserve-table'],['Event partnerships',partner]]:[['Book Dr. Dorsey',speaking]]}/></section>}
     {view==='team'&&<section className={s.block}><small>The Kollective</small><h1>Join the team</h1><p>Tell us what you do, where you’re based and when you’re available. Choose paid work or volunteering on the application.</p><Actions links={[[ 'Apply or volunteer',k?hiring:group+hiring],['Partnerships',k?partner:group+partner]]}/></section>}
     {view==='access'&&<section className={s.block}><small>{k?'The Kollective':'Dr. Dorsey'}</small><h1>Get in touch</h1>
       <Actions links={k?[['Partnerships',partner],['Apply or volunteer',hiring],['General inquiry','/app/forms/inquiry']]:[['Consulting','/consult'],['Speaking',speaking],['Press',media],['General inquiry','/forms/inquiry']]}/></section>}

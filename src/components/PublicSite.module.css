@@ -45,3 +45,4 @@
 @media(max-width:640px){.site{--pad:18px}.split{grid-template-columns:1fr}.split>img{max-height:310px}.hero{min-height:60svh}.hero h1{font-size:11.5vw}.grid,.archive,.products{gap:12px}.tile{min-height:165px;padding:14px}.tile span{font-size:10px;letter-spacing:.06em}.actions a{font-size:13px;padding:10px 13px}.brand{font-size:16px}.foot{gap:6px 18px}.foot a:first-child{width:100%}.products span{font-size:15px}}
 @media(max-width:380px){.site{--pad:14px}.head nav{font-size:12px}.brand b{font-size:14px}.grid{grid-template-columns:1fr}.tile{min-height:128px}.hero h1{font-size:12vw}}
 @media(prefers-reduced-motion:reduce){.hero video{display:none}.hero{background:linear-gradient(130deg,#3b3024,#080808)}}
+.mark{width:100%;height:clamp(74px,8vw,135px);object-fit:contain}.archive img{padding:12px}.archive a{display:block}.grid:has(.mark) .tile{gap:16px}.grid:has(.mark) strong{min-height:2.2em}.grid:has(.mark) span{min-height:3em}

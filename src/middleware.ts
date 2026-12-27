@@ -70,7 +70,7 @@ export function middleware(request: NextRequest) {
     const group = KOLLECTIVE_HOSTS.has(hostname);
     const relative = pathname.replace(/^\/kollective(?=\/|$)/, '') || '/';
     const aliases: Record<string,string> = {
-      '/brands':'/companies','/portfolio':'/companies','/directory':'/companies','/entities':'/companies',
+      '/forms':'/access','/brands':'/companies','/portfolio':'/companies','/directory':'/companies','/entities':'/companies',
       '/kollective-portfolio':'/companies','/links':'/access','/network':'/access',
       '/store':'/shop','/merch':'/shop','/upcoming':'/events',
       '/university':'/companies','/tribe':'/companies',
