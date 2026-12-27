@@ -6,7 +6,7 @@ function setup({reduced=false,rejectInitial=false,hidden=false}={}){
  const video=emitter({paused:true,autoplay:true,muted:true,play(){count++;if(reject){reject=false;return Promise.reject(Object.assign(Error('policy blocked'),{name:'NotAllowedError'}))}this.paused=false;this.fire('play');return Promise.resolve()},pause(){this.paused=true;this.fire('pause')}});
  const control=emitter({hidden:false,textContent:'',setAttribute(k,v){this[k]=v},contains(t){return t===this}});
  const reduce=emitter({matches:reduced});
- const doc=emitter({documentElement:{dataset:{card:'dorsey'}},visibilityState:hidden?'hidden':'visible',querySelectorAll(){return []},getElementById(){return null},querySelector(sel){return sel==='[data-header-video]'?video:sel==='[data-motion-control]'?control:null}});
+ const doc=emitter({body:{classList:{contains(){return false}}},documentElement:{dataset:{card:'dorsey'}},visibilityState:hidden?'hidden':'visible',querySelectorAll(){return []},getElementById(){return null},querySelector(sel){return sel==='[data-header-video]'?video:sel==='[data-motion-control]'?control:null}});
  const window=emitter({matchMedia(){return reduce}});
  vm.runInNewContext(code,{window,document:doc,location:{href:'https://example.invalid/tap/dorsey.html?tag=T',search:'?tag=T',hash:''},URL,URLSearchParams,navigator:{},requestAnimationFrame(f){f()}});
  return {video,control,reduce,doc,window,get count(){return count}};
