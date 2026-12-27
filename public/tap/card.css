@@ -49,3 +49,20 @@ html[data-card="sole-exchange"] .footer{border-color:#d9d0c3}
 @media(min-width:620px){body{padding:26px 0 46px;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 10%,var(--bg)),var(--bg) 57%)}.shell{border-radius:28px;box-shadow:0 25px 100px #0007;border:1px solid #ffffff13}.hero{min-height:365px}.main{padding-left:25px;padding-right:25px}}
 @media(max-width:350px){.hero{padding-left:16px;padding-right:16px}.main{padding-left:13px;padding-right:13px}.tile{padding:15px 11px}.tile strong{font-size:14px}.tile small{font-size:12px}.hero-copy h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Final visual QA: prioritize the portrait and conversational actions. */
+html[data-card="dorsey"] .hero{background:#10100f}
+html[data-card="dorsey"] .portrait-crop{position:absolute;inset:0 0 0 auto;width:min(55%,270px);overflow:hidden;z-index:-3}
+html[data-card="dorsey"] .portrait-crop .cover{position:absolute;inset:auto;top:-50%;left:-52px;width:auto;height:210%;max-width:none;object-fit:contain}
+html[data-card="dorsey"] .shade{background:linear-gradient(90deg,#10100f 0%,#10100f 36%,#10100fbe 48%,#10100f10 72%,#10100f15 100%),linear-gradient(0deg,#10100f 0%,transparent 45%,#10100f33 100%)}
+html[data-card="dorsey"] .hero-copy{padding-top:77px}
+html[data-card="dorsey"] h1{font-size:clamp(37px,10vw,57px);max-width:74%}
+html[data-card="dorsey"] .hero-copy p{max-width:85%;text-shadow:0 1px 9px #000}
+html[data-card="dorsey"] .brand-logo{height:46px;max-width:140px}
+html[data-card="sos"] .brand-fallback[hidden],html[data-card="atf"] .brand-fallback[hidden]{display:block}
+html[data-card="sos"] .brand-logo,html[data-card="atf"] .brand-logo{height:40px;max-width:60px}
+.tile:before{display:none!important}
+.tile,.tile.wide{justify-content:center;padding-top:16px;min-height:98px}
+.tile strong{padding-right:13px}
+.tile::after{content:"";width:6px;height:6px;border-top:1.5px solid var(--accent);border-right:1.5px solid var(--accent);transform:rotate(45deg);position:absolute;right:13px;top:19px;opacity:.8}
+.primary::after{content:"";width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);position:absolute;top:24px;right:19px}
+@media(max-width:380px){html[data-card="dorsey"] .portrait-crop{width:56%}html[data-card="dorsey"] .portrait-crop .cover{left:-58px}html[data-card="dorsey"] .hero{padding-left:19px;padding-right:19px}}
