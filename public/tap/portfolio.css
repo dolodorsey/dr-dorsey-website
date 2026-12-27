@@ -31,3 +31,22 @@ html[data-card="dorsey"] .book-feature{margin-top:20px}
 @media(max-width:355px){.portfolio-main .company-card{display:flex}.portfolio-main .company-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-main{padding:12px 12px 0}.portfolio-main .company-media.logo-only{height:111px}.portfolio-main .company-button{padding:7px 5px;font-size:11px}.portfolio-main .company-body{padding:9px 7px}.portfolio-main .company-body h3{font-size:14px}}
 
 .portfolio-main .logo-only .company-fallback{display:none}.portfolio-main .logo-only img[hidden]+.company-fallback{display:flex}
+
+/* Logo-only portfolio: distinctive title accents, separate from CTA and logo pixels. */
+.portfolio-main .company-card[data-company="sos"]{--company-title:#ff6873}
+.portfolio-main .company-card[data-company="atf"]{--company-title:#f7b672}
+.portfolio-main .company-card[data-company="sea-salt"]{--company-title:#e9d4b1}
+.portfolio-main .company-card[data-company="tulum"]{--company-title:#b7d8ad}
+.portfolio-main .company-card[data-company="goodfellas"]{--company-title:#ff8879}
+.portfolio-main .company-card[data-company="hungry-af"]{--company-title:#ffb955}
+.portfolio-main .company-card[data-company="opium"]{--company-title:#d2b8f9}
+.portfolio-main .company-card[data-company="sole-exchange"]{--company-title:#b9d9ec}
+.portfolio-main .company-card[data-company="stush"]{--company-title:#f5f1ea}
+.portfolio-main .company-card[data-company="events"]{--company-title:#d1b47e}
+.portfolio-main .company-body h3{color:var(--company-title,#f7f4eb);font-size:16px;font-weight:850;letter-spacing:-.025em;line-height:1.17;overflow-wrap:break-word}
+.portfolio-main .company-card[data-company="sos"] h3,.portfolio-main .company-card[data-company="atf"] h3{font-weight:950;letter-spacing:-.035em}
+.portfolio-main .company-card[data-company="sea-salt"] h3,.portfolio-main .company-card[data-company="tulum"] h3,.portfolio-main .company-card[data-company="sole-exchange"] h3{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:17px}
+.portfolio-main .company-card[data-company="stush"] h3{letter-spacing:.10em}
+.portfolio-page .portfolio-header h1{color:#e8c071}
+@media(min-width:720px){.portfolio-main .company-body h3{font-size:18px}.portfolio-main .company-card[data-company="sea-salt"] h3,.portfolio-main .company-card[data-company="tulum"] h3,.portfolio-main .company-card[data-company="sole-exchange"] h3{font-size:20px}}
+@media(max-width:355px){.portfolio-main .company-body h3{font-size:14px}.portfolio-main .company-card[data-company="sea-salt"] h3,.portfolio-main .company-card[data-company="tulum"] h3,.portfolio-main .company-card[data-company="sole-exchange"] h3{font-size:15px}}

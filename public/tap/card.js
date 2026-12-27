@@ -4,12 +4,28 @@
 const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
 const video=document.querySelector("[data-header-video]"),control=document.querySelector("[data-motion-control]");
 if(video&&control){
+ // Native muted/inline autoplay is set in HTML; this handles mobile policy and page restores.
+ let userPaused=false,userOptIn=false,blocked=false,pending=false;
  const update=()=>{const paused=video.paused;control.textContent=paused?"Play":"Pause";control.setAttribute("aria-label",paused?"Play brand animation":"Pause brand animation")};
- video.muted=true;video.addEventListener("play",update);video.addEventListener("pause",update);
+ const permitted=()=>!userPaused&&(!reduce.matches||userOptIn)&&document.visibilityState!=="hidden";
+ video.defaultMuted=true;video.muted=true;video.playsInline=true;video.loop=true;
+ video.autoplay=!reduce.matches;
+ const start=()=>{if(!permitted()||pending||!video.paused)return;let result;try{result=video.play()}catch(e){blocked=e?.name==="NotAllowedError";update();return}if(result&&typeof result.then==="function"){pending=true;result.then(()=>{blocked=false;if(userPaused||reduce.matches&&!userOptIn)video.pause();},e=>{blocked=e?.name==="NotAllowedError";}).finally(()=>{pending=false;update()});}else{blocked=false;update()}};
+ video.addEventListener("play",()=>{if(userPaused||reduce.matches&&!userOptIn){video.pause();return}blocked=false;update()});
+ video.addEventListener("pause",update);
  video.addEventListener("error",()=>{control.hidden=true});
- if(!reduce.matches)video.play().catch(update);
- control.addEventListener("click",()=>{if(video.paused)video.play().catch(update);else video.pause()});update();
- reduce.addEventListener?.("change",e=>{if(e.matches)video.pause()});
+ video.addEventListener("loadedmetadata",start,{once:true});
+ video.addEventListener("canplay",start,{once:true});
+ window.addEventListener("pageshow",start);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")start()});
+ // Only retry an autoplay rejection on an actual user gesture, never after manual pause.
+ const retry=event=>{if(blocked&&event.isTrusted!==false&&!control.contains(event.target))start()};
+ document.addEventListener("pointerdown",retry,{passive:true});
+ document.addEventListener("touchend",retry,{passive:true});
+ control.addEventListener("click",()=>{if(video.paused){userPaused=false;userOptIn=true;start()}else{userPaused=true;video.autoplay=false;video.pause()}update()});
+ reduce.addEventListener?.("change",event=>{if(event.matches){userOptIn=false;video.autoplay=false;video.pause()}else if(!userPaused){video.autoplay=true;start()}update()});
+ if(reduce.matches){video.autoplay=false;video.pause()}else start();
+ update();
 }
 for(const img of document.querySelectorAll(".company-media img")){
  const fail=()=>{img.hidden=true};img.addEventListener("error",fail);if(img.complete&&!img.naturalWidth)fail()
