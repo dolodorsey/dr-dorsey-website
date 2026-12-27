@@ -40,7 +40,7 @@ const validTag=tag&&/^[A-Z0-9_-]{1,40}$/i.test(tag)?tag:undefined;
 for(const form of document.querySelectorAll("[data-donation-form]")){
  const status=form.querySelector("[data-donation-status]"),btn=form.querySelector("button[type=submit]");
  const labels={shoes:"Shoes / sneakers",items:"Other items",money:"Money pledge",time:"Time / services"};
- const targets={dorsey:"dr_dorsey",kollective:"the_kollective","sole-exchange":"sole_exchange"};
+ const targets={dorsey:"dr_dorsey",kollective:"the_kollective","sole-exchange":"sole_exchange",sos:"the_kollective",atf:"the_kollective","good-times":"the_kollective"};
  form.addEventListener("submit",async event=>{
   event.preventDefault();if(btn.disabled||!form.reportValidity())return;
   const d=Object.fromEntries(new FormData(form));

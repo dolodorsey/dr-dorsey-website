@@ -33,7 +33,7 @@ export async function POST(request) {
   const companyKey = cleanText(body.company_key, 40);
   const brandKey =
     source === 'nfc-donation'
-      ? (formData.donation_kind === 'shoes' ? 'sole_exchange' : ({dorsey:'dr_dorsey',kollective:'the_kollective','sole-exchange':'sole_exchange'})[formData.source_card])
+      ? (formData.donation_kind === 'shoes' ? 'sole_exchange' : ({dorsey:'dr_dorsey',kollective:'the_kollective','sole-exchange':'sole_exchange',sos:'the_kollective',atf:'the_kollective','good-times':'the_kollective'})[formData.source_card])
       : source === 'kollective-hiring'
       ? HIRING_COMPANIES.has(companyKey) ? companyKey : 'the_kollective'
       : source === 'kollective-app'
@@ -45,7 +45,7 @@ export async function POST(request) {
   // NFC donation inquiries reuse the existing receipt flow; no payment is collected.
   if (source === 'nfc-donation') {
     const kinds = new Set(['shoes','items','money','time']);
-    const cards = new Set(['dorsey','kollective','sole-exchange']);
+    const cards = new Set(['dorsey','kollective','sole-exchange','sos','atf','good-times']);
     if (formType !== 'inquiry' || !kinds.has(formData.donation_kind) || !cards.has(formData.source_card) || !brandKey || cleanText(formData.message,3000).length < 2) {
       return NextResponse.json({ error: 'Choose a donation type and provide donation details.' }, { status: 400 });
     }
