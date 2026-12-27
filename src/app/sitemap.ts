@@ -37,31 +37,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ];
   }
 
-  if (isKollective) {
-    return [
-      { url: site, lastModified: now, changeFrequency: 'weekly', priority: 1 },
-      { url: `${site}/events`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-      { url: `${site}/shop`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-      { url: `${site}/app`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-      { url: `${site}/access`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-      { url: `${site}/team`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-      { url: `${site}/privacy`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-      { url: `${site}/terms`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    ];
-  }
-
-  return [
-    { url: site, lastModified: now, changeFrequency: 'weekly', priority: 1 },
-    { url: `${site}/companies`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${site}/directory`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${site}/events`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${site}/kollective`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${site}/access`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${site}/links`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${site}/author/dr-dorsey`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${site}/insights`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${site}/insights/shared-infrastructure-independent-brands`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${site}/press`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${site}/privacy`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-  ];
+  const routes = isKollective
+    ? ['', '/companies', '/events', '/shop', '/access', '/team', '/privacy', '/terms', '/sms-consent']
+    : ['', '/author/dr-dorsey', '/companies', '/events', '/consult', '/shop', '/access', '/insights', '/insights/shared-infrastructure-independent-brands', '/press', '/privacy'];
+  return routes.map(path => ({url:site+path, priority:path ? 0.8 : 1}));
 }
