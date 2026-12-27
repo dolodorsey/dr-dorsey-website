@@ -17,6 +17,7 @@ export default function AppDownloadPrompt() {
   const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
+    if (['/', '/kollective', '/kollective/'].includes(window.location.pathname)) return;
     if (window.location.pathname.startsWith('/app')) return;
     // Never cover the consultation request form with the app popup.
     if (/^\/(kollective\/)?consult(\/|$)/.test(window.location.pathname)) return;

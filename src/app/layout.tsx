@@ -9,11 +9,11 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://doctordorsey.com"),
-  title: "Dr. DoLo Dorsey — The Architect Behind the Enterprise",
-  description: "The official platform for Dr. DoLo Dorsey: founder, author, cultural operator, and enterprise architect building the systems behind The Kollective.",
+  title: "Dr. DoLo Dorsey | Founder, Author & Speaker",
+  description: "Meet Dr. DoLo Dorsey, founder of The Kollective Hospitality Group. Book a consultation, request a speaking engagement or order Hakuna Matata.",
   keywords: "Dr. Dorsey, DoLo Dorsey, The Kollective, Hakuna Matata, enterprise builder, hospitality, technology, consumer brands, Atlanta",
-  openGraph: { title: "Dr. DoLo Dorsey — I Build the Machines Behind Culture", description: "Founder. Author. Enterprise architect. Enter the philosophy, work, and operating system behind The Kollective.", type: "website", siteName: "Dr. DoLo Dorsey", images: ['/dorsey/book-office.png'] },
-  twitter: { card: "summary_large_image", title: "Dr. DoLo Dorsey — The Architect Behind the Enterprise", description: "I build the machines behind culture.", images: ['/dorsey/book-office.png'] },
+  openGraph: { title: "Dr. DoLo Dorsey | Founder, Author & Speaker", description: "Meet Dr. DoLo Dorsey, founder of The Kollective Hospitality Group. Book a consultation, request a speaking engagement or order Hakuna Matata.", type: "website", siteName: "Dr. DoLo Dorsey", images: ['/dorsey/book-office.png'] },
+  twitter: { card: "summary_large_image", title: "Dr. DoLo Dorsey | Founder, Author & Speaker", description: "Meet Dr. DoLo Dorsey, founder of The Kollective Hospitality Group. Book a consultation, request a speaking engagement or order Hakuna Matata.", images: ['/dorsey/book-office.png'] },
   icons: { icon: '/favicon.ico' },
 };
 
