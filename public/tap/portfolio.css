@@ -32,3 +32,6 @@ html[data-card="dorsey"] .book-feature{margin-top:20px}
 
 .portfolio-main .logo-only .company-fallback{display:none}.portfolio-main .logo-only img[hidden]+.company-fallback{display:flex}
 
+
+/* Dorsey donation inquiry opens below the six-card action grid. */
+html[data-card="dorsey"] #donate:not([open]){display:none}
