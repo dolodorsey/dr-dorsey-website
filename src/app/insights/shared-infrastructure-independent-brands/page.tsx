@@ -1,4 +1,3 @@
-import { Frame } from '@/components/PublicSite';
 import type { Metadata } from 'next';
 import styles from '../../authority.module.css';
 
@@ -48,9 +47,17 @@ export default function SharedInfrastructureArticle() {
   };
 
   return (
-    <Frame k={false}><div className={styles.page}>
+    <main className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      
+      <nav className={styles.nav}>
+        <a className={styles.navBrand} href="/">Dr. Dorsey / Insights</a>
+        <div className={styles.navLinks}>
+          <a href="/insights">Insights</a>
+          <a href="/author/dr-dorsey">Author</a>
+          <a href="/press">Press</a>
+          <a href="/companies">Companies</a>
+        </div>
+      </nav>
 
       <header className={styles.hero}>
         <p className={styles.eyebrow}>Operating note · October 6, 2026 · Dr. DoLo Dorsey</p>
@@ -148,7 +155,10 @@ export default function SharedInfrastructureArticle() {
         </div>
       </section>
 
-      
-    </div></Frame>
+      <footer className={styles.footer}>
+        <span>© 2026 Dr. Dorsey · First-hand operating perspective.</span>
+        <a href="/forms/media">Media / press request ↗</a>
+      </footer>
+    </main>
   );
 }

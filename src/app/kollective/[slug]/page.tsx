@@ -14,7 +14,7 @@ const navigation = [
   ['Apps', '/app'],
 ] as const;
 
-const dedicatedRoutes = new Set(['access', 'companies', 'team', 'events', 'network', 'links']);
+const dedicatedRoutes = new Set(['companies', 'team', 'events', 'network', 'links']);
 
 export function generateStaticParams() {
   return Object.keys(kollectivePages)

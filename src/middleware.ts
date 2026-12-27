@@ -65,26 +65,6 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL('https://innercircle.thekollectivehospitality.com'));
   }
 
-  // Restrict public aliases to these two sites. Leave app, API, NFC and operations paths alone.
-  if (['GET','HEAD'].includes(request.method) && (KOLLECTIVE_HOSTS.has(hostname) || /^(www\.)?doctordorsey\.com$/.test(hostname) || hostname.endsWith('.vercel.app') || hostname === 'localhost')) {
-    const group = KOLLECTIVE_HOSTS.has(hostname);
-    const relative = pathname.replace(/^\/kollective(?=\/|$)/, '') || '/';
-    const aliases: Record<string,string> = {
-      '/forms':'/access','/brands':'/companies','/portfolio':'/companies','/directory':'/companies','/entities':'/companies',
-      '/kollective-portfolio':'/companies','/links':'/access','/network':'/access',
-      '/store':'/shop','/merch':'/shop','/upcoming':'/events',
-      '/university':'/companies','/tribe':'/companies',
-      '/about':group?'/':'/author/dr-dorsey','/partnerships':group?'/app/forms/partnership':'/forms/sponsor',
-      '/operating-model':'/companies','/technology':'/companies',
-    };
-    const destination = /^\/ball-series(\/|$)/.test(relative) ? '/events' : aliases[relative];
-    if (destination) {
-      const url=request.nextUrl.clone();
-      url.pathname=(!group && pathname.startsWith('/kollective/') ? '/kollective' : '')+destination;
-      return NextResponse.redirect(url);
-    }
-  }
-
   // The /kollective prefix check below would otherwise expose this older page.
   if (KOLLECTIVE_HOSTS.has(hostname) && pathname === '/kollective-portfolio') {
     const url = request.nextUrl.clone();
