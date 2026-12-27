@@ -39,7 +39,7 @@ const card=document.documentElement.dataset.card;
 const tag=new URLSearchParams(location.search).get("tag");
 const validTag=tag&&/^[A-Z0-9_-]{1,40}$/i.test(tag)?tag:undefined;
 for(const form of document.querySelectorAll("[data-donation-form]")){
- const status=form.querySelector("[data-donation-status]"),btn=form.querySelector("button[type=submit]");
+ const status=form.querySelector("[data-donation-status]"),btn=form.querySelector("button[type=submit]"),emailLink=form.querySelector("[data-donation-email]");
  const labels={shoes:"Shoes / sneakers",items:"Other items",money:"Money pledge",time:"Time / services"};
  const targets={dorsey:"dr_dorsey",kollective:"the_kollective","sole-exchange":"sole_exchange",sos:"the_kollective",atf:"the_kollective","good-times":"the_kollective"};
  form.addEventListener("submit",async event=>{
@@ -48,14 +48,35 @@ for(const form of document.querySelectorAll("[data-donation-form]")){
   if(!Object.hasOwn(labels,d.donation_kind)||!Object.hasOwn(targets,card))return;
   if(d.website){status.textContent="Please leave the donation form’s hidden field empty.";return}
   const brand=d.donation_kind==="shoes"?"sole_exchange":targets[card];
-  btn.disabled=true;status.textContent="Sending your donation inquiry…";
+  btn.disabled=true;if(emailLink)emailLink.hidden=true;status.textContent="Sending your donation inquiry…";
   try{
    const response=await fetch("/api/forms/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({form_type:"inquiry",source:"nfc-donation",company_key:brand,full_name:d.full_name,email:d.email,form_data:{subject:"Donation inquiry — "+labels[d.donation_kind],donation_kind:d.donation_kind,message:d.message,source_card:card,nfc_tag:validTag,donation_payment:false}})});
    const result=await response.json().catch(()=>null);
    if(!response.ok||result?.success!==true||!result?.submission_ref)throw Error(result?.error||"Could not confirm your inquiry. Please try again.");
    form.reset();status.textContent="Thank you. Your donation inquiry was received. Reference: "+result.submission_ref+". The team will confirm the next steps.";
-  }catch(e){status.textContent=e instanceof Error?e.message:"Could not confirm your inquiry. Please try again."}
+  }catch(e){
+   // Never lose a donor: keep what they typed and offer the same message by email.
+   status.textContent="We could not save your inquiry. Nothing you typed was lost.";
+   if(emailLink){
+    const to=card==="dorsey"?"theDoctorDorsey@gmail.com":"thekollectivehospitality@gmail.com";
+    emailLink.href="mailto:"+to+"?subject="+encodeURIComponent("Donation inquiry: "+labels[d.donation_kind])+"&body="+encodeURIComponent("Name: "+d.full_name+"\nEmail: "+d.email+"\nDonating: "+labels[d.donation_kind]+"\n\n"+d.message);
+    emailLink.hidden=false;
+   }
+  }
   finally{btn.disabled=false}
  });
+}
+// Good Times: the clock face shows Atlanta time and the line under it follows the day.
+const clock=document.querySelector("[data-clock]");
+if(clock){
+ const line=document.querySelector("[data-daypart]");
+ const tick=()=>{
+  const parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+  const h=Number(parts.find(p=>p.type==="hour").value)%24,m=Number(parts.find(p=>p.type==="minute").value);
+  clock.querySelector("[data-hour]").setAttribute("transform","rotate("+((h%12)*30+m/2)+" 50 50)");
+  clock.querySelector("[data-minute]").setAttribute("transform","rotate("+m*6+" 50 50)");
+  if(line)line.textContent="See what is happening "+(h<4||h>=17?"tonight.":h<12?"this morning.":"this afternoon.");
+ };
+ tick();setInterval(tick,15000);
 }
 })();
