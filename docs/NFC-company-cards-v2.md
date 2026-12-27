@@ -1,0 +1,5 @@
+# NFC card visual refresh
+
+Rebuilds the six existing public NFC pages with individual cover imagery, brand palettes, editorial typography, an action grid and prominent primary conversion controls. All previous destination routes are preserved, with Dr. Dorsey's primary CTA changed to the founder-provided contact download; consultation remains in the action grid. Direct call, SMS and work email links are sourced from the founder's latest uploaded contact card. The uploaded vCard is attached byte-for-byte (SHA-256 00e175f0380c9b29fe3595351595829b58cf6004b7345b27ee845b588abb4c81); its private-sensitive information is not printed on the UI, but the original user-authorized vCard is intentionally downloadable. No other brand uses it. The other card vCards are unchanged.
+
+Cover assets: existing Dr. Dorsey profile and Kollective approved poster; S.O.S. intro poster; ATF stadium and current public site logo; GOOD TIMES Atlanta nightlife scene; Sole Exchange approved hero image. No synthetic logos or portraits created. UTM/share logic unchanged. Sole Exchange downstream public anonymous access remains unverified.
