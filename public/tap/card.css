@@ -66,3 +66,76 @@ html[data-card="sos"] .brand-logo,html[data-card="atf"] .brand-logo{height:40px;
 .tile::after{content:"";width:6px;height:6px;border-top:1.5px solid var(--accent);border-right:1.5px solid var(--accent);transform:rotate(45deg);position:absolute;right:13px;top:19px;opacity:.8}
 .primary::after{content:"";width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);position:absolute;top:24px;right:19px}
 @media(max-width:380px){html[data-card="dorsey"] .portrait-crop{width:56%}html[data-card="dorsey"] .portrait-crop .cover{left:-58px}html[data-card="dorsey"] .hero{padding-left:19px;padding-right:19px}}
+
+/* v3: original, full-frame 16:9 animation headers. No copy is layered over brand artwork. */
+html[data-card] .animated-hero{height:auto;min-height:0;padding:0;display:block;background:var(--paper);color:var(--text);border-top:0;overflow:visible}
+.motion-frame{aspect-ratio:16/9;position:relative;width:100%;overflow:hidden;background:#080808}
+.header-video{width:100%;height:100%;display:block;object-fit:contain;background:#080808}
+.motion-share{position:absolute;z-index:2;top:12px;right:12px;background:#080808be;min-height:40px}
+.motion-control{position:absolute;z-index:2;bottom:12px;right:12px;border:1px solid #ffffff88;background:#0a0a0ac9;border-radius:99px;padding:0 13px;min-height:36px;color:#fff;font-size:12px;font-weight:750}
+html[data-card] .animated-hero .hero-copy{padding:20px 22px 18px;max-width:100%;position:relative}
+html[data-card] .animated-hero .hero-copy h1{font-size:clamp(28px,7.4vw,40px);line-height:1.05;max-width:100%;margin:0 0 7px;text-wrap:balance;white-space:normal;letter-spacing:-.04em;color:var(--text);text-shadow:none}
+html[data-card="dorsey"] .animated-hero .hero-copy h1,html[data-card="good-times"] .animated-hero .hero-copy h1,html[data-card="sole-exchange"] .animated-hero .hero-copy h1{font-size:clamp(32px,9.2vw,48px);font-family:Georgia,'Times New Roman',serif;line-height:1.05}
+html[data-card] .animated-hero .hero-copy p{color:var(--muted);max-width:none;font-size:14px;text-shadow:none}
+.animated-hero .brand-label{display:block;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.09em;margin:0 0 6px}
+html[data-card="sole-exchange"] .brand-label{color:#7b5719}
+.animated-hero+.main>.primary{margin-top:0}
+.disclosure{background:var(--panel);border:1px solid color-mix(in srgb,var(--text) 14%,transparent);border-radius:11px;margin-top:12px;overflow:hidden;scroll-margin-top:16px}
+.disclosure summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 15px;min-height:68px}
+.disclosure summary::-webkit-details-marker{display:none}
+.disclosure summary strong{font-size:18px;line-height:1.15;display:block;letter-spacing:-.025em}
+.disclosure summary small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.disclosure-icon{height:35px;width:35px;flex:0 0 35px;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);color:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:400;line-height:1;transition:transform .18s}
+.disclosure[open] .disclosure-icon{transform:rotate(45deg)}
+.disclosure-body{padding:0 12px 14px}
+.portfolio-disclosure{border-color:#d5b57855}
+.portfolio-disclosure summary{background:linear-gradient(115deg,#d5b57814,#d5b57804)}
+.company-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.company-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid color-mix(in srgb,var(--company-accent) 33%,#171717);border-radius:11px;background:#101010;color:#f7f4eb}
+.company-media{aspect-ratio:16/9;position:relative;overflow:hidden;background:#111;isolation:isolate}
+.company-media img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+.company-media.contain img{object-fit:contain;padding:9px}
+.company-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--company-accent);font-size:16px;font-weight:800;text-align:center;padding:10px;z-index:0}
+.company-media img[hidden]{display:none}
+.company-body{display:flex;flex-direction:column;padding:10px 9px 11px;flex:1}
+.company-body h3{font-size:15px;line-height:1.14;letter-spacing:-.018em;margin:0 0 4px;overflow-wrap:anywhere}
+.company-body p{color:#b8b3aa;font-size:11px;line-height:1.25;margin:0 0 11px}
+.company-actions{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.company-button{border:1px solid #ffffff26;background:#202020;color:#f6f1e8;border-radius:6px;padding:9px 7px;display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:40px;line-height:1.2;font-size:11.5px;font-weight:750;overflow-wrap:anywhere}
+.company-button.featured{background:var(--company-accent);color:#101010;border-color:transparent}
+.company-button[data-company="sos"]{color:#fff}
+.company-button span{font-size:11px;flex-shrink:0}
+.company-card[data-company="sos"] .company-button.featured{color:#fff;background:#a60c1b}
+.full-portfolio{margin-top:12px}
+.book-feature{margin:12px 0 0;display:grid;grid-template-columns:minmax(90px,36%) 1fr;gap:13px;align-items:center;background:linear-gradient(130deg,#211b13,#111);border:1px solid #d5b5783d;border-radius:11px;padding:14px;color:#f8f3e8;scroll-margin-top:16px}
+.book-feature>img{width:100%;max-height:220px;object-fit:contain;border-radius:4px;display:block;height:auto}
+.book-copy{min-width:0}
+.book-copy>small{display:block;font-size:10px;letter-spacing:.09em;font-weight:800;color:#d5b578;margin:0 0 5px}
+.book-copy h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(23px,5.7vw,32px);line-height:1.05;margin:0 0 7px}
+.book-copy p{font-size:12px;color:#d6ccbc;line-height:1.35;margin:0 0 12px}
+.book-buy{display:flex;justify-content:space-between;align-items:center;gap:5px;background:#d5b578;color:#15110a;font-size:13px;font-weight:850;border-radius:6px;padding:10px;min-height:40px}
+.book-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:11px;font-weight:700;color:#e6d6b7}
+.book-links a{text-decoration:underline;text-underline-offset:3px}
+.donation-intro{font-size:13px;color:var(--muted);margin:0 0 12px}
+.donation-form{display:grid;gap:11px}
+.donation-form fieldset{border:0;padding:0;margin:0;min-width:0}
+.donation-form legend{font-weight:750;font-size:13px;margin-bottom:8px}
+.donation-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.donation-choice{display:flex!important;align-items:flex-start;gap:5px;border:1px solid color-mix(in srgb,var(--text) 20%,transparent);padding:9px;border-radius:7px;min-height:59px;cursor:pointer}
+.donation-choice:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.donation-choice input{width:15px;height:15px;accent-color:var(--accent);margin:3px 1px 0 0;flex-shrink:0}
+.donation-choice strong{display:block;font-size:13px;line-height:1.2}
+.donation-choice small{display:block;color:var(--muted);font-size:11px;line-height:1.2;margin-top:4px}
+.donation-form>label{display:grid;gap:5px;font-size:13px;font-weight:750}
+.donation-form>label input,.donation-form textarea{width:100%;border-radius:7px;border:1px solid color-mix(in srgb,var(--text) 24%,transparent);background:var(--paper);color:var(--text);font:inherit;font-weight:400;padding:11px;font-size:16px}
+.donation-form textarea{min-height:96px;resize:vertical}
+.donation-form input:focus-visible,.donation-form textarea:focus-visible,.disclosure summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.donation-note{font-size:11px;color:var(--muted);margin:0}
+.donation-submit{border:0;background:var(--accent);color:var(--accentInk);border-radius:7px;font-weight:850;min-height:45px;padding:10px}
+.donation-submit:disabled{opacity:.55;cursor:wait}
+.donation-status{display:none;font-size:12px;padding:10px;border-radius:6px;border:1px solid color-mix(in srgb,var(--text) 15%,transparent);margin:0}
+.donation-status:not(:empty){display:block}
+.donation-guide{margin-top:13px}
+.bot-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:355px){.company-grid{grid-template-columns:1fr}.company-card{display:grid;grid-template-columns:35% 1fr}.company-media{height:100%;aspect-ratio:auto}.company-button{font-size:12px}.book-feature{grid-template-columns:32% 1fr}}
+@media(prefers-reduced-motion:reduce){.disclosure-icon{transition:none}}

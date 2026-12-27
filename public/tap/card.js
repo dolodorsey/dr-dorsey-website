@@ -1,1 +1,44 @@
 (()=>{"use strict";const root=document.documentElement,tag=new URLSearchParams(location.search).get("tag"),valid=tag&&/^[A-Z0-9_-]{1,40}$/i.test(tag);for(const a of document.querySelectorAll("a[data-track]")){const u=new URL(a.href);if(u.protocol!=="https:"||u.hostname==="www.instagram.com")continue;u.searchParams.set("utm_source","nfc");u.searchParams.set("utm_medium","tap");u.searchParams.set("utm_campaign",root.dataset.card);if(valid)u.searchParams.set("utm_content",tag);a.href=u.href}const logo=document.querySelector(".brand-logo"),fallback=document.querySelector(".brand-fallback");function logoError(){logo.hidden=true;fallback.hidden=false}if(logo){logo.addEventListener("error",logoError);if(logo.complete&&!logo.naturalWidth)logoError()}const button=document.getElementById("share"),status=document.getElementById("status");if(button){button.addEventListener("click",async()=>{const u=new URL(location.href);u.search="";try{if(navigator.share){await navigator.share({title:document.title,url:u.href});status.textContent="";}else if(navigator.clipboard){await navigator.clipboard.writeText(u.href);status.textContent="Card link copied.";}else{status.textContent=u.href;}}catch(e){if(e&&e.name==="AbortError")return;status.textContent=u.href;}})}})();
+;(()=>{
+"use strict";
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+const video=document.querySelector("[data-header-video]"),control=document.querySelector("[data-motion-control]");
+if(video&&control){
+ const update=()=>{const paused=video.paused;control.textContent=paused?"Play":"Pause";control.setAttribute("aria-label",paused?"Play brand animation":"Pause brand animation")};
+ video.muted=true;video.addEventListener("play",update);video.addEventListener("pause",update);
+ video.addEventListener("error",()=>{control.hidden=true});
+ if(!reduce.matches)video.play().catch(update);
+ control.addEventListener("click",()=>{if(video.paused)video.play().catch(update);else video.pause()});update();
+ reduce.addEventListener?.("change",e=>{if(e.matches)video.pause()});
+}
+for(const img of document.querySelectorAll(".company-media img")){
+ const fail=()=>{img.hidden=true};img.addEventListener("error",fail);if(img.complete&&!img.naturalWidth)fail()
+}
+function openDisclosure(id){const node=document.getElementById(id);if(node?.tagName==="DETAILS"){node.open=true;return node}return null}
+for(const a of document.querySelectorAll("[data-open-details]")){a.addEventListener("click",()=>openDisclosure(a.hash.slice(1)))}
+const hashOpen=()=>{const id=location.hash.slice(1);if(id==="donate"||id==="company-quick-view"){const node=openDisclosure(id);if(node)requestAnimationFrame(()=>node.scrollIntoView({block:"start",behavior:reduce.matches?"instant":"smooth"}))}};
+window.addEventListener("hashchange",hashOpen);hashOpen();
+const card=document.documentElement.dataset.card;
+const tag=new URLSearchParams(location.search).get("tag");
+const validTag=tag&&/^[A-Z0-9_-]{1,40}$/i.test(tag)?tag:undefined;
+for(const form of document.querySelectorAll("[data-donation-form]")){
+ const status=form.querySelector("[data-donation-status]"),btn=form.querySelector("button[type=submit]");
+ const labels={shoes:"Shoes / sneakers",items:"Other items",money:"Money pledge",time:"Time / services"};
+ const targets={dorsey:"dr_dorsey",kollective:"the_kollective","sole-exchange":"sole_exchange"};
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();if(btn.disabled||!form.reportValidity())return;
+  const d=Object.fromEntries(new FormData(form));
+  if(!Object.hasOwn(labels,d.donation_kind)||!Object.hasOwn(targets,card))return;
+  if(d.website){status.textContent="Please leave the donation form’s hidden field empty.";return}
+  const brand=d.donation_kind==="shoes"?"sole_exchange":targets[card];
+  btn.disabled=true;status.textContent="Sending your donation inquiry…";
+  try{
+   const response=await fetch("/api/forms/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({form_type:"inquiry",source:"nfc-donation",company_key:brand,full_name:d.full_name,email:d.email,form_data:{subject:"Donation inquiry — "+labels[d.donation_kind],donation_kind:d.donation_kind,message:d.message,source_card:card,nfc_tag:validTag,donation_payment:false}})});
+   const result=await response.json().catch(()=>null);
+   if(!response.ok||result?.success!==true||!result?.submission_ref)throw Error(result?.error||"Could not confirm your inquiry. Please try again.");
+   form.reset();status.textContent="Thank you. Your donation inquiry was received. Reference: "+result.submission_ref+". The team will confirm the next steps.";
+  }catch(e){status.textContent=e instanceof Error?e.message:"Could not confirm your inquiry. Please try again."}
+  finally{btn.disabled=false}
+ });
+}
+})();
