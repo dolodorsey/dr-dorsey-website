@@ -48,38 +48,9 @@ export const kollectivePages: Record<string, KollectivePage> = {
     ],
   },
   portfolio: {
-    eyebrow: 'THE ENTERPRISE PORTFOLIO',
-    title: 'Different worlds with different jobs.',
-    description: 'How The Kollective organizes and presents its portfolio of brands, ventures, and institutions.',
-    intro: 'The portfolio is organized by operating purpose rather than visual similarity. Hospitality, experiences, food, products, services, technology, education, institutions, and impact initiatives each require their own market logic.',
-    facts: [
-      ['Hospitality', 'Venues, guest experiences, reservations, and service'],
-      ['Consumer', 'Food, beverage, merchandise, and product brands'],
-      ['Platforms', 'Technology, services, education, and institutional systems'],
-    ],
-    sections: [
-      {
-        title: 'Operating brands versus concepts',
-        body: [
-          'An operating brand has a defined offer, accountable owner, usable customer path, and current market status. A concept may have a name, identity, or roadmap without yet meeting that standard.',
-          'The directory distinguishes those stages so visitors are not asked to interpret planning material as proof of launch.',
-        ],
-      },
-      {
-        title: 'Portfolio navigation',
-        body: [
-          'The public entry point is organized around intent: attend, reserve, buy, request service, partner, apply, learn, or begin a protected enterprise conversation.',
-          'The enterprise directory provides context, while the destination brand remains responsible for its own detailed pages, forms, terms, and fulfillment.',
-        ],
-      },
-      {
-        title: 'Cross-brand opportunities',
-        body: [
-          'The Kollective can evaluate programs that require more than one capability—such as an event with venue, beverage, content, sponsorship, technology, and hospitality components.',
-          'Those programs still require a defined scope, participating entities, rights, budget, responsibilities, and written approval. Shared ownership does not make every brand automatically available to every proposal.',
-        ],
-      },
-    ],
+    eyebrow:'THE PORTFOLIO',title:'The Kollective.',description:'Our brands and experiences.',intro:'Explore Atlanta originals, sports, services and community programs.',
+    facts:[['ATLANTA','The OGs'],['SPORTS','Member’s Elite and American Track & Field'],['VENUES','The Memory Machine']],
+    sections:[{title:'Explore the portfolio',body:['Find our current brands and original venues.'],links:[['Current focus','/companies#focus-current'],['The OGs','/companies#focus-staples'],['Merch','/shop']]}],
   },
   'operating-model': {
     eyebrow: 'HOW THE SYSTEM WORKS',
@@ -215,7 +186,7 @@ export const kollectivePages: Record<string, KollectivePage> = {
     facts: [['Entities', 'Companies and official identities'], ['Links', 'Public websites and platforms'], ['Access', 'Forms and direct action']],
     sections: [
       { title: 'Choose the correct directory', body: ['The Entity Universe explains each company, status, division, and live destination. The links page is the shortest public route. The forms page routes a request to an accountable operating lane.'], links: [['Entity Universe', '/entities'], ['All links', '/links'], ['All forms', '/forms'], ['Open Access', '/access']] },
-      { title: 'Enterprise worlds', body: ['The company map shows how every department relates without flattening the individual brands. Current, Store, Network, Upcoming, and Team provide specialized views of the system.'], links: [['Companies', '/companies'], ['Current', '/events'], ['Store', '/store'], ['Network', '/network'], ['Upcoming', '/upcoming'], ['Team', '/team']] },
+      { title: 'Enterprise worlds', body: ['The company map shows how every department relates without flattening the individual brands. Current, Store, Network, and Team provide specialized views of the system.'], links: [['Companies', '/companies'], ['Current', '/events'], ['Store', '/store'], ['Network', '/network'], ['Team', '/team']] },
     ],
   },
   links: {
@@ -258,19 +229,13 @@ export const kollectivePages: Record<string, KollectivePage> = {
     intro: 'Founder media, fashion, premium water, energy, culture, and limited product worlds—each with its own storefront or verified destination.',
     facts: [['READ', 'Hakuna Matata'], ['WEAR', 'STUSH, Bodega, and Atlanta culture'], ['DRINK', 'Infinity Water and Pronto Energy']],
     sections: [
-      { title: 'Active storefronts', body: ['Purchase and fulfillment happen through each brand’s current public destination.'], links: [['Hakuna Matata', 'https://bodgeaworldwide.myshopify.com/products/hakuna-matata-by-dr-dorsey'], ['STUSH', 'https://stushusa.com'], ['Bodega', 'https://bodegabodegabodega.com'], ['Make Atlanta Great Again', 'https://thaoldatlanta.com'], ['Pronto Energy', 'https://prontoenergydrink.com'], ['Infinity Water', 'https://watertoinfinity.com']] },
+      { title: 'Active storefronts', body: ['Purchase and fulfillment happen through each brand’s current public destination.'], links: [['Hakuna Matata', 'https://bodgeaworldwide.myshopify.com/products/hakuna-matata-by-dr-dorsey'], ['STUSH', 'https://stushusa.com'], ['Bodega', 'https://bodegabodegabodega.com'], ['Official merch', '/shop'], ['Pronto Energy', 'https://prontoenergydrink.com'], ['Infinity Water', 'https://watertoinfinity.com']] },
     ],
   },
   upcoming: {
-    eyebrow: 'WHAT IS BEING BUILT NEXT',
-    title: 'The pipeline, without the fiction.',
-    description: 'A status-aware view of development, planning, and expansion.',
-    intro: 'Active means active. Development means development. Planning means planning. The enterprise pipeline separates readiness from ambition while preserving a route for qualified partners.',
-    facts: [['ACTIVE', 'GOOD TIMES, S.O.S., water and beverage brands'], ['DEVELOPMENT', 'Platform and product releases'], ['PLANNING', 'Future market programs']],
-    sections: [
-      { title: 'Expansion lanes', body: ['Platform development and product releases are moving through different operating stages.'], links: [['Network', '/network'], ['Products', '/store'], ['Technology', '/technology']] },
-      { title: 'Bring a qualified opportunity', body: ['Property, distribution, licensing, technology, sponsorship, talent, and capital proposals should identify scope, timing, decision owner, and mutual value.'], links: [['Enterprise inquiry', 'https://doctordorsey.com/forms/inquiry'], ['Partnership request', 'https://doctordorsey.com/forms/sponsor']] },
-    ],
+    eyebrow:'CURRENT',title:'In focus.',description:'Current public brands.',intro:'Explore the current lineup.',
+    facts:[['SPORTS','American Track & Field'],['SERVICES','S.O.S.'],['COMMUNITY','Sole Exchange']],
+    sections:[{title:'The Kollective',body:['Explore brands, events and merchandise.'],links:[['Companies','/companies'],['Events','/events'],['Merch','/shop']]}],
   },
   network: {
     eyebrow: 'THE WATER AND TRIBE NETWORK',

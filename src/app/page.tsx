@@ -5,6 +5,7 @@ import styles from './home.module.css';
 import { BOOK_URL } from '@/lib/enterprise';
 import MotionCover from '@/components/MotionCover';
 import DepartmentGrid from '@/components/DepartmentGrid';
+import { now } from '@/lib/public-lineup';
 import { departments } from '@/lib/departments';
 import FilmBackdrop from '@/components/FilmBackdrop';
 import { motion, ENTITY_MOTION, type MotionAsset } from '@/lib/motion';
@@ -25,17 +26,11 @@ type CurrentMove = {
  * Everything after them renders four across.
  */
 const currentMoves: CurrentMove[] = [
-  { name: 'ICONIC', kind: 'Live entertainment · concerts · music', href: 'https://iconic-atl.com' },
-  { name: 'BEVCO INTL.', kind: 'Beverage house · 11 distinct consumer brands', href: 'https://bevco-intl.vercel.app' },
-  { name: 'FĚNYX', kind: 'Fashion · performance · lifestyle', href: 'https://fenyx-gules.vercel.app' },
-  { name: 'GOOD TIMES', kind: 'Culture and experience discovery', image: '/dorsey/current/good-times.jpg', href: 'https://www.thegoodtimesworldwide.com' },
-  { name: 'STUSH', kind: 'Fashion', image: '/dorsey/current/stush-fashion.jpg', href: 'https://stushusa.com' },
-  { name: 'Pronto Energy', kind: 'BEVCO · energy drink', image: '/dorsey/current/pronto-energy.jpg', href: 'https://prontoenergydrink.com' },
-  { name: 'Infinity Water', kind: 'BEVCO · premium water', image: '/dorsey/current/infinity-water.jpg', href: 'https://watertoinfinity.com' },
-  { name: 'Sole Exchange', kind: 'Community impact · sneaker recovery', href: 'https://soleexchangeworldwide.com' },
-  { name: 'S.O.S.', kind: 'Roadside assistance platform', href: 'https://sos-app-website.vercel.app' },
-  { name: 'Mission 365', kind: 'Mission · productivity platform', href: 'https://mission-365.vercel.app' },
-  { name: 'Hakuna Matata', kind: 'The founder’s field manual', href: BOOK_URL },
+  ...now.map(item => ({ name: item.title, kind: item.date, href: item.href, animation: item.animation })),
+  { name: 'Member’s Elite', kind: 'Leagues and training', href: 'https://thememberselite.com', image:'https://thememberselite.com/me-logo.webp' },
+  { name: 'The Memory Machine', kind: 'Venue photo experiences', href:'https://memory-machine-sigma.vercel.app', image:'https://memory-machine-sigma.vercel.app/memory-machine-v4/hero.webp' },
+  { name: 'The Kollective', kind: 'Official merch', href:'/shop', animation:motion.kollectiveLogos },
+  { name: 'Hakuna Matata', kind: 'The founder’s field manual', href: BOOK_URL, animation:motion.hakunaMatata },
 ];
 
 export default function HomePage() {
@@ -155,8 +150,8 @@ export default function HomePage() {
           </p>
         </div>
         <div className={styles.manifestoStats}>
-          <div><b>60+</b><span>Entities and concepts</span></div>
-          <div><b>14</b><span>Operating departments</span></div>
+          <div><b>04</b><span>Current focuses</span></div>
+          <div><b>05</b><span>Original brands</span></div>
           <div><b>01</b><span>Command philosophy</span></div>
         </div>
       </section>

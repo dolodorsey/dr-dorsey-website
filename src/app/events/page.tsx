@@ -1,38 +1,9 @@
 'use client';
 
 import MotionCover from '@/components/MotionCover';
-import { eventMotion } from '@/lib/event-motion';
+import { events } from '@/lib/public-lineup';
 
-const items = [
-  {
-    name: 'BLACK BALL',
-    eyebrow: 'SATURDAY · NOVEMBER 21, 2026',
-    description: 'The signature formal nightlife experience. All black. One night. Atlanta.',
-    href: 'https://black-ball.eventbrite.com',
-    animation: eventMotion.blackBall,
-  },
-  {
-    name: 'SNOW BALL',
-    eyebrow: 'SATURDAY · DECEMBER 19, 2026',
-    description: 'A winter formal built on elegance, atmosphere, and seasonal celebration.',
-    href: 'https://111atl.com',
-    animation: eventMotion.snowBall,
-  },
-  {
-    name: 'SANTA IN ATLANTA',
-    eyebrow: 'TUESDAY · DECEMBER 22, 2026',
-    description: 'Holiday nightlife and seasonal cultural programming in Atlanta.',
-    href: 'https://111atl.com',
-    animation: eventMotion.winterWonderland,
-  },
-  {
-    name: 'CHAMPAGNE BALL',
-    eyebrow: 'THURSDAY · DECEMBER 31, 2026 · ATLANTA',
-    description: "The New Year's Eve formal. Champagne, black tie, and a closing statement for the year.",
-    href: 'https://111atl.com',
-    animation: eventMotion.champagneBall,
-  },
-];
+const items = events.map(item => ({ ...item, name:item.title, eyebrow:item.date }));
 
 export default function EventsPage() {
   return (

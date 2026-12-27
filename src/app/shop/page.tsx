@@ -20,7 +20,7 @@ async function loadProducts() {
   ]);
 
   const dorsey = dorseyRaw.filter(renderable);
-  const kollective = kollectiveRaw.filter(renderable);
+  const kollective = kollectiveRaw.filter(p => renderable(p) && /^(Kollective|BEVCO INTL|Casper Group)\b/i.test(p.title) && !/fraternity/i.test(p.title));
 
   const bookHero = dorsey.find(p =>
     p.tags?.some(t => t.trim() === 'brand:the_book') || /hakuna|matata/i.test(p.title)

@@ -31,7 +31,7 @@ export default function NetworkPage() {
           eyebrow: 'LIVE ENTERTAINMENT',
           title: 'ICONIC',
           description: 'Concerts, live entertainment, music, cultural moments, and scalable event IP.',
-          href: 'https://iconic-atl.com',
+          href: 'https://iconic-website-ten.vercel.app',
           meta: 'Enter ICONIC',
           badge: 'Entertainment',
         },
@@ -68,9 +68,9 @@ export default function NetworkPage() {
           title: 'Attention into ownership.',
           description: 'Entertainment, discovery, and community platforms built to create durable audience relationships.',
           items: [
-            { title: 'ICONIC', description: 'Live entertainment, concert, music, and activation platform.', href: 'https://iconic-atl.com', meta: 'Enter ICONIC' },
+            { title: 'ICONIC', description: 'Live entertainment, concert, music, and activation platform.', href: 'https://iconic-website-ten.vercel.app', meta: 'Enter ICONIC' },
             { title: 'GOOD TIMES', description: 'Culture and experience discovery platform.', href: 'https://thegoodtimesworldwide.com', meta: 'Open Platform' },
-            { title: 'Sole Exchange', description: 'Sneaker recovery, community impact, and restoration programming.', href: 'https://soleexchangeworldwide.com', meta: 'Enter Initiative' },
+            { title: 'Sole Exchange', description: 'Sneaker recovery, community impact, and restoration programming.', href: 'https://sole-exchange-website.vercel.app', meta: 'Enter Initiative' },
           ],
         },
         {
@@ -78,8 +78,8 @@ export default function NetworkPage() {
           title: 'Systems that compound.',
           description: 'Service, productivity, and enterprise infrastructure that can expand market by market.',
           items: [
-            { title: 'S.O.S.', description: 'Roadside-assistance and service-routing platform.', href: 'https://sos-app-website.vercel.app', meta: 'Open S.O.S.' },
-            { title: 'Mission 365', description: 'Mission and productivity platform for consistent daily execution.', href: 'https://mission-365.vercel.app', meta: 'Open Mission 365' },
+            { title: 'S.O.S.', description: 'Roadside-assistance and service-routing platform.', href: 'https://superherosonstandby.com', meta: 'Open S.O.S.' },
+            { title: 'The Memory Machine', description: 'Custom photo experiences for venues.', href: 'https://memory-machine-sigma.vercel.app', meta: 'Visit The Memory Machine' },
           ],
         },
       ]}

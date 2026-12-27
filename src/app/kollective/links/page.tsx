@@ -80,7 +80,7 @@ export default function LinksPage() {
           title: 'Get help. Build something.',
           description: 'Community programs, partnerships, and enterprise opportunities.',
           items: [
-            { title: 'Sole Exchange', description: 'Support the independent footwear donation and community impact platform.', href: 'https://soleexchangeworldwide.com', meta: 'Support Mission' },
+            { title: 'Sole Exchange', description: 'Support the independent footwear donation and community impact platform.', href: 'https://sole-exchange-website.vercel.app', meta: 'Support Mission' },
             { title: 'Partner with The Kollective', description: 'Submit a defined sponsorship, distribution, property, technology, or strategic opportunity.', href: '/app/forms/partnership', meta: 'Partner' },
             { title: 'Careers / Hiring', description: 'Apply for operating, management, creative, technology, or specialist opportunities.', href: '/app/forms/hiring', meta: 'Apply' },
           ],

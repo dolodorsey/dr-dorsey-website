@@ -10,7 +10,7 @@ import MotionCover from '@/components/MotionCover';
 import FilmBackdrop from '@/components/FilmBackdrop';
 import { motion } from '@/lib/motion';
 import { kollectiveDepartments } from '@/lib/kollective-departments';
-import { kollectiveSeason } from '@/lib/kollective-season';
+import { now as kollectiveSeason } from '@/lib/public-lineup';
 
 const EMBLEM = `${SB}/dr_dorsey/00-brand-assets/logos/kollective-emblem-gold-white.png`;
 const HERO_VIDEO = '/brand/kollective-hero.mp4';
@@ -26,7 +26,7 @@ function publicAccessHref(item: { title: string; href: string }) {
 }
 
 export default function KollectivePage() {
-  const featuredAccess = accessLinks.filter((item) => item.featured).slice(0, 6);
+  const featuredAccess = accessLinks.filter((item) => item.featured && !item.title.includes('Early Access')).slice(0, 6);
 
   return (
     <main className={styles.page}>
