@@ -1,0 +1,1 @@
+(()=>{"use strict";const tag=new URLSearchParams(location.search).get("tag");if(tag&&/^[A-Z0-9_-]{1,40}$/i.test(tag)){for(const a of document.querySelectorAll("[data-nfc-route]")){const url=new URL(a.href);if(url.origin===location.origin){url.searchParams.set("tag",tag);a.href=url.href}}}})();

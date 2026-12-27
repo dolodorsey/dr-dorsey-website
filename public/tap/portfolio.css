@@ -1,0 +1,33 @@
+/* Independent portfolio route; parent contact card never renders company cards. */
+.portfolio-entry{margin-top:12px;border:1px solid #d5b57855;border-radius:11px;background:linear-gradient(115deg,#d5b57814,#d5b57804),var(--panel);min-height:76px;padding:16px 15px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.portfolio-entry strong{font-size:18px;line-height:1.2;display:block;letter-spacing:-.025em;font-weight:800}
+.portfolio-entry small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.portfolio-arrow{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:1px solid #d5b57880;border-radius:50%;color:#d5b578;font-size:29px;font-weight:500;line-height:1;padding-bottom:3px}
+.portfolio-entry:hover,.portfolio-back:hover{border-color:#d5b578}
+html[data-card="dorsey"] .book-feature{margin-top:20px}
+.portfolio-page .portfolio-shell{max-width:900px;background:#101010}
+.portfolio-header{padding:max(22px,env(safe-area-inset-top)) 18px 20px;border-bottom:1px solid #d5b57824}
+.portfolio-back{display:inline-flex;min-height:44px;align-items:center;gap:10px;padding:0 11px;border:1px solid #d5b57845;border-radius:8px;color:#e6d7b6;font-size:13px;font-weight:750}
+.portfolio-back span{font-size:25px;line-height:1}
+.portfolio-header h1{font:400 clamp(32px,8.5vw,46px)/1.03 Georgia,'Times New Roman',serif;letter-spacing:-.04em;color:#f6f1e7;margin:20px 0 0}
+.portfolio-main{padding:18px 18px 0}
+.portfolio-main .company-grid{gap:11px}
+.portfolio-main .company-card{border-radius:12px;background:#161616}
+.portfolio-main .company-media.logo-only{height:126px;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;background:#090909;border-bottom:1px solid #ffffff12;isolation:isolate}
+.portfolio-main .logo-only img{display:block;width:100%;height:100%;padding:12px;object-fit:contain;object-position:center}
+.portfolio-main .logo-only img[hidden]{display:none}
+.portfolio-main .logo-only .company-fallback{font-size:14px;z-index:0}
+.portfolio-main .company-body{padding:11px 9px 12px}
+.portfolio-main .company-body h3{font-size:15px}
+.portfolio-main .company-body p{font-size:11.5px}
+.portfolio-main .company-button{min-height:44px;font-size:12px;padding:8px}
+.portfolio-main .company-button.featured{font-weight:800}
+.events-wordmark{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7f2ea;font-family:Manrope,Arial,sans-serif;line-height:1.01}
+.events-wordmark>span{font-size:50px;font-weight:800;letter-spacing:-.09em}
+.events-wordmark>b{font-family:'DM Mono',monospace;font-size:16px;letter-spacing:.18em;color:#c7a259;font-weight:500;margin-top:3px}
+.portfolio-main .full-portfolio{margin-top:17px}
+.portfolio-footer{padding:18px;margin:0}
+@media(min-width:720px){.portfolio-header{padding:30px 32px 24px}.portfolio-main{padding:22px 32px 0}.portfolio-main .company-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.portfolio-main .company-media.logo-only{height:150px}.portfolio-main .company-body{padding:14px}.portfolio-main .company-body h3{font-size:17px}.portfolio-main .company-button{font-size:13px}.portfolio-footer{padding:24px 32px}}
+@media(max-width:355px){.portfolio-main .company-card{display:flex}.portfolio-main .company-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-main{padding:12px 12px 0}.portfolio-main .company-media.logo-only{height:111px}.portfolio-main .company-button{padding:7px 5px;font-size:11px}.portfolio-main .company-body{padding:9px 7px}.portfolio-main .company-body h3{font-size:14px}}
+
+.portfolio-main .logo-only .company-fallback{display:none}.portfolio-main .logo-only img[hidden]+.company-fallback{display:flex}
