@@ -1,5 +1,4 @@
 import s from './PublicSite.module.css';
-import { motion } from '@/lib/motion';
 import { BOOK_URL } from '@/lib/enterprise';
 import { withoutRetired } from '@/lib/roster';
 import { getCollectionProducts, productPageUrl, formatPrice, CART_ORIGIN } from '@/lib/shopify';
@@ -78,10 +77,10 @@ function Book(){
 }
 export function PublicPage({k=false,view='home'}:{k?:boolean;view?:string}){
   const home=view==='home', portfolio=view==='brands';
-  const film=k?{src:'/brand/kollective-hero.mp4',poster:'/brand/kollective-hero-poster.png'}:motion.drDolo;
+  const film=k?{src:'/brand/kollective-hero.mp4',poster:'/brand/kollective-hero-poster.png'}:{src:'/tap/motion/dorsey.mp4',poster:'/tap/motion/dorsey.jpg'};
   return <Frame k={k}>
     {home&&<section className={s.hero}>
-      <video aria-hidden="true" muted autoPlay playsInline loop preload="metadata" poster={film.poster} src={film.src}/>
+      <video style={{objectPosition:k?'center':'59% center'}} aria-hidden="true" muted autoPlay playsInline loop preload="metadata" poster={film.poster} src={film.src}/>
       <div><small>{k?'Atlanta · Hospitality, sports & culture':'Founder · Author · Speaker'}</small>
       <h1>{k?<>The Kollective<br/><em>Hospitality Group</em></>:<>Dr. DoLo<br/><em>Dorsey</em></>}</h1>
       <Actions links={k?[['Explore brands','#focus'],['Shop merch','/shop']]:[['Book an appearance',speaking],['Get the book','#book']]}/></div>
