@@ -15,6 +15,7 @@ export function middleware(request: NextRequest) {
   const hostname = (request.headers.get('host') || '').split(':')[0].toLowerCase();
   const pathname = request.nextUrl.pathname;
 
+  if (process.env.VERCEL_ENV === 'preview' && hostname.endsWith('.vercel.app')) KOLLECTIVE_HOSTS.add(hostname);
   if (INNER_CIRCLE_HOSTS.has(hostname)) {
     if (pathname === '/') {
       const url = request.nextUrl.clone();
