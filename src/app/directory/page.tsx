@@ -2,6 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import styles from './directory.module.css';
+import { salesFocusFeatured, salesFocusSections } from '@/lib/sales-focus';
+const normalizeName = (s:string) => s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const publicNames = new Set([...salesFocusFeatured,...salesFocusSections.flatMap(s=>s.cards)].map(c=>normalizeName(c.name)).concat(['memorymachine','thegoodtimes','superherosonstandby','atf','americantrackandfield','drdolodorsey','goodfellaspizzaandwings','goodfellas','thekollectivehospitalitygroup','hakunamatata','caspergroup','111atl']));
 import { isRetired } from '@/lib/roster';
 
 type Destination = {
@@ -53,7 +56,7 @@ export default function EnterpriseDirectoryPage() {
           setEntities(
             records.filter(
               (entity: Entity) =>
-                !/nation|sovereign/i.test(`${entity.name} ${entity.slug}`) && !isRetired(entity.name),
+                (publicNames.has(normalizeName(entity.name || '')) || publicNames.has(normalizeName(entity.slug || ''))) && !/launching|building|paused|planned|future/i.test(entity.status) && !/nation|sovereign/i.test(`${entity.name} ${entity.slug}`) && !isRetired(entity.name),
             ),
           );
         }

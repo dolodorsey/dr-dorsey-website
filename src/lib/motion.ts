@@ -30,9 +30,13 @@ export type MotionAsset = {
 };
 
 function asset(slug: string, orientation: Orientation = 'landscape'): MotionAsset {
+  const local: Record<string,string> = {"dr-dolo-ani":"dorsey","dr-ani":"dorsey","kollective-logos-ani":"kollective","kollective-global":"kollective","kollective-network":"kollective","kollective-ani":"kollective","kollective-animationn":"kollective","goodtimes":"good-times","sos-ani":"sos","sole-exchange-ani":"sole-exchange"};
+  const posters: Record<string,string> = {"goodfellas-ani":"/tap/logos/goodfellas.webp","goodfellas-ani2":"/tap/logos/goodfellas.webp","hungry-ani":"/tap/logos/hungry-af.webp","opium-ani":"/tap/logos/opium.webp","seasalt-ani":"/tap/logos/sea-salt.webp","tulum-ani":"/tap/logos/tulum.webp","stush-ani":"/tap/logos/stush.webp","bodega-ani":"https://cdn.shopify.com/s/files/1/0759/7506/5791/files/bodega-kollective-card.webp?v=1790286532","infinity-bottles-2":"/dorsey/current/infinity-water.jpg","pronto-cans":"/dorsey/current/pronto-energy.jpg","hakuna-1":"/dorsey/book-cover.png"};
+  const file = local[slug];
+  if (file) return {src:'/tap/motion/'+file+'.mp4',poster:'/tap/motion/'+file+'.jpg',orientation};
   return {
     src: `${MOTION_BASE}/${slug}.mp4`,
-    poster: `${MOTION_BASE}/${slug}.jpg`,
+    poster: posters[slug] || `${MOTION_BASE}/${slug}.jpg`,
     orientation,
   };
 }

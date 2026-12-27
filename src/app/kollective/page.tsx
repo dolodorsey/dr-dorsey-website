@@ -4,15 +4,15 @@ import styles from './kollective.module.css';
 import ConsultBand from '@/components/consult/ConsultBand';
 import upgradeStyles from './kollective-upgrade.module.css';
 import heroStyles from './kollective-hero-premium.module.css';
-import { accessLinks, SB } from '@/lib/enterprise';
+import { accessLinks } from '@/lib/enterprise';
 import DepartmentGrid from '@/components/DepartmentGrid';
 import MotionCover from '@/components/MotionCover';
 import FilmBackdrop from '@/components/FilmBackdrop';
 import { motion } from '@/lib/motion';
 import { kollectiveDepartments } from '@/lib/kollective-departments';
-import { kollectiveSeason } from '@/lib/kollective-season';
+import { now as kollectiveSeason } from '@/lib/public-lineup';
 
-const EMBLEM = `${SB}/dr_dorsey/00-brand-assets/logos/kollective-emblem-gold-white.png`;
+const EMBLEM = '/tap/logos/kollective-emblem.webp';
 const HERO_VIDEO = '/brand/kollective-hero.mp4';
 const HERO_POSTER = '/brand/kollective-hero-poster.png';
 const BOOK_URL = 'https://bodgeaworldwide.myshopify.com/products/hakuna-matata-by-dr-dorsey';
@@ -26,7 +26,7 @@ function publicAccessHref(item: { title: string; href: string }) {
 }
 
 export default function KollectivePage() {
-  const featuredAccess = accessLinks.filter((item) => item.featured).slice(0, 6);
+  const featuredAccess = accessLinks.filter((item) => item.featured && !item.title.includes('Early Access')).slice(0, 6);
 
   return (
     <main className={styles.page}>

@@ -4,9 +4,9 @@ import SalesFocusDirectory from '@/components/SalesFocusDirectory';
 import { salesFocusFeatured, kollectiveSalesFocusSections } from '@/lib/sales-focus';
 import FilmBackdrop from '@/components/FilmBackdrop';
 import { motion } from '@/lib/motion';
-import { SB } from '@/lib/enterprise';
 
-const EMBLEM = `${SB}/dr_dorsey/00-brand-assets/logos/kollective-emblem-gold-white.png`;
+
+const EMBLEM = '/tap/logos/kollective-emblem.webp';
 
 export const metadata: Metadata = {
   title: 'Companies — The Kollective',

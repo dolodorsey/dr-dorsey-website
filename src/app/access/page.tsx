@@ -26,7 +26,7 @@ export default function AccessPage() {
           <div className={styles.group} key={group}>
             <div className={styles.groupHeader}><span>{String(groupIndex + 1).padStart(2, '0')}</span><h2>{group}</h2></div>
             <div className={styles.cards}>
-              {accessLinks.filter((item) => item.group === group).map((item) => (
+              {accessLinks.filter((item) => item.group === group && !item.title.includes('Early Access')).map((item) => (
                 <a key={item.title} href={item.href} className={item.featured ? styles.featured : ''}>
                   <div><strong>{item.title}</strong>{item.featured && <b>Priority</b>}</div>
                   <p>{item.description}</p>

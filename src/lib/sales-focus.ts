@@ -1,3 +1,4 @@
+import { now, membersFilm } from './public-lineup';
 import { motion, type MotionAsset } from '@/lib/motion';
 
 export type FocusCard = {
@@ -50,7 +51,7 @@ export const salesFocusFeatured: FocusCard[] = [
   },
 ];
 
-export const salesFocusSections: FocusSection[] = [
+const catalog: FocusSection[] = [
   {
     key: 'entertainment',
     title: 'Entertainment / Music',
@@ -277,7 +278,7 @@ export const salesFocusSections: FocusSection[] = [
         eyebrow: 'KOLLECTIVE',
         category: 'Official Enterprise Merchandise',
         description: 'The uniform for the people building the enterprise — official Kollective merchandise.',
-        href: 'https://bodegabodegabodega.com/kollective',
+        href: '/shop',
         animation: {
           src: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3D3tpcPT3kXsjbP3gZR8PWLh4a1/8c5631ef-d9d3-4dd7-86a0-e8a19380e83b.mp4',
           poster: BODEGA_KOLLECTIVE,
@@ -338,10 +339,31 @@ export const salesFocusSections: FocusSection[] = [
   },
 ];
 
-/** thekollectivehospitality.com copy differences. */
-export const kollectiveSalesFocusSections: FocusSection[] = salesFocusSections.map((section) => ({
-  ...section,
-  cards: section.cards.map((card) => card.key === 'iconic-music'
-    ? { ...card, description: 'Music development, releases, placements and culture-led opportunities.' }
-    : card),
+
+const current: FocusSection = {
+  key: 'current', title: 'Current Focus', description: 'Roadside assistance, sports, nightlife and community.',
+  cards: now.map((item,i)=>({key:['sos','atf','good-times','sole-exchange'][i], name:item.title, eyebrow:'IN FOCUS', category:item.date, description:item.description, href:item.href, animation:item.animation})),
+};
+const staples: FocusSection = {
+  key:'staples', title:'The OGs', description:'The original Atlanta restaurants and nightlife brands.',
+  cards: [
+    {key:'goodfellas', name:'Goodfellas Pizza & Wings', eyebrow:'ATLANTA', category:'Pizza & wings', description:'Visit Goodfellas Pizza & Wings.', href:'https://tharealgoodfellas.com', animation:motion.goodfellas},
+    {key:'hungryAf', name:'Hungry AF', eyebrow:'ATLANTA', category:'Fast casual', description:'Visit Hungry AF.', href:'https://thehungryaf.com', animation:motion.hungryAf},
+    {key:'opium', name:'Opium ATL', eyebrow:'ATLANTA', category:'Nightlife', description:'Visit Opium ATL.', href:'https://opiumatl.com', animation:motion.opium},
+    {key:'seaSaltAlt', name:'Sea Salt ATL', eyebrow:'ATLANTA', category:'Seafood', description:'Visit Sea Salt ATL.', href:'https://seasalthowellmill.com', animation:motion.seaSaltAlt},
+    {key:'tulum', name:'Tulum ATL', eyebrow:'ATLANTA', category:'Dining & nightlife', description:'Visit Tulum ATL.', href:'https://tulumatl.com', animation:motion.tulum},
+  ],
+};
+const other: FocusSection = {
+  key:'public',title:'Sports & Experiences', description:'Programs for athletes and experiences for venues.',
+  cards:[
+    {key:'members-elite', name:'Member’s Elite', eyebrow:'SPORTS', category:'Leagues & training', description:'Explore leagues, training and sports management.', href:'https://thememberselite.com', animation:membersFilm},
+    {key:'memory-machine', name:'The Memory Machine', eyebrow:'VENUES', category:'Photo experiences', description:'Bring a custom photo experience to your venue.', href:'https://memory-machine-sigma.vercel.app', image:'https://memory-machine-sigma.vercel.app/memory-machine-v4/hero.webp'},
+    ...catalog.flatMap(section=>section.cards).filter(card=>card.key==='iconic'),
+  ],
+};
+const retail = catalog.filter(section=>['products','beverages'].includes(section.key)).map(section=>({
+  ...section, cards:section.cards.filter(card=>['bevco-intl','pronto-energy','infinity-water','bodega','stush','fenyx','kollective-merch'].includes(card.key))
 }));
+export const salesFocusSections: FocusSection[] = [current,staples,other,...retail];
+export const kollectiveSalesFocusSections = salesFocusSections;
