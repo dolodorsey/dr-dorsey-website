@@ -71,6 +71,47 @@ const sections = [
           applicable platform rules, law, or a valid user request, subject to legitimate retention
           obligations.
         </p>
+        <h3 className="text-lg font-semibold text-black">Facebook and Instagram integrations</h3>
+        <p>
+          This policy also applies to Kollective Command and Kollective Direct Publisher, our
+          authorized Meta integrations for managing connected Facebook Pages and Instagram
+          professional accounts. Depending on the specific permission granted and the feature used,
+          we may receive account or Page identifiers and profile information, posts and media
+          metadata, comments, message and conversation information (including information that
+          people share when interacting with a connected account), engagement or insight metrics,
+          authorization tokens, and webhook or connection-status events.
+        </p>
+        <p>
+          We process this information to authenticate authorized account connections, administer
+          the appropriate brand&apos;s social accounts, display and manage its inbox, content,
+          comments and insights, prepare or carry out authorized publishing and messaging workflows,
+          and diagnose, secure, and audit the integration. Access is limited to the authorized
+          account and applicable permissions. Platform data is not sold or used for purposes
+          prohibited by Meta&apos;s terms. Service providers that support hosting, storage,
+          authentication, and authorized operations may process information as described in this
+          policy.
+        </p>
+        <h3 id="meta-data-deletion" className="scroll-mt-8 text-lg font-semibold text-black">
+          Meta account disconnection and data-deletion requests
+        </h3>
+        <p>
+          You can revoke the integration through Facebook&apos;s Apps and Websites or Business
+          Integrations settings, or through Instagram&apos;s Apps and Websites settings, as
+          applicable. Revocation prevents further access under that authorization; it does not by
+          itself necessarily erase records already collected.
+        </p>
+        <p>
+          To request deletion of information received through Kollective Command or Kollective
+          Direct Publisher, email{' '}
+          <a className="underline underline-offset-4" href="mailto:thekollectivehospitality@gmail.com?subject=Meta%20data%20deletion%20request">
+            thekollectivehospitality@gmail.com
+          </a>{' '}
+          with the subject &quot;Meta data deletion request.&quot; Identify the relevant app, account
+          handle or Page, and information you want deleted. Do not send passwords or access
+          tokens. We may verify your authority or identity before processing the request. We will
+          delete or de-identify applicable platform data when required by Meta&apos;s terms,
+          applicable law, or a valid deletion request, subject to permitted retention obligations.
+        </p>
       </>
     ),
   },
@@ -239,7 +280,7 @@ export default function PrivacyPage() {
             that link to this page.
           </p>
           <p className="mt-5 text-sm font-medium text-black/55">
-            Effective date: October 1, 2026
+            Effective date: October 1, 2026 · Updated December 24, 2026
           </p>
         </header>
 

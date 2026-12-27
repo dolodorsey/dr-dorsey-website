@@ -9,8 +9,9 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) 
   const path = join(dir, entry.name);
   return entry.isDirectory() ? walk(path) : [path];
 });
-// Internal tools and server-rendered images load their own faces.
-const EXEMPT = /ops-os|api\/|forms\/hiring|app\/type\.css|brand-tokens/;
+// Internal tools and server-rendered images load their own faces. PublicSite is set in
+// Inter and Manrope, which the root layout loads.
+const EXEMPT = /ops-os|api\/|forms\/hiring|app\/type\.css|brand-tokens|components\/PublicSite/;
 const RAW = /(font-family|fontFamily|font)\s*[:=]\s*[^;}\n]*(Cormorant|DM Sans|DM Mono|Georgia|Manrope|Inter\b|Arial|Times|Courier)/;
 
 test('public pages use type roles, not raw font names', () => {

@@ -1,0 +1,60 @@
+{
+  "version": "December 27, 2026",
+  "from": "Dr. Dolo Dorsey",
+  "fromTitle": "Founder & CEO, The Kollective Hospitality Group",
+  "titles": { "nda": "Non-Disclosure Agreement", "full": "Non-Disclosure and Non-Compete Agreement" },
+  "intro": [
+    "This Agreement (“Agreement”) is entered into as of the date of the last signature below (“Effective Date”) by and between:",
+    "• Dr. Dolo Dorsey, individually and in his capacity as Founder & CEO of The Kollective Hospitality Group and The Casper Group, including all affiliated companies, brands, concepts, ventures, and intellectual property (collectively, the “Disclosing Party”); and",
+    "• The undersigned individual, group, or entity (“Receiving Party”).",
+    "The Disclosing Party and Receiving Party are collectively referred to as the “Parties.”"
+  ],
+  "sections": [
+    { "h": "Purpose", "p": [
+      "The Parties intend to engage in preliminary and/or ongoing discussions regarding potential business collaborations, partnerships, investments, or other commercial opportunities. These discussions may involve the disclosure of sensitive and proprietary information that is not generally available to the public.",
+      "The Receiving Party understands that this information derives independent economic value from not being publicly known, and acknowledges that access is conditioned upon compliance with this Agreement." ] },
+    { "h": "Confidential Information", "p": [
+      "“Confidential Information” includes all non-public, proprietary, or sensitive information, whether written, oral, visual, digital, or observed, including but not limited to:",
+      "• Business models, operational methods, trade secrets, and proprietary know-how",
+      "• Unreleased branding concepts, creative assets, logos, mascots, and marketing campaigns",
+      "• Marketing strategies, pricing structures, financial data, projections, and pitch materials",
+      "• Internal systems, processes, automations, software integrations, and vendor platforms",
+      "• Supplier, vendor, investor, and partner lists and contact details",
+      "• Client/customer lists and related personal or business information",
+      "• Staffing models, organizational structures, compensation strategies, and operational plans",
+      "• Plans or concepts for current or future projects, properties, restaurants, product lines, or expansions under The Kollective Hospitality Group",
+      "Confidential Information need not be labeled “confidential” to be subject to this Agreement." ] },
+    { "h": "Obligations of the Receiving Party", "p": [
+      "The Receiving Party shall:",
+      "1. Maintain all Confidential Information in strict confidence and with the same degree of care used to protect its own confidential information (but no less than reasonable care).",
+      "2. Not disclose Confidential Information to any third party without the prior written consent of the Disclosing Party.",
+      "3. Not use, replicate, reverse-engineer, or adapt Confidential Information for personal or competitive purposes.",
+      "4. Limit disclosure only to employees, contractors, or advisors who have a legitimate need to know and are bound by confidentiality obligations at least as restrictive as those herein.",
+      "5. Promptly notify the Disclosing Party of any suspected or actual breach or legal requirement compelling disclosure." ] },
+    { "h": { "nda": "Non-Circumvention", "full": "Non-Compete & Non-Circumvention" }, "p": [
+      "For a period of two (2) years from the Effective Date, the Receiving Party agrees not to:",
+      { "only": "full", "t": "# Compete — Directly or indirectly engage in, own, operate, or assist any business substantially similar to any disclosed business model, property, or concept of The Kollective Hospitality Group within any geographic area in which The Kollective Hospitality Group is conducting, or has documented intent to conduct, business." },
+      "# Circumvent — Bypass or attempt to bypass the Disclosing Party by directly engaging any vendor, client, investor, partner, or employee introduced by the Disclosing Party, without written permission.",
+      "# Repurpose Concepts — Use or adapt any disclosed idea, branding, system, or strategy, in whole or in part, whether altered or re-named, for any business or commercial purpose without authorization.",
+      "# Collaborate on Derivatives — Partner with third parties to execute any derivative or substantially similar concept to those shared under this Agreement." ] },
+    { "h": "Intellectual Property", "p": [
+      "All creative, strategic, and proprietary assets — including brand names, designs, logos, mascots, menus, event formats, business plans, software systems, and any ideas disclosed verbally or in writing — remain the sole property of Dr. Dolo Dorsey and The Kollective Hospitality Group.",
+      "No rights or licenses are granted under this Agreement except by a separate, written, and signed agreement." ] },
+    { "h": "Return or Destruction of Materials", "p": [
+      "Upon written request, the Receiving Party shall:",
+      "• Return all physical documents and electronic files containing Confidential Information;",
+      "• Permanently delete all digital copies and backups;",
+      "• Certify in writing that all materials have been returned or destroyed." ] },
+    { "h": "Relationship of Parties", "p": [
+      "This Agreement does not create a partnership, joint venture, employment, franchise, or agency relationship. No obligation to move forward with a transaction exists unless set forth in a separate written agreement." ] },
+    { "h": "Remedies for Breach", "p": [
+      "The Receiving Party acknowledges that a breach of this Agreement may cause irreparable harm for which monetary damages alone would be inadequate. The Disclosing Party is entitled to seek injunctive relief, equitable remedies, and recovery of reasonable attorneys’ fees and costs in addition to all other remedies available under law." ] },
+    { "h": "Governing Law & Jurisdiction", "p": [
+      "This Agreement shall be governed by and construed in accordance with the laws of the State of Georgia, without regard to its conflicts of law provisions.",
+      "The Parties agree that any legal action or proceeding arising out of or relating to this Agreement shall be brought exclusively in the state or federal courts located in Fulton County, Georgia, and the Parties consent to the personal jurisdiction and venue of such courts." ] },
+    { "h": "Term & Survival", "p": [
+      "This Agreement remains in effect for two (2) years from the Effective Date unless earlier terminated in writing by both Parties. All provisions concerning confidentiality, non-circumvention, and intellectual property shall survive expiration or termination indefinitely to the extent necessary to protect the Disclosing Party." ] },
+    { "h": "Entire Agreement", "p": [
+      "This document constitutes the complete and exclusive agreement between the Parties concerning the subject matter herein, superseding all prior discussions or agreements, whether oral or written. Amendments must be in writing and signed by both Parties." ] }
+  ]
+}
