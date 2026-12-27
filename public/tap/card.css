@@ -140,23 +140,27 @@ html[data-card="sole-exchange"] .brand-label{color:#7b5719}
 @media(max-width:355px){.company-grid{grid-template-columns:1fr}.company-card{display:grid;grid-template-columns:35% 1fr}.company-media{height:100%;aspect-ratio:auto}.company-button{font-size:12px}.book-feature{grid-template-columns:32% 1fr}}
 @media(prefers-reduced-motion:reduce){.disclosure-icon{transition:none}}
 
-/* v4: each headline has its own spotlight colour and a deliberate text hierarchy. */
-html[data-card="dorsey"]{--headline-ink:#f5e8d5;--headline-accent:#e8c071;--section-ink:#e5c58b}
-html[data-card="kollective"]{--headline-ink:#d8d8cf;--headline-accent:#f0e5c9;--section-ink:#e6d4a9}
-html[data-card="sos"]{--headline-ink:#f6f8fc;--headline-accent:#ff5c67;--section-ink:#ff747d}
-html[data-card="atf"]{--headline-ink:#f4e7cf;--headline-accent:#ffb36a;--section-ink:#f3c37f}
-html[data-card="good-times"]{--headline-ink:#fff2dd;--headline-accent:#d2afff;--section-ink:#d7b9ff}
-html[data-card="sole-exchange"]{--headline-ink:#222322;--headline-accent:#245d77;--section-ink:#245d77}
-html[data-card] .animated-hero .hero-copy{padding-top:22px;padding-bottom:22px}
-html[data-card] .animated-hero .hero-copy h1{color:var(--headline-ink);font-weight:850;font-size:clamp(28px,7.65vw,42px);letter-spacing:-.045em;line-height:1.03;max-width:none;text-wrap:balance}
-html[data-card] .animated-hero .hero-copy h1 .headline-accent{color:var(--headline-accent)}
-html[data-card] .animated-hero .hero-copy h1 .headline-line{display:block;margin-top:3px}
-html[data-card="dorsey"] .animated-hero .hero-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(32px,8.7vw,49px);letter-spacing:-.055em}
-html[data-card="kollective"] .animated-hero .hero-copy h1{font-weight:900;font-size:clamp(33px,8.4vw,47px);letter-spacing:-.055em}
-html[data-card="sos"] .animated-hero .hero-copy h1{font-weight:950;font-size:clamp(27px,7.6vw,41px);letter-spacing:-.04em}
-html[data-card="atf"] .animated-hero .hero-copy h1{font-weight:900;font-size:clamp(27px,7.5vw,41px);font-style:italic;letter-spacing:-.045em}
-html[data-card="good-times"] .animated-hero .hero-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(35px,9.8vw,54px);letter-spacing:-.055em}
-html[data-card="sole-exchange"] .animated-hero .hero-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(29px,7.8vw,43px);letter-spacing:-.05em}
-html[data-card] .animated-hero .hero-copy .brand-label{font-size:11px;letter-spacing:.095em;color:var(--section-ink)}
-html[data-card] .animated-hero+.main .section-title{color:var(--section-ink);font-weight:850;letter-spacing:-.02em}
-@media(max-width:350px){html[data-card] .animated-hero .hero-copy{padding:17px 17px 19px}}
+
+/* v5: action tiles (not hero headings or company/logo cards).
+   Each action has a distinct readable color and a restrained tinted surface. */
+html[data-card] .main .grid .tile[data-action-tone]{position:relative;background:linear-gradient(145deg,var(--action-surface),var(--action-base));border:1px solid var(--action-edge);min-height:114px;padding:17px 14px 17px;gap:7px;justify-content:center;box-shadow:inset 0 1px 0 #ffffff08;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+html[data-card] .main .grid .tile[data-action-tone] strong{color:var(--action-title);font-size:clamp(15.5px,4.25vw,19px);font-weight:850;letter-spacing:-.025em;line-height:1.16;max-width:100%;padding-right:10px;overflow-wrap:break-word}
+html[data-card] .main .grid .tile[data-action-tone] small{color:var(--action-copy,#e0dce0);font-size:12.5px;line-height:1.35;font-weight:450;max-width:100%}
+html[data-card] .main .grid .tile[data-action-tone]::after{border-color:var(--action-title);opacity:1;right:13px;top:17px;width:7px;height:7px}
+html[data-card] .main .grid .tile[data-action-tone]:hover{border-color:var(--action-title);box-shadow:0 5px 22px #0002}
+html[data-card] .main .grid .tile[data-action-tone]:focus-visible{outline:2px solid var(--action-title);outline-offset:3px}
+html[data-card] .main .grid .tile[data-action-tone="gold"]{--action-title:#f3cf81;--action-surface:#342817;--action-base:#211b12;--action-edge:#846433;--action-copy:#e9ddc4}
+html[data-card] .main .grid .tile[data-action-tone="blue"]{--action-title:#a9d3ff;--action-surface:#1c324d;--action-base:#142234;--action-edge:#4a77a5;--action-copy:#d6e6f5}
+html[data-card] .main .grid .tile[data-action-tone="emerald"]{--action-title:#9ce8c7;--action-surface:#203d31;--action-base:#142920;--action-edge:#508a70;--action-copy:#d8eae1}
+html[data-card] .main .grid .tile[data-action-tone="rose"]{--action-title:#ffb0bf;--action-surface:#412330;--action-base:#2b1a24;--action-edge:#a15f76;--action-copy:#f2dfe5}
+html[data-card] .main .grid .tile[data-action-tone="violet"]{--action-title:#dbbeff;--action-surface:#38294c;--action-base:#241d35;--action-edge:#8363a8;--action-copy:#e9dff4}
+html[data-card] .main .grid .tile[data-action-tone="red"]{--action-title:#ff8d94;--action-surface:#491e26;--action-base:#2d171e;--action-edge:#b85c66;--action-copy:#f5dadd}
+html[data-card] .main .grid .tile[data-action-tone="amber"]{--action-title:#ffc18a;--action-surface:#48301f;--action-base:#2e2118;--action-edge:#a57b52;--action-copy:#f0dfd0}
+html[data-card] .main .grid .tile[data-action-tone="slate"]{--action-title:#dce7ef;--action-surface:#2b343d;--action-base:#1e252c;--action-edge:#72828f;--action-copy:#e1e7ec}
+html[data-card="dorsey"] .main .grid .tile[data-action-tone]{border-radius:11px;min-height:120px}
+html[data-card="sole-exchange"] .main .grid .tile[data-action-tone="blue"]{--action-title:#225779;--action-surface:#edf8ff;--action-base:#dfedf6;--action-edge:#91b5ce;--action-copy:#36546a}
+html[data-card="sole-exchange"] .main .grid .tile[data-action-tone="emerald"]{--action-title:#205b45;--action-surface:#edfaf4;--action-base:#dceee4;--action-edge:#90b7a1;--action-copy:#33594b}
+html[data-card="sole-exchange"] .main .grid .tile[data-action-tone="gold"]{--action-title:#78531a;--action-surface:#fff8e7;--action-base:#f3e5c6;--action-edge:#c8ac72;--action-copy:#624d2e}
+html[data-card="sole-exchange"] .main .grid .tile[data-action-tone="violet"]{--action-title:#614483;--action-surface:#f7f0ff;--action-base:#eadff6;--action-edge:#b8a0d0;--action-copy:#59486d}
+@media(max-width:355px){html[data-card] .main .grid .tile[data-action-tone]{padding:15px 10px;min-height:116px}html[data-card] .main .grid .tile[data-action-tone] strong{font-size:15px;padding-right:7px}html[data-card] .main .grid .tile[data-action-tone] small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html[data-card] .main .grid .tile[data-action-tone]{transition:none}}

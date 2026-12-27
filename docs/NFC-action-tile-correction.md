@@ -1,0 +1,2 @@
+# NFC action-tile correction
+Base 00e63925587edda054cdd9a7e3b62d29d6979b63. User clarified with screenshot that action tile titles and colors were the intended request. Refined CTA wording and distinct high-contrast tinted cards across the six existing NFC pages, starting with Dorsey’s five tiles. Reverted the previous out-of-scope color changes to hero and portfolio titles. All CTA destinations, original brand animations, native autoplay/playback behavior, book/donation order and separate logo-only portfolio route are unchanged. No new assets or services.
