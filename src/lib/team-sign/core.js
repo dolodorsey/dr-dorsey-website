@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto'
 import A from './agreements.json'
 import ACCESS from './access.json'
 import * as store from './store.js'
+import { apply, mine, modeOf as mode_, readLive, saveState } from './live.js'
 
 export const sha = s => createHash('sha256').update(s).digest('hex')
 const clean = (v, n = 120) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n)
@@ -52,14 +53,18 @@ export function checkProfile(raw) {
 const okPicture = s => typeof s === 'string' && s.length > 400 && s.length < 400000 && /^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]+=*$/.test(s)
 const same = (a, b) => a.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() === b.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 const bad = (error, status = 400) => ({ status, body: { error } })
-const modeOf = (settings, id) => settings?.mode?.[id] ?? ACCESS.people[id]?.start ?? 'off'
+const modeOf = (live, id) => mode_(live, id, ACCESS.people[id]?.start)
+const companies = new Set(Object.values(ACCESS.people).flatMap(p => p.e || []))
 const latest = r => r.full || r.nda || null
 
+const nobody = { signed: null, counter: null, profile: null, nda: false, full: false }
 async function person(id) {
   const [nda, full, counter, profile] = await Promise.all([store.read(`signed/${id}/nda.json`), store.read(`signed/${id}/full.json`), store.read(`counter/${id}.json`), store.read(`profile/${id}.json`)])
   const s = latest({ nda, full })
   return { signed: s, counter: s && counter && counter.at_signed === s.at ? counter : null, profile, nda: !!nda, full: !!full }
 }
+// Agreements are only looked up for people who have one or are being asked for one.
+const paper = (id, mode, state) => mode !== 'off' || state?.signed ? person(id) : nobody
 const needs = (mode, p) => mode !== 'off' && !p.full && !(mode === 'nda' && p.nda)
 
 export async function handle(body, from) {
@@ -70,8 +75,9 @@ export async function handle(body, from) {
 }
 
 async function teammate(id, body, from) {
-  const [settings, p] = await Promise.all([store.read('settings.json'), person(id)]), mode = modeOf(settings, id), need = needs(mode, p)
-  if (body.action === 'status') return { status: 200, body: { need, doc: need ? agreement(mode) : null, sizes: SIZES, signed: p.signed, counter: p.counter, profile: p.profile } }
+  if (body.action === 'save') return saveState(id, body)
+  const [live, state] = await Promise.all([readLive(), store.read(`state/${id}.json`)]), mode = modeOf(live, id), p = await paper(id, mode, state), need = needs(mode, p)
+  if (body.action === 'status') return { status: 200, body: { need, doc: need ? agreement(mode) : null, sizes: SIZES, signed: p.signed, counter: p.counter, profile: p.profile, state: { rev: state?.rev || 0, at: state?.at || '', d: state?.d || {} }, mine: need ? null : mine(live, id, ACCESS.people[id].e || []) } }
   if (body.action === 'profile') {
     if (!p.signed) return bad('Sign your agreement first.')
     const c = checkProfile(body); if (c.error) return bad(c.error)
@@ -92,6 +98,7 @@ async function teammate(id, body, from) {
     const rec = { at, kind: mode, name: c.info.name, title: clean(body.title), email: c.info.email, phone: c.info.phone, typed, signature: body.signature, how: body.how === 'typed' ? 'typed' : 'drawn', agreed: { read: true, electronic: true }, doc, from: { ip: clean(from.ip, 60), device: clean(from.device, 300) } }
     const profile = { ...c, at }
     await store.write(`profile/${id}.json`, profile, true)
+    await store.update(`state/${id}.json`, now => now?.signed ? undefined : { rev: 0, ...now, signed: true })
     // Last, so an error always means nothing was signed. The signed record is written once and never overwritten.
     if (!await store.write(`signed/${id}/${mode}.json`, rec, false)) return bad('You already signed. Reload the page.', 409)
     return { status: 201, body: { signed: rec, profile } }
@@ -102,16 +109,12 @@ async function teammate(id, body, from) {
 async function owner(body) {
   const ids = Object.keys(ACCESS.people), known = id => typeof id === 'string' && Object.hasOwn(ACCESS.people, id)
   if (body.action === 'list') {
-    const [settings, rows] = await Promise.all([store.read('settings.json'), Promise.all(ids.map(async id => [id, await person(id)]))])
-    return { status: 200, body: { sizes: SIZES, docs: { nda: agreement('nda'), full: agreement('full') }, people: Object.fromEntries(rows.map(([id, p]) => { const mode = modeOf(settings, id); return [id, { mode, need: needs(mode, p), signed: p.signed, counter: p.counter, profile: p.profile }] })) } }
+    const live = await readLive()
+    const rows = await Promise.all(ids.map(async id => { const state = await store.read(`state/${id}.json`), mode = modeOf(live, id), p = await paper(id, mode, state); return [id, { mode, need: needs(mode, p), signed: p.signed, counter: p.counter, profile: p.profile, state: state ? { at: state.at || '', d: state.d || {} } : null }] }))
+    return { status: 200, body: { sizes: SIZES, docs: { nda: agreement('nda'), full: agreement('full') }, live, people: Object.fromEntries(rows) } }
   }
-  if (body.action === 'mode') {
-    const set = body.set && typeof body.set === 'object' ? Object.entries(body.set) : []
-    if (!set.length || set.some(([id, m]) => !known(id) || !['off', 'nda', 'full'].includes(m))) return bad('Pick who and which agreement.')
-    const s = (await store.read('settings.json')) || { mode: {} }
-    s.mode = { ...s.mode, ...Object.fromEntries(set) }; s.at = new Date().toISOString()
-    await store.write('settings.json', s, true)
-    return { status: 200, body: { ok: true } }
+  if (body.action === 'live') {
+    try { const at = new Date().toISOString(); return { status: 200, body: { live: await store.update('live.json', now => apply(now, body.ops, known, e => companies.has(e), at)) } } } catch (e) { if (e.told) return bad(e.message); throw e }
   }
   if (body.action === 'countersign') {
     if (!Array.isArray(body.ids) || !body.ids.length || !body.ids.every(known)) return bad('Nobody is waiting for your signature.')

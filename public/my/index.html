@@ -285,6 +285,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 details.more>summary::before{content:"▸ ";color:var(--mute)}details.more[open]>summary::before{content:"▾ "}
 @media (max-width:700px){.cos{display:flex;overflow-x:auto;scrollbar-width:none;position:relative}.cos::-webkit-scrollbar{display:none}.cob{flex:0 0 auto;max-width:200px}.band{gap:12px}.band .meta{gap:12px}.ring{grid-template-columns:auto auto;align-items:center;gap:10px}.ring svg{width:46px;height:46px}}
 
+.when #sync{display:block;font-size:12.5px;color:#7fe0b5;margin-top:2px}.when #sync.bad{color:#ffb4b4}
 .mchip{cursor:default}.nolink{max-width:480px;margin:12vh auto;text-align:center;display:grid;gap:12px;justify-items:center}.nolink h1{margin:0;font-size:28px;color:#f2b93b}.nolink p{margin:0;font-size:17px;color:var(--mute)}
 </style>
 </head>
@@ -319,8 +320,43 @@ let P = null, C = null, who = "", co = "", tab = "today", lane = 0, D = null, op
 
 /* ---------- where typed things save: this browser, one entry per person ---------- */
 const KEY = () => "kollective.team.v1." + slug(who);
-function load() { D = {}; try { D = JSON.parse(localStorage.getItem(KEY()) || "{}") || {}; } catch (_) { saveOk = false; } ["check", "score", "goal", "social", "log", "open", "close"].forEach(k => { if (!D[k]) D[k] = {}; }); }
-function save(m) { try { localStorage.setItem(KEY(), JSON.stringify(D)); saveOk = true; } catch (_) { saveOk = false; } if (m) toast(saveOk ? m : "This browser isn't letting the page save. It will be gone when you close it."); }
+function load() { D = {}; try { D = JSON.parse(localStorage.getItem(KEY()) || "{}") || {}; } catch (_) { saveOk = false; } ["check", "score", "goal", "social", "log", "open", "close", "done"].forEach(k => { if (!D[k]) D[k] = {}; }); }
+function save(m) { try { localStorage.setItem(KEY(), JSON.stringify(D)); localStorage.setItem(KEY() + ".unsent", "1"); saveOk = true; } catch (_) { saveOk = false; } LIVE.n++; clearTimeout(LIVE.t); LIVE.t = setTimeout(push, 1500); say(); if (m) toast(m); }
+
+/* ---------- saving live: the server copy is the real one, this browser keeps a backup until it's sent ---------- */
+const LIVE = { rev: -1, n: 0, sent: 0, busy: false, err: "", at: "", t: 0, seen: 0 };
+const mix = (a, b) => { if (Array.isArray(a) && Array.isArray(b)) { const seen = new Set(a.map(x => JSON.stringify([x.name, x.day, x.note]))); return a.map(x => b.find(y => y.name === x.name && y.day === x.day && y.note === x.note) || x).concat(b.filter(x => !seen.has(JSON.stringify([x.name, x.day, x.note])))); } if (a && b && typeof a === "object" && typeof b === "object") { const o = Object.assign({}, a); Object.keys(b).forEach(k => { o[k] = k in a ? mix(a[k], b[k]) : b[k]; }); return o; } return b === undefined ? a : b; };
+const full = d => Object.values(d || {}).some(v => v && Object.keys(v).length);
+function say() { const e = $("sync"); if (!e) return; const w = LIVE.n > LIVE.sent; e.className = LIVE.err ? "bad" : ""; e.textContent = LIVE.err ? "Not sent yet. It's kept on this device and will try again." : w || LIVE.busy ? "Saving…" : LIVE.at ? "Saved for Dr. Dorsey at " + new Date(LIVE.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Everything you type here saves for Dr. Dorsey."; }
+async function push(quick) {
+  if (LIVE.busy || LIVE.n === LIVE.sent || !SIGN.ask) return; LIVE.busy = true; const n = LIVE.n; clearTimeout(LIVE.t); say();
+  try {
+    if (LIVE.rev < 0) { const me = await SIGN.ask({ action: "status" }); SIGN.me = me; D = mix(me.state.d, D); LIVE.rev = me.state.rev; }
+    let r; try { r = await SIGN.ask({ action: "save", rev: LIVE.rev, d: D, quick: quick === true && JSON.stringify(D).length < 50000 }); }
+    catch (e) { if (e.status !== 409 || !e.body.state) throw e; D = mix(e.body.state.d, D); LIVE.rev = e.body.state.rev; r = await SIGN.ask({ action: "save", rev: LIVE.rev, d: D }); redraw(); }
+    LIVE.rev = r.rev; LIVE.at = r.at; LIVE.sent = n; LIVE.err = ""; try { localStorage.setItem(KEY(), JSON.stringify(D)); if (LIVE.n === n) localStorage.removeItem(KEY() + ".unsent"); } catch (_) {}
+  } catch (e) { LIVE.err = e.message; clearTimeout(LIVE.t); LIVE.t = setTimeout(push, 20000); }
+  LIVE.busy = false; say(); if (!LIVE.err && LIVE.n > LIVE.sent) LIVE.t = setTimeout(push, 1500);
+}
+window.addEventListener("online", () => push()); window.addEventListener("pagehide", () => push(true));
+document.addEventListener("visibilitychange", async () => { if (document.hidden) return push(true); if (!P || LIVE.n > LIVE.sent || Date.now() - LIVE.seen < 120000) return; LIVE.seen = Date.now(); try { const me = await SIGN.ask({ action: "status" }); if (LIVE.n > LIVE.sent || (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) return; if (me.need) return location.reload(); SIGN.me = me; if (LIVE.rev >= 0) { D = me.state.d; LIVE.rev = me.state.rev; try { localStorage.setItem(KEY(), JSON.stringify(D)); } catch (_) {} load(); } live(); redraw(); } catch (_) {} });
+
+/* ---------- each company's file, and what Dr. Dorsey changed for this person ---------- */
+const BOX = {}, X = { today: "", day: "" };
+const bid = k => (P.box && P.box[k] || {}).id, M = () => (SIGN.me && SIGN.me.mine) || {};
+const boxOf = k => (M().grant || {})[bid(k)] || (P.box || {})[k];
+function live() {
+  if (!P.seats0) P.seats0 = P.seats; const lv = M().level || {}, hide = new Set(), fine = new Set(); (M().pair || []).forEach(x => { if (x.v === "both") { fine.add(x.a); fine.add(x.b); } else { hide.add(x.v === "a" ? x.b : x.a); fine.add(x.v === "a" ? x.a : x.b); } });
+  P.seats = P.seats0.filter(s => s.p !== who || !hide.has(bid(s.e))).map(s => { if (s.p !== who) return s; const l = lv[bid(s.e)], o = Object.assign({}, s); if (l !== undefined) { o.l = l || null; if (l) o.s = "ok"; } if (fine.has(bid(s.e)) && o.l && o.s === "split") o.s = "ok"; return o; });
+  if (co && !seat(co)) co = "";
+}
+async function openBox(k) {
+  const b = boxOf(k); if (!b || !b.f || (BOX[k] && BOX[k].f === b.f)) return; BOX[k] = { f: b.f };
+  try { if (!window.KB) await LOAD("/my/board.js?v=1"); const j = await window.KBox(b.f, b.k); BOX[k].b = Object.assign(j, { id: b.id || bid(k) }); if (j.plan) Object.assign(ent(k), j.plan); if (co === k) redraw(); } catch (_) { BOX[k] = null; }
+}
+const bx = k => { openBox(k); return (BOX[k] || {}).b; };
+const ctx = () => Object.assign(X, { today: today(), ok: M().ok || {}, target: M().target || {} });
+const kb = (f, k) => { const b = bx(k); return b ? window.KB[f](b, ctx()) : `<div class="empty">Loading…</div>`; };
 function toast(m) { let t = $("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); } t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 3200); }
 const at = (o, a, b) => (o[a] || {})[b];
 const put = (o, a, b, v) => { (o[a] = o[a] || {})[b] = v; };
@@ -330,7 +366,8 @@ const ent = k => P.entities.find(e => e.k === k);
 const seats = () => P.seats.filter(s => s.p === who).sort((a, b) => (a.l ? 0 : 1) - (b.l ? 0 : 1) || (WEIGHT[b.e] || 1) - (WEIGHT[a.e] || 1) || (a.l || 9) - (b.l || 9));
 const seat = k => seats().find(s => s.e === k);
 const col = k => (C.co[k] || {}).c || "#94a3b8";
-const assigned = k => ((C.assigned[who] || {})[k]) || [];
+const work = k => (M().work || []).filter(w => w.e === bid(k)).concat((((C.assigned[who] || {})[k]) || []).map((t, i) => ({ id: k + "|" + i, t })));
+const assigned = k => work(k).filter(w => !D.done[w.id]);
 const state = s => s.s === "ok" ? "" : s.s === "split" ? "Program to be confirmed" : "Level to be set by Dr. Dorsey";
 const mates = k => P.seats.filter(s => s.e === k && s.p !== who).sort((a, b) => a.p < b.p ? -1 : 1);
 const stages = s => s.l ? [1, 2, 3].filter(n => n >= s.l) : [];
@@ -351,7 +388,7 @@ function bandHTML() {
   const d = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: TZ }), p = Math.round(checkDone() / checkAll * 100), n = seats().length, e = co && ent(co), s = co && seat(co);
   return `<header class="band ${co ? "" : "k"}" ${co ? `style="--co:${col(co)}"` : ""}><div class="logo">${co === "sos" ? `<img src="/team-dashboard/sos-logo.webp" alt="S.O.S." width="58" height="58">` : co ? `<b class="mono">${esc(mono(e.n))}</b>` : `<img src="/my/logo.png" alt="The Kollective" width="58" height="58">`}</div>
     <div><div class="eyebrow">${co ? esc(e.n) + " · " + esc(e.cat) : "The Kollective"}</div><h1>${esc(who)}</h1><div class="role">${co ? (s.l ? LV[s.l][0] + `, ${LV[s.l][1].toLowerCase()}` : "") + (state(s) ? ` <span>${s.l ? "· " : ""}${state(s)}</span>` : "") : `${plural(n, "company", "companies")}`}</div></div>
-    <div class="meta"><div class="ring">${ring(p)}<small>${checkDone()} of ${checkAll} done today</small></div><div class="when"><b>${esc(d)}</b></div></div></header>`;
+    <div class="meta"><div class="ring">${ring(p)}<small>${checkDone()} of ${checkAll} done today</small></div><div class="when"><b>${esc(d)}</b><span id="sync"></span></div></div></header>`;
 }
 function coBar() {
   return `<nav class="cos" aria-label="Companies"><button type="button" class="cob ${co ? "" : "on"}" aria-pressed="${!co}" data-co="" style="--c:#f2b93b"><b>My week</b><small>${plural(seats().length, "company", "companies")}</small></button>${seats().map(s => `<button type="button" class="cob ${s.e === co ? "on" : ""}" aria-pressed="${s.e === co}" data-co="${s.e}" style="--c:${col(s.e)}"><b>${esc(ent(s.e).n)}</b><small>${s.l ? LV[s.l][0] : "Level to be set"}</small></button>`).join("")}</nav>`;
@@ -364,7 +401,9 @@ const pn = (id, c, t, count, body) => `<section class="pn" id="${id}" style="--c
 const ul = a => `<ul class="clean">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
 
 /* ---------- my week ---------- */
-const assignedHTML = k => { const l = (k ? [k] : seats().map(s => s.e)).flatMap(x => assigned(x).map(t => [x, t])); return pn("mine", "--c-home", "Assigned to you", l.length || "", l.length ? l.map(x => `<div class="row"><div class="t"><b>${esc(x[1])}</b>${k ? "" : `<span>${esc(ent(x[0]).n)}</span>`}</div></div>`).join("") : `<div class="empty">Nothing assigned yet. Dr. Dorsey will add your specific work here.</div>`); };
+const assignedHTML = k => { const l = (k ? [k] : seats().map(s => s.e)).flatMap(x => work(x).map(w => [x, w])), left = l.filter(x => !D.done[x[1].id]), t = today(); return pn("mine", "--c-home", "Assigned to you", left.length || "", l.length ? left.concat(l.filter(x => D.done[x[1].id]).slice(-5)).map(([x, w]) => `<div class="row"><div class="t"><b>${!D.done[w.id] && w.due && w.due < t ? `<em class="tag late" style="font-style:normal">PAST DUE</em>` : ""}${esc(w.t)}</b><span>${[k ? "" : esc(ent(x).n), w.due ? "Due " + esc(dayLabel(w.due)) : ""].filter(Boolean).join(" · ")}</span>${w.url ? `<span><a href="${esc(w.url)}" target="_blank" rel="noreferrer">Open what you need ↗</a></span>` : ""}</div><button type="button" class="opt ${D.done[w.id] ? "done" : ""}" data-workdone="${esc(w.id)}">${D.done[w.id] ? "✓ Done" : "Mark done"}</button></div>`).join("") : `<div class="empty">Nothing assigned yet. Dr. Dorsey will add your specific work here.</div>`); };
+const RHYTHM = [["Morning", "Open each company you're on. See what's approved, what's due and what was handed to you."], ["Midday", "Look over approved posts, links and your follow-ups. Say what's stuck."], ["End of day", "Write down what got done, with proof, and what comes next."]];
+const rhythm = () => P.box ? pn("rhythm", "--c-week", "How your day runs", "", RHYTHM.map(r => `<div class="row"><span class="tm" style="--c:#fbbf24">${r[0]}</span><div class="t"><span style="color:#d6dbe5;font-size:14.5px;margin:0">${r[1]}</span></div></div>`).join("")) : "";
 function homeView() {
   const t = today(), ws = weekStart(), all = seats(), d = due(), late = d.some(x => x.next < t), n = all.flatMap(s => assigned(s.e)).length;
   const cards = all.map(s => { const e = ent(s.e); return `<button type="button" class="coc" data-co="${s.e}" style="--c:${col(s.e)}"><h3>${esc(e.n)}</h3><div class="chips">${s.l ? lvl(s.l) : ""}${state(s) ? `<span class="chip">${state(s)}</span>` : ""}</div><p>${esc(e.goal)}</p></button>`; }).join("");
@@ -372,7 +411,7 @@ function homeView() {
   const kp = [["Companies", all.length, "Tap one to open it", "--c-home"], ["Levels set", all.filter(s => s.l).length + "/" + all.length, all.some(s => !s.l) ? "Dr. Dorsey sets the rest" : "Every company is set", "--c-tasks"], ["Assigned work", n, n ? "Listed below" : "Specifics come later", "--c-open"], ["Follow-ups due", d.length, "Today and past due", late ? "--c-close" : "--c-calls"], ["Reports", D.close[t] ? "Closed out" : D.open[t] ? "Open saved" : "Not started", "Today", "--c-close"]];
   return `<div class="cards five">${kp.map(x => `<div class="sc" style="--c:var(${x[3]});cursor:default"><span class="k">${x[0]}</span><b class="${/[a-z]{3}/i.test(x[1]) ? "txt" : ""}">${x[1]}</b><span>${x[2]}</span></div>`).join("")}</div>
     ${pn("cos", "--c-home", "Your companies", "", `<div class="cols3" style="margin-top:10px">${cards}</div>`)}
-    <div class="cols"><div class="view">${assignedHTML("")}${reportOpen()}</div><div class="view">${checklist()}</div></div>
+    <div class="cols"><div class="view">${assignedHTML("")}${reportOpen()}</div><div class="view">${checklist()}${rhythm()}</div></div>
     ${pn("wk", "--c-week", "Team meetings this week", "", `<div class="wk" style="margin-top:10px">${week}</div>`)}`;
 }
 
@@ -394,9 +433,10 @@ function reportOpen() {
 }
 function todayView() {
   const e = ent(co), s = seat(co), ms = mates(co);
+  const dp = (M().dept || {})[bid(co)] || [], b = P.box && s.l && s.l < 3 ? kb("week", co) : "";
   return `<div class="cols"><div class="view">${assignedHTML(co)}${pn("stand", "--c-open", "Where " + e.n + " stands", esc(e.stage), ul(e.now) + `<div class="sub">What comes first</div>` + ul(e.next) + `<p style="margin:12px 0 0"><b>Goal:</b> ${esc(e.goal)}</p>`)}${schedule()}</div>
-    <div class="view">${pn("lvl", col(co), "Your level", s.l ? LV[s.l][0] : "", s.l ? `<p style="margin:4px 0 0">${LV[s.l][0]} ${LV[s.l][1].toLowerCase()}.${state(s) ? " " + state(s) + "." : ""}</p><div class="btns" style="margin-top:10px"><button type="button" class="opt" data-tab="plan">Read the ${LV[s.l][0]} instructions</button></div>` : `<div class="empty">${state(s)}.</div>`)}
-    ${pn("team", "--c-links", "Your " + e.n + " team", ms.length || "", ms.length ? `<div class="chips" style="margin-top:6px">${ms.map(x => `<span class="mchip">${esc(x.p)}</span>`).join("")}</div>` : `<div class="empty">Nobody else is assigned here yet.</div>`)}${checklist()}</div></div>`;
+    <div class="view">${pn("lvl", col(co), "Your level", s.l ? LV[s.l][0] : "", s.l ? `<p style="margin:4px 0 0">${LV[s.l][0]} ${LV[s.l][1].toLowerCase()}.${state(s) ? " " + state(s) + "." : ""}</p><div class="btns" style="margin-top:10px"><button type="button" class="opt" data-tab="plan">Read the ${LV[s.l][0]} instructions</button></div>` : `<div class="empty">${state(s)}.</div>`) + (dp.length ? pn("dept", "--c-week", "Your departments", "", `<div class="chips" style="margin-top:6px">${dp.map(x => `<span class="mchip">${esc(x)}</span>`).join("")}</div>`) : "")}
+    ${pn("team", "--c-links", "Your " + e.n + " team", ms.length || "", ms.length ? `<div class="chips" style="margin-top:6px">${ms.map(x => `<span class="mchip">${esc(x.p)}</span>`).join("")}</div>` : `<div class="empty">Nobody else is assigned here yet.</div>`)}${checklist()}</div></div>${b}`;
 }
 
 /* ---------- outreach ---------- */
@@ -409,7 +449,8 @@ function outreachView() {
   return pn("lanes", "--c-calls", "Who " + e.n + " contacts", "3 groups", `<nav class="gtabs" aria-label="Groups">${e.lanes.map((x, i) => `<button type="button" class="gtab ${i === lane ? "on" : ""}" aria-pressed="${i === lane}" data-lane="${i}" style="--c:${["#f2b93b", "#60a5fa", "#34d399"][i]}"><b>${esc(x.n)}</b><small>${plural(all.filter(y => y.lane === i).length, "contact")} logged</small></button>`).join("")}</nav>`)
     + `<div class="cols"><div class="view">${pn("say", "--c-calls", L.n, "", `<p style="margin:4px 0 10px">${esc(L.who)}</p><div class="say" style="--c:var(--c-calls)"><b>What to say:</b> ${esc(e.msg)}</div><div class="never" style="margin-top:8px"><b>Never say:</b> ${esc(e.never)}</div>${stages(s).length ? `<div class="sub">What ${LV[s.l][0]} does here</div>${stages(s).map(n => `<div class="row"><div class="t"><b>${STAGE[n][0]}</b><span>${esc(L.st[n].how)}</span></div><span class="tag ty">${L.st[n].n}${L.st[n].per === "hour" ? " an hour" : " per milestone"}</span></div>`).join("")}` : ""}<div class="sub">Proof to keep</div><p class="hint" style="margin:0">${esc(L.proof)}</p>`)}</div>
     <div class="view">${pn("add", "--c-open", "Log a contact", "", `<div class="form"><div><label for="lg-n">Name or business</label><input id="lg-n" maxlength="120" autocomplete="off"></div><div class="split"><div><label for="lg-r">How did it go?</label><select id="lg-r">${RESULTS.map(r => `<option>${r}</option>`).join("")}</select></div><div><label for="lg-d">Follow up on (optional)</label><input id="lg-d" type="date" min="${t}"></div></div><div><label for="lg-t">Notes (optional)</label><textarea id="lg-t" maxlength="600"></textarea></div><div class="btns"><button type="button" class="btn" data-act="log">Save contact</button></div></div>`)}</div></div>`
-    + pn("list", "--c-calls", "Your " + L.n.toLowerCase() + " list", rows.length || "", rows.length ? `<div class="items wide3">${open1.concat(rest).slice(0, 30).map(card).join("")}</div>` : `<div class="empty">No contacts logged yet. Assigned names load here when the contact lists are back.</div>`);
+    + pn("list", "--c-calls", "Your " + L.n.toLowerCase() + " list", rows.length || "", rows.length ? `<div class="items wide3">${open1.concat(rest).slice(0, 30).map(card).join("")}</div>` : `<div class="empty">No contacts logged yet. People assigned to you show under Today.</div>`)
+    + (P.box && s.l === 1 ? `<div class="gk" style="margin:8px 0 -4px">Email drafts</div>` + kb("email", co) : "");
 }
 
 /* ---------- instructions: version 6, by level ---------- */
@@ -433,14 +474,15 @@ function scoreView() {
   const any = id => [0, 1, 2, 3, 4, 5, 6].some(i => at(D.score, addDays(ws, i), id) != null);
   const tr = r => `<tr><td><b>${esc(r.t)}</b><small>${esc(r.sub)}</small></td><td class="num" data-l="Daily goal"><input type="number" min="0" max="100000" inputmode="numeric" aria-label="Daily goal: ${esc(r.t)}" data-goal="${esc(r.id)}" value="${esc(D.goal[r.id] == null ? "" : D.goal[r.id])}" placeholder="–"></td><td class="num" data-l="Today"><input type="number" min="0" max="100000" inputmode="numeric" aria-label="Today: ${esc(r.t)}" data-score="${esc(r.id)}" value="${esc(at(D.score, t, r.id) == null ? "" : at(D.score, t, r.id))}"></td><td class="num" data-l="This week"><b data-wk="${esc(r.id)}">${any(r.id) ? wk(r.id) : "–"}</b></td></tr>`;
   const tb = (n, c, l) => l.length ? pn("sc-" + n.toLowerCase(), c, n, "", `<table class="score"><thead><tr><th>What</th><th class="num">Daily goal</th><th class="num">Today</th><th class="num">This week</th></tr></thead><tbody>${l.map(tr).join("")}</tbody></table>`) : "";
-  return `<div class="cols">${stages(s).map(n => tb(STAGE[n][0], STAGE[n][1], rows.filter(r => r.stage === n))).join("")}${tb("Results", "--c-done", rows.filter(r => !r.stage))}</div><p class="hint">Daily goals stay blank until Dr. Dorsey sets them. Weeks run Monday to Sunday. Blank means not reported; type 0 if you did none.</p>`;
+  const tg = P.box && bx(co) ? window.KB.useTargets(bx(co), ctx()) : "";
+  return `${tg}<div class="cols">${stages(s).map(n => tb(STAGE[n][0], STAGE[n][1], rows.filter(r => r.stage === n))).join("")}${tb("Results", "--c-done", rows.filter(r => !r.stage))}</div><p class="hint">Daily goals stay blank until Dr. Dorsey sets them. Weeks run Monday to Sunday. Blank means not reported; type 0 if you did none.</p>`;
 }
 
 /* ---------- social ---------- */
 function socialView() {
   const e = ent(co), c = C.co[co] || {}, t = today(), v = D.social[t + "|" + co] || {};
   return `<div class="cols"><div class="view">${pn("nums", "--c-social", "Your social numbers today", "", `<div class="tal">${TALLIES.map(([k, l]) => `<label class="tl"><span>${l}</span><input type="number" min="0" max="10000" inputmode="numeric" data-soc="${k}" value="${esc(v[k] == null ? "" : v[k])}" placeholder="0"></label>`).join("")}</div>`)}${pn("share", "--c-tasks", "What to share", "", ul(e.duties[3]))}</div>
-    <div class="view">${pn("pages", "--c-social", "Instagram pages", (c.ig || []).length || "", (c.ig || []).map(h => `<div class="link"><span>@${esc(h)}</span><a class="btn sm" href="https://www.instagram.com/${esc(h)}/" target="_blank" rel="noreferrer">Open ↗</a></div>`).join("") || `<div class="empty">No ${esc(e.n)} Instagram page on file yet.</div>`)}${pn("rules", "--c-rules", "Rules for every " + e.n + " post", "", `<div class="never">${esc(e.never)}</div><p class="hint" style="margin:10px 0 0">Only share posts Dr. Dorsey has approved.</p>`)}</div></div>`;
+    <div class="view">${pn("pages", "--c-social", "Instagram pages", (c.ig || []).length || "", (c.ig || []).map(h => `<div class="link"><span>@${esc(h)}</span><a class="btn sm" href="https://www.instagram.com/${esc(h)}/" target="_blank" rel="noreferrer">Open ↗</a></div>`).join("") || `<div class="empty">No ${esc(e.n)} Instagram page on file yet.</div>`)}${pn("rules", "--c-rules", "Rules for every " + e.n + " post", "", `<div class="never">${esc(e.never)}</div><p class="hint" style="margin:10px 0 0">Only share posts Dr. Dorsey has approved.</p>`)}</div></div>` + (P.box ? kb("calendar", co) : "");
 }
 
 /* ---------- close out ---------- */
@@ -455,9 +497,9 @@ function closeView() {
 
 /* ---------- links and paperwork ---------- */
 function infoView() {
-  const e = ent(co), c = C.co[co] || {}, f = c.folders || [], l = c.links || [];
+  const e = ent(co), s = seat(co), c = C.co[co] || {}, f = c.folders || [], l = c.links || [];
   return `<div class="cols3"><div class="view">${pn("fold", "--c-folders", e.n + " folders", f.length || "", f.map(x => `<div class="link"><span>${esc(x[0])}</span><a class="btn sm" href="${esc(x[1])}" target="_blank" rel="noreferrer">Open ↗</a></div>`).join("") || `<div class="empty">No ${esc(e.n)} folder on file yet.</div>`)}</div><div class="view">${pn("lnk", "--c-links", e.n + " links to send", l.length || "", l.map(x => `<div class="link"><span>${esc(x[0])}<small>${esc(x[1])}</small></span><button type="button" class="opt" data-copy="${esc(x[1])}">Copy</button></div>`).join("") || `<div class="empty">No approved ${esc(e.n)} link yet.</div>`)}</div>
-    <div class="view">${pn("nda", "--c-nda", "Agreement and sizes", SIGN.me && SIGN.me.signed ? "Signed" : "", window.KSign && SIGN.me && SIGN.me.signed ? window.KSign.panel(SIGN.me) : `<p style="margin:4px 0 0">Your signed agreement and clothing sizes show here once Dr. Dorsey opens signing.</p>`)}</div></div>`;
+    <div class="view">${pn("nda", "--c-nda", "Agreement and sizes", SIGN.me && SIGN.me.signed ? "Signed" : "", window.KSign && SIGN.me && SIGN.me.signed ? window.KSign.panel(SIGN.me) : `<p style="margin:4px 0 0">Your signed agreement and clothing sizes show here once Dr. Dorsey opens signing.</p>`)}</div></div>` + (P.box ? kb("links", co) + (s.l && s.l < 3 ? kb("art", co) : "") : "");
 }
 
 /* ---------- page ---------- */
@@ -468,7 +510,7 @@ function tabsHTML() {
   return `<nav class="tabs" aria-label="Sections">${TABS.map(([id, l, c]) => `<button type="button" class="tab ${tab === id ? "on" : ""}" aria-pressed="${tab === id}" data-tab="${id}" style="--c:var(${c})"><b>${l}</b><small>${sub[id]}</small></button>`).join("")}</nav>`;
 }
 function render() {
-  app.innerHTML = bandHTML() + coBar() + focusHTML() + (co ? tabsHTML() + `<main class="view">${VIEW[tab]()}</main>` : `<main class="view">${homeView()}</main>`) + `<div class="foot">What you type here saves on this device only. Dr. Dorsey doesn't see it yet, so copy your report and send it to him.</div>`;
+  app.innerHTML = bandHTML() + coBar() + focusHTML() + (co ? tabsHTML() + `<main class="view">${VIEW[tab]()}</main>` : `<main class="view">${homeView()}</main>`) + `<div class="foot">Dr. Dorsey sees your reports, numbers and finished work here. You don't have to text them.</div>`; say();
   document.title = who + " · " + (co ? ent(co).n : "The Kollective");
   const cb = document.querySelector(".cob.on"); if (cb && cb.parentNode.scrollWidth > cb.parentNode.clientWidth) cb.parentNode.scrollLeft = cb.offsetLeft - 12;
   const h = "#" + (co ? co + (tab !== "today" ? "--" + tab : "") : "my-week"); if (location.hash !== h) history.replaceState(null, "", h);
@@ -476,7 +518,7 @@ function render() {
 function redraw() { const y = window.scrollY; render(); window.scrollTo(0, y); }
 function fromHash() {
   const [c, t] = location.hash.slice(1).split("--");
-  who = P.who; co = c && seat(c) ? c : ""; tab = VIEW[t] ? t : "today"; lane = 0; open = ""; load(); render();
+  who = P.who; co = c && seat(c) ? c : ""; tab = VIEW[t] ? t : "today"; lane = 0; open = ""; load(); live(); render();
 }
 const val = id => ($(id) ? $(id).value.trim() : "");
 document.addEventListener("click", async ev => {
@@ -486,6 +528,8 @@ document.addEventListener("click", async ev => {
   if (g("tab", b => { tab = b.dataset.tab; open = ""; redraw(); const on = document.querySelector(".tab.on"); if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" }); })) return;
   if (g("lane", b => { lane = +b.dataset.lane; redraw(); })) return;
   if (g("open", b => { open = b.dataset.open; redraw(); const f = document.querySelector("#op-plan"); if (open && f) f.focus(); })) return;
+  if (g("workdone", b => { const k = b.dataset.workdone; if (D.done[k]) delete D.done[k]; else D.done[k] = today(); save(D.done[k] ? "Marked done" : "Put back on your list"); redraw(); })) return;
+  if (g("kb", b => { if (b.dataset.kb === "day") { X.day = b.dataset.v; redraw(); } })) return;
   if (g("check", b => { const k = b.dataset.check; put(D.check, today(), k, !at(D.check, today(), k)); save(); redraw(); })) return;
   if (g("logdone", b => { logOf(co)[+b.dataset.logdone].closed = true; save("Saved"); redraw(); })) return;
   if (g("logmove", b => { logOf(co)[+b.dataset.logmove].next = addDays(today(), 1); save("Moved to tomorrow"); redraw(); })) return;
@@ -513,6 +557,8 @@ document.addEventListener("keydown", ev => { if (!P) return; const c = ev.target
 window.addEventListener("hashchange", () => { if (P) { fromHash(); window.scrollTo(0, 0); } });
 /* ---------- opening the page: the link itself is the key ---------- */
 const note = (h, t) => { app.innerHTML = `<main class="nolink"><img src="/my/logo.png" alt="The Kollective" width="92" height="120"><h1>${esc(h)}</h1><p>${esc(t)}</p></main>`; };
+const LOAD = f => new Promise((ok, no) => { const x = document.createElement("script"); x.src = f; x.onload = ok; x.onerror = no; document.head.appendChild(x); });
+window.KBox = async (f, k) => { const r = await fetch("/my/e/" + f + ".json", { cache: "no-cache" }); if (!r.ok) throw 0; const j = await r.json(), key = await crypto.subtle.importKey("raw", bytes(k), "AES-GCM", false, ["decrypt"]); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(j.iv) }, key, bytes(j.data)))); };
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 (async () => {
   const link = decodeURIComponent(location.pathname.split("/my/")[1] || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
@@ -523,24 +569,28 @@ const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
     const b = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode("kollective-team-pages-v1"), iterations: 300000 }, raw, 384));
     const id = [...b.slice(0, 16)].map(x => x.toString(16).padStart(2, "0")).join("");
     const hex = u => [...new Uint8Array(u)].map(x => x.toString(16).padStart(2, "0")).join(""), pass = { id, token: hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kollective-sign-v1:" + hex(b.slice(16))))) };
-    SIGN.ask = more => fetch("/api/my/sign", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({}, more, pass)), signal: AbortSignal.timeout(30000) }).then(async x => { const j = await x.json().catch(() => ({})); if (!x.ok) throw Object.assign(new Error(j.error || "It didn't go through. Try again."), { told: !!j.error, status: x.status }); return j; }, () => { throw new Error("Check your connection and try again."); });
+    SIGN.ask = more => fetch("/api/my/sign", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({}, more, pass)), signal: AbortSignal.timeout(30000), keepalive: !!more.quick }).then(async x => { const j = await x.json().catch(() => ({})); if (!x.ok) throw Object.assign(new Error(j.error || "It didn't go through. Try again."), { told: !!j.error, status: x.status, body: j }); return j; }, () => { throw new Error("Check your connection and try again."); });
     const r = await fetch("/my/d/" + id + ".json", { cache: "no-cache" });
     if (r.status === 404) return note("This link doesn't work", "Check that you have the whole link, or ask Dr. Dorsey for a new one.");
     if (!r.ok) throw 0;
     const j = await r.json(), key = await crypto.subtle.importKey("raw", b.slice(16), "AES-GCM", false, ["decrypt"]);
     d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(j.iv) }, key, bytes(j.data))));
   } catch (_) { return note("The page didn't open", "Check your connection and reload."); }
-  const script = f => new Promise((ok, no) => { const x = document.createElement("script"); x.src = f; x.onload = ok; x.onerror = no; document.head.appendChild(x); });
-  if (d.owner) { try { await script("/my/sign.js?v=1"); await script("/my/signups.js?v=1"); } catch (_) { return note("The page didn't open", "Check your connection and reload."); } return window.KSignups(app, d, SIGN.ask); }
-  const start = () => { P = d.plan; C = d.custom; fromHash(); };
+  if (d.owner) { try { for (const f of ["sign", "signups", "board", "hq"]) await LOAD("/my/" + f + ".js?v=2"); } catch (_) { return note("The page didn't open", "Check your connection and reload."); } return window.KHQ(app, d, SIGN.ask); }
+  const start = () => {
+    P = d.plan; P.box = d.box; C = d.custom; who = P.who; LIVE.seen = Date.now();
+    if (SIGN.me) { let mineD = {}, un = null; try { mineD = JSON.parse(localStorage.getItem(KEY()) || "{}") || {}; un = localStorage.getItem(KEY() + ".unsent"); } catch (_) {} const sv = SIGN.me.state || { rev: 0, d: {} }; LIVE.rev = sv.rev; LIVE.at = sv.at || ""; const keep = un || (!sv.rev && full(mineD)) || (sv.rev && !full(sv.d) && full(mineD)), all = keep ? mix(sv.d, mineD) : sv.d; try { localStorage.setItem(KEY(), JSON.stringify(all)); } catch (_) {} if (keep) { LIVE.n = 1; LIVE.t = setTimeout(push, 800); } }
+    else { LIVE.err = "offline"; try { if (localStorage.getItem(KEY() + ".unsent")) LIVE.n = 1; } catch (_) {} LIVE.t = setTimeout(push, 20000); }
+    fromHash();
+  };
   // The sign-up step shows only when Dr. Dorsey has turned it on for this person.
   const MARK = "kollective.sign.v1." + slug(d.plan.who), had = () => { try { return localStorage.getItem(MARK); } catch (_) { return ""; } }, mark = v => { try { localStorage.setItem(MARK, v); } catch (_) {} };
   const check = async () => {
     try { SIGN.me = await SIGN.ask({ action: "status" }); } catch (_) { if (had() === "waiting") { note("Your paperwork didn't load", "Check your connection, then try again."); app.querySelector("main").insertAdjacentHTML("beforeend", '<button type="button" class="btn">Try again</button>'); app.querySelector(".btn").onclick = () => { app.innerHTML = '<div class="empty">Opening your dashboard…</div>'; check(); }; return; } return start(); }
-    if (SIGN.me.need || SIGN.me.signed) try { await script("/my/sign.js?v=1"); } catch (_) { if (SIGN.me.need) return note("The page didn't open", "Check your connection and reload."); }
+    if (SIGN.me.need || SIGN.me.signed) try { await LOAD("/my/sign.js?v=2"); } catch (_) { if (SIGN.me.need) return note("The page didn't open", "Check your connection and reload."); }
     if (!SIGN.me.need) { mark(SIGN.me.signed ? "signed" : ""); return start(); }
     mark("waiting"); document.title = d.plan.who + " · Welcome to The Kollective";
-    window.KSign.gate(app, d.plan.who, SIGN, () => { mark("signed"); window.scrollTo(0, 0); start(); });
+    window.KSign.gate(app, d.plan.who, SIGN, () => { mark("signed"); window.scrollTo(0, 0); app.innerHTML = '<div class="empty">Opening your dashboard…</div>'; check(); });
   };
   await check();
 })();

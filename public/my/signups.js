@@ -18,14 +18,14 @@ css.textContent = `
 @media (max-width:700px){.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs.t3 .tab{min-width:0;flex:1}.tabs.t3 .tab small{display:none}.su-r{grid-template-columns:minmax(0,1fr)}.su-r .btns .opt{flex:1}}`;
 document.head.appendChild(css);
 const MODE = { off: "Not asked yet", nda: "Non-Disclosure only", full: "Full, with non-compete" };
-window.KSignups = async function (app, d, ask) {
-  let data = null, tab = "sign", confirm = "", sig = null, busy = false;
+window.KSignups = function (app, d, S) {
+  const ask = S.ask; let data = S.data(), tab = "sign", confirm = "", sig = null, busy = false;
   const T = d.people.filter(p => p.test), R = d.people.filter(p => !p.test), G = [];
   R.forEach(p => { let g = G.find(x => x.n === p.group); if (!g) G.push(g = { n: p.group, c: p.color, k: "g" + G.length, w: [] }); g.w.push(p); });
   if (T.length) G.unshift({ n: "Test pages", c: "#94a3b8", k: "gt", w: T, test: true });
   const of = p => data.people[p.id] || { mode: "off" }, many = (n, a, b) => n + " " + (n === 1 ? a : b || a + "s");
   const toast = m => { let t = document.getElementById("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); } t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 3600); };
-  const load = async () => { data = await ask({ action: "list" }); };
+  const load = async () => { await S.load(); data = S.data(); };
   const stat = p => { const r = of(p); return r.need ? (r.signed ? ["wait", "Has to sign again", "Signed the shorter one " + K.date(r.signed.at)] : ["wait", "Waiting on them", "Signing is on"]) : r.signed ? (r.counter ? ["ok", "Signed by both", K.date(r.signed.at)] : ["mine", "Needs your signature", "They signed " + K.date(r.signed.at)]) : ["off", "Not asked yet", "Their page opens straight up"]; };
   const waiting = () => d.people.filter(p => of(p).signed && !of(p).counter);
   const profs = l => l.filter(p => of(p).profile);
@@ -48,11 +48,9 @@ window.KSignups = async function (app, d, ask) {
   const infoView = () => G.map(g => { const l = profs(g.w); return l.length ? `<section class="pn" style="--c:${g.c}"><h2>${esc(g.n)}<span class="ct">${l.length} of ${g.w.length}</span></h2><div class="su-three">${l.map(p => { const i = of(p).profile.info; return `<div class="su-c"><b>${esc(p.who)}</b><span>${esc(i.name)}</span><span><a href="tel:${esc(i.phone.replace(/[^+\d]/g, ""))}">${esc(i.phone)}</a></span><span><a href="mailto:${esc(i.email)}">${esc(i.email)}</a></span>${i.instagram ? `<span>@${esc(i.instagram)}</span>` : ""}<span>${esc(i.street)}, ${esc(i.city)}, ${esc(i.state)} ${esc(i.zip)}</span><span><em>Birthday:</em> ${esc(bday(i.birthday))}</span><span><em>Emergency:</em> ${esc(i.emName)}, <a href="tel:${esc(i.emPhone.replace(/[^+\d]/g, ""))}">${esc(i.emPhone)}</a></span></div>`; }).join("")}</div></section>` : ""; }).join("") || `<section class="pn" style="--c:#38bdf8"><h2>Contact info</h2><div class="empty">Nobody has filled in the form yet.</div></section>`;
   const draw = () => {
     const s = R.filter(p => of(p).signed && !of(p).need).length, w = R.filter(p => of(p).need).length, m = waiting().filter(p => !p.test).length;
-    app.innerHTML = `<header class="band k"><div class="logo"><img src="/my/logo.png" alt="The Kollective"></div><div><div class="eyebrow">The Kollective</div><h1>Team sign-ups</h1><div class="role">Agreements, sizes and contact info</div></div><div class="meta"><button type="button" class="opt" data-fresh>Check for new ones</button></div></header>
-      <div class="cards four"><div class="sc" style="--c:#34d399"><div class="k">Signed</div><b>${s} of ${R.length}</b><span>Teammates</span></div><div class="sc" style="--c:#fbbf24"><div class="k">Waiting on them</div><b>${w}</b><span>Signing is on, not signed</span></div><div class="sc" style="--c:#fb923c"><div class="k">Waiting on you</div><b>${m}</b><span>Need your signature</span></div><div class="sc" style="--c:#38bdf8"><div class="k">Sizes in</div><b>${profs(R).length} of ${R.length}</b><span>Ready to order</span></div></div>
-      <nav class="tabs t3" aria-label="Sections">${[["sign", "Agreements", "Who signed", "#fb923c"], ["size", "Sizes to order", "Shirts, shoes and more", "#34d399"], ["info", "Contact info", "Phone, address, emergency", "#38bdf8"]].map(t => `<button type="button" class="tab ${tab === t[0] ? "on" : ""}" aria-pressed="${tab === t[0]}" data-tab="${t[0]}" style="--c:${t[3]}"><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</nav>
-      <main class="view">${tab === "sign" ? signView() : tab === "size" ? sizeView() : infoView()}</main><div class="foot">Private to Dr. Dorsey. Anyone with this link can see everyone's details, so never share it.</div>`;
-    document.title = "Team sign-ups · The Kollective";
+    app.innerHTML = `<div class="cards four"><div class="sc" style="--c:#34d399"><div class="k">Signed</div><b>${s} of ${R.length}</b><span>Teammates</span></div><div class="sc" style="--c:#fbbf24"><div class="k">Waiting on them</div><b>${w}</b><span>Signing is on, not signed</span></div><div class="sc" style="--c:#fb923c"><div class="k">Waiting on you</div><b>${m}</b><span>Need your signature</span></div><div class="sc" style="--c:#38bdf8"><div class="k">Sizes in</div><b>${profs(R).length} of ${R.length}</b><span>Ready to order</span></div></div>
+      <nav class="tabs t3" aria-label="Sign-up sections">${[["sign", "Agreements", "Who signed", "#fb923c"], ["size", "Sizes to order", "Shirts, shoes and more", "#34d399"], ["info", "Contact info", "Phone, address, emergency", "#38bdf8"]].map(t => `<button type="button" class="tab ${tab === t[0] ? "on" : ""}" aria-pressed="${tab === t[0]}" data-tab="${t[0]}" style="--c:${t[3]}"><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</nav>
+      <main class="view">${tab === "sign" ? signView() : tab === "size" ? sizeView() : infoView()}</main>`;
     const h = document.getElementById("su-pad"); sig = h ? K.pad(h, () => "Dr. Dolo Dorsey") : null;
   };
   const redraw = () => { const y = window.scrollY; draw(); window.scrollTo(0, y); };
@@ -61,18 +59,16 @@ window.KSignups = async function (app, d, ask) {
   app.addEventListener("click", ev => {
     const b = ev.target.closest("button"); if (!b) return; const x = b.dataset;
     if (x.tab) { tab = x.tab; confirm = ""; return redraw(); }
-    if ("fresh" in x) return run({ action: "list" }, "Up to date");
     if (x.ask) { confirm = x.ask; return redraw(); }
     if ("no" in x) { confirm = ""; return redraw(); }
     if (x.read) { const o = document.createElement("div"); o.className = "ks-over"; o.innerHTML = `<div class="ks-bar"><button type="button" class="btn">Close</button><button type="button" class="btn">Print or save as PDF</button></div><div class="ks-doc">${K.docHTML(data.docs[x.read])}</div>`; const [c, p] = o.querySelectorAll("button"); c.onclick = () => { o.remove(); document.body.style.overflow = ""; }; p.onclick = () => window.print(); document.body.appendChild(o); document.body.style.overflow = "hidden"; c.focus(); return; }
     if (x.copy2) { const r = data.people[x.copy2]; return K.copy(r.signed, r.counter); }
     if ("sign" in x) { const s = sig.get(); if (!s) return toast("Sign in the white box first."); if (!document.getElementById("su-ok").checked) return toast("Check the box under your signature."); return run({ action: "countersign", ids: waiting().map(p => p.id), signature: s, agree: true }, r => "You signed " + many(r.done, "agreement")); }
-    if (x.go) { const [a, v] = x.go.split(":"); if (a === "again") return run({ action: "again", id2: v }, "They can sign again now"); return run({ action: "mode", set: Object.fromEntries(R.filter(p => v === "off" || of(p).mode !== "full").map(p => [p.id, v])) }, v === "off" ? "Signing is off for every teammate" : "Signing is on"); }
+    if (x.go) { const [a, v] = x.go.split(":"); if (a === "again") return run({ action: "again", id2: v }, "They can sign again now"); return run({ action: "live", ops: R.filter(p => v === "off" || of(p).mode !== "full").map(p => ({ op: "mode", p: p.id, v })) }, v === "off" ? "Signing is off for every teammate" : "Signing is on"); }
     if ("order" in x) { const t = "Kollective team sizes (" + profs(R).length + " people)\n" + ITEMS.map(([l, k, c]) => "\n" + l + "\n" + counts(k, c).map(r => r[0] + ": " + r[1]).join("\n")).join("\n"); return navigator.clipboard.writeText(t).then(() => toast("Order copied"), () => toast("Copying isn't allowed in this browser. Use Download the list.")); }
     if ("csv" in x) { const q = v => { v = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows().map(r => r.map(q).join(",")).join("\r\n")], { type: "text/csv" })); a.download = "Kollective team sizes.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
   });
-  app.addEventListener("change", ev => { const m = ev.target.dataset.mode; if (m) { const p = d.people.find(q => q.id === m); run({ action: "mode", set: { [m]: ev.target.value } }, p.who + ": " + MODE[ev.target.value]); } });
-  try { await load(); } catch (e) { app.innerHTML = `<main class="nolink"><h1>The sign-ups didn't load</h1><p>${esc(e.message)}</p><button type="button" class="btn">Try again</button></main>`; app.querySelector("button").onclick = () => location.reload(); return; }
-  draw();
+  app.addEventListener("change", ev => { const m = ev.target.dataset.mode; if (m) { const p = d.people.find(q => q.id === m); run({ action: "live", ops: [{ op: "mode", p: m, v: ev.target.value }] }, p.who + ": " + MODE[ev.target.value]); } });
+  return { draw() { data = S.data(); draw(); } };
 };
 })();
