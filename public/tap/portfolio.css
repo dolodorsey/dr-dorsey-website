@@ -35,3 +35,31 @@ html[data-card="dorsey"] .book-feature{margin-top:20px}
 
 /* Dorsey donation inquiry opens below the six-card action grid. */
 html[data-card="dorsey"] #donate:not([open]){display:none}
+
+/* v5: clean transparent logo gallery, consistent executive treatment. */
+.portfolio-entry{background:var(--panel);border-color:color-mix(in srgb,var(--accent) 38%,transparent)}
+.portfolio-entry strong{font-weight:690;font-size:17px}
+.portfolio-arrow{border:0;width:24px;height:30px;flex-basis:24px;font-size:28px}
+.portfolio-page .portfolio-shell{max-width:1050px;background:#101010}
+.portfolio-header{border-bottom:1px solid #ffffff10}
+.portfolio-back{border-color:#ffffff25;font-size:13px;font-weight:600;border-radius:8px}
+.portfolio-back .back-chevron{font-size:22px;line-height:1}
+.portfolio-back [data-back-label]{font-size:13px}
+.portfolio-header h1{font-size:clamp(30px,7.5vw,44px)}
+.portfolio-main .company-grid{gap:12px}
+.portfolio-main .company-card{border:1px solid #ffffff20;background:#191919;border-radius:11px;box-shadow:none}
+.portfolio-main .company-media.logo-only{height:124px;background:transparent;border:0;padding:16px 15px 11px}
+.portfolio-main .logo-only img{padding:0;width:100%;height:100%;max-width:220px;filter:none;object-fit:contain}
+.portfolio-main .company-body{padding:9px 11px 12px}
+.portfolio-main .company-body h3{font-size:15px;font-weight:680;line-height:1.18;letter-spacing:-.018em;min-height:0}
+.portfolio-main .company-body p{font-size:11.5px;margin:0 0 13px;color:#b0aba2;line-height:1.3}
+.portfolio-main .company-actions{gap:6px}
+.portfolio-main .company-button{background:transparent;color:#e8e3d9;border:1px solid #ffffff20;font-weight:550;border-radius:6px;font-size:12px;min-height:43px;padding:8px 9px;gap:5px}
+.portfolio-main .company-button.featured,.portfolio-main .company-card[data-company="sos"] .company-button.featured{background:color-mix(in srgb,var(--company-accent) 8%,#191919);color:color-mix(in srgb,var(--company-accent) 48%,#f6f1e7);border-color:color-mix(in srgb,var(--company-accent) 35%,#191919);font-weight:650}
+.portfolio-main .company-button span{font-size:11px;color:inherit;opacity:.85}
+.portfolio-main .company-button:hover{background:#ffffff08;border-color:#ffffff55}
+.portfolio-main .company-button.featured:hover{border-color:var(--company-accent)}
+.portfolio-main .company-card[data-company="sole-exchange"] .logo-only img{filter:brightness(1.2)}
+.portfolio-main .company-card[data-company="good-times"] .logo-only img,.portfolio-main .company-card[data-company="hungry-af"] .logo-only img{max-width:190px}
+@media(min-width:720px){.portfolio-main .company-grid{gap:16px}.portfolio-main .company-media.logo-only{height:150px;padding:20px 18px 12px}.portfolio-main .company-body{padding:14px 17px 17px}.portfolio-main .company-body h3{font-size:17px}.portfolio-main .company-body p{font-size:13px}.portfolio-main .company-button{font-size:13px;min-height:42px;padding:10px 12px}.portfolio-main .company-card[data-company="good-times"] .logo-only img,.portfolio-main .company-card[data-company="hungry-af"] .logo-only img{max-width:220px}}
+@media(max-width:355px){.portfolio-main .company-grid{gap:9px}.portfolio-main .company-media.logo-only{height:106px;padding:12px 10px 8px}.portfolio-main .company-body{padding:9px 7px 10px}.portfolio-main .company-body h3{font-size:14px}.portfolio-main .company-button{font-size:11px;padding:7px 5px}}
