@@ -8,5 +8,5 @@ main > section#top{background-image:radial-gradient(circle at 22% 69%,rgba(200,1
 @keyframes dorseyFounderRise{to{opacity:1;transform:translateY(0)}}
 @keyframes dorseyFilmDrift{to{transform:scale(1.075) translate3d(-1.4%,.8%,0);filter:saturate(1) contrast(1.06)}}
 @media(max-width:920px){body > main > section#top::before{font-size:15.2vw}body > main > section#top::after{left:8vw;max-width:310px}}
-@media(max-width:720px){main > section#top > video{transform-origin:58% 44%}body > main > section#top::before{left:18px;bottom:178px;font-size:18.5vw;line-height:.66}body > main > section#top::after{left:18px;bottom:138px;max-width:245px;padding-left:34px;background-size:34px 1px;font-size:5.7px;line-height:1.55;letter-spacing:.15em}}
+@media(max-width:720px){main > section#top > video{transform-origin:58% 44%}body > main > section#top::before{left:18px;bottom:178px;font-size:13.5vw;line-height:.78}body > main > section#top::after{left:18px;bottom:138px;max-width:49vw;padding-left:34px;background-size:34px 1px;font-size:5.7px;line-height:1.55;letter-spacing:.15em}}
 @media(prefers-reduced-motion:reduce){main > section#top > video{animation:none;transform:scale(1.03)}body > main > section#top::before,body > main > section#top::after{animation:none;opacity:1;transform:none}}
