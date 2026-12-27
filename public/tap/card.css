@@ -168,3 +168,18 @@ html[data-card="sole-exchange"] .main .grid .tile[data-action-tone="violet"]{--a
 /* v6: give every NFC card a single donation entry and balanced action rows. */
 html[data-card] #donate.donation-disclosure:not([open]){display:none}
 html[data-card="good-times"] .main .grid .tile[data-action-tone]:first-child{grid-column:auto}
+
+/* v7: understated action cards, with restrained brand-tone headings. */
+html[data-card] .main .grid .tile[data-action-tone]{
+  background:var(--panel);border:1px solid color-mix(in srgb,var(--text) 14%,transparent);border-radius:10px;
+  min-height:114px;padding:18px 14px 17px;gap:7px;box-shadow:none;justify-content:center;
+}
+html[data-card] .main .grid .tile[data-action-tone] strong{
+  color:color-mix(in srgb,var(--action-title) 42%,var(--text));font-weight:680;font-size:clamp(15px,3.9vw,18px);letter-spacing:-.018em;line-height:1.2;padding-right:12px
+}
+html[data-card] .main .grid .tile[data-action-tone] small{color:var(--muted);font-weight:400;font-size:12.5px;line-height:1.38}
+html[data-card] .main .grid .tile[data-action-tone]::after{border-color:color-mix(in srgb,var(--action-title) 50%,var(--muted));opacity:.8;right:14px;top:17px;width:6px;height:6px}
+html[data-card] .main .grid .tile[data-action-tone]:hover{border-color:color-mix(in srgb,var(--action-title) 50%,var(--text));box-shadow:none;background:color-mix(in srgb,var(--action-title) 4%,var(--panel))}
+html[data-card="sole-exchange"] .main .grid .tile[data-action-tone]{background:var(--panel);border-color:color-mix(in srgb,var(--text) 16%,transparent)}
+html[data-card] .main .section-title{font-weight:700;letter-spacing:-.02em}
+@media(max-width:355px){html[data-card] .main .grid .tile[data-action-tone]{padding:15px 11px;min-height:114px}html[data-card] .main .grid .tile[data-action-tone] strong{font-size:14.5px}}
