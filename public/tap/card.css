@@ -139,3 +139,24 @@ html[data-card="sole-exchange"] .brand-label{color:#7b5719}
 .bot-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:355px){.company-grid{grid-template-columns:1fr}.company-card{display:grid;grid-template-columns:35% 1fr}.company-media{height:100%;aspect-ratio:auto}.company-button{font-size:12px}.book-feature{grid-template-columns:32% 1fr}}
 @media(prefers-reduced-motion:reduce){.disclosure-icon{transition:none}}
+
+/* v4: each headline has its own spotlight colour and a deliberate text hierarchy. */
+html[data-card="dorsey"]{--headline-ink:#f5e8d5;--headline-accent:#e8c071;--section-ink:#e5c58b}
+html[data-card="kollective"]{--headline-ink:#d8d8cf;--headline-accent:#f0e5c9;--section-ink:#e6d4a9}
+html[data-card="sos"]{--headline-ink:#f6f8fc;--headline-accent:#ff5c67;--section-ink:#ff747d}
+html[data-card="atf"]{--headline-ink:#f4e7cf;--headline-accent:#ffb36a;--section-ink:#f3c37f}
+html[data-card="good-times"]{--headline-ink:#fff2dd;--headline-accent:#d2afff;--section-ink:#d7b9ff}
+html[data-card="sole-exchange"]{--headline-ink:#222322;--headline-accent:#245d77;--section-ink:#245d77}
+html[data-card] .animated-hero .hero-copy{padding-top:22px;padding-bottom:22px}
+html[data-card] .animated-hero .hero-copy h1{color:var(--headline-ink);font-weight:850;font-size:clamp(28px,7.65vw,42px);letter-spacing:-.045em;line-height:1.03;max-width:none;text-wrap:balance}
+html[data-card] .animated-hero .hero-copy h1 .headline-accent{color:var(--headline-accent)}
+html[data-card] .animated-hero .hero-copy h1 .headline-line{display:block;margin-top:3px}
+html[data-card="dorsey"] .animated-hero .hero-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(32px,8.7vw,49px);letter-spacing:-.055em}
+html[data-card="kollective"] .animated-hero .hero-copy h1{font-weight:900;font-size:clamp(33px,8.4vw,47px);letter-spacing:-.055em}
+html[data-card="sos"] .animated-hero .hero-copy h1{font-weight:950;font-size:clamp(27px,7.6vw,41px);letter-spacing:-.04em}
+html[data-card="atf"] .animated-hero .hero-copy h1{font-weight:900;font-size:clamp(27px,7.5vw,41px);font-style:italic;letter-spacing:-.045em}
+html[data-card="good-times"] .animated-hero .hero-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(35px,9.8vw,54px);letter-spacing:-.055em}
+html[data-card="sole-exchange"] .animated-hero .hero-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(29px,7.8vw,43px);letter-spacing:-.05em}
+html[data-card] .animated-hero .hero-copy .brand-label{font-size:11px;letter-spacing:.095em;color:var(--section-ink)}
+html[data-card] .animated-hero+.main .section-title{color:var(--section-ink);font-weight:850;letter-spacing:-.02em}
+@media(max-width:350px){html[data-card] .animated-hero .hero-copy{padding:17px 17px 19px}}
