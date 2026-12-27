@@ -164,3 +164,7 @@ html[data-card="sole-exchange"] .main .grid .tile[data-action-tone="gold"]{--act
 html[data-card="sole-exchange"] .main .grid .tile[data-action-tone="violet"]{--action-title:#614483;--action-surface:#f7f0ff;--action-base:#eadff6;--action-edge:#b8a0d0;--action-copy:#59486d}
 @media(max-width:355px){html[data-card] .main .grid .tile[data-action-tone]{padding:15px 10px;min-height:116px}html[data-card] .main .grid .tile[data-action-tone] strong{font-size:15px;padding-right:7px}html[data-card] .main .grid .tile[data-action-tone] small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html[data-card] .main .grid .tile[data-action-tone]{transition:none}}
+
+/* v6: give every NFC card a single donation entry and balanced action rows. */
+html[data-card] #donate.donation-disclosure:not([open]){display:none}
+html[data-card="good-times"] .main .grid .tile[data-action-tone]:first-child{grid-column:auto}
