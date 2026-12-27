@@ -19,3 +19,15 @@ test('every person\'s file is encrypted', () => {
     assert.doesNotMatch(Buffer.from(j.data, 'base64').toString('latin1'), /entities|S\.O\.S\.|Level/)
   }
 })
+test('the sign-up files hold no names, details or links', () => {
+  const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8')
+  const access = JSON.parse(read('src/lib/team-sign/access.json'))
+  for (const [id, p] of Object.entries(access.people)) { assert.match(id, /^[0-9a-f]{32}$/); assert.match(p.print, /^[0-9a-f]{64}$/); assert.ok(Object.keys(p).every(k => k === 'print' || k === 'start')) }
+  assert.equal(Object.keys(access.owners).length, 1)
+  for (const f of ['public/my/sign.js', 'public/my/signups.js', 'scripts/team-pages/build.mjs']) assert.doesNotMatch(read(f), /\/my\/[a-z-]+-[a-z0-9]{12,}|Dorsey Command[^ (]/)
+})
+test('the Non-Disclosure version leaves out only the compete line', () => {
+  const a = JSON.parse(readFileSync(new URL('../src/lib/team-sign/agreements.json', import.meta.url), 'utf8'))
+  const only = a.sections.flatMap(s => s.p).filter(x => typeof x !== 'string')
+  assert.equal(only.length, 1); assert.equal(only[0].only, 'full'); assert.match(only[0].t, /^# Compete/)
+})

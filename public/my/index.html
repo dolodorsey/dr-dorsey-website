@@ -314,6 +314,7 @@ const clock = t => { const [h, m] = t.split(":").map(Number); return ((h + 11) %
 const weekStart = () => { const t = today(); return addDays(t, -((dow(t) + 6) % 7)); };
 const dayText = () => new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: TZ });
 const app = $("app");
+const SIGN = { ask: null, me: null };
 let P = null, C = null, who = "", co = "", tab = "today", lane = 0, D = null, open = "", saveOk = true;
 
 /* ---------- where typed things save: this browser, one entry per person ---------- */
@@ -456,7 +457,7 @@ function closeView() {
 function infoView() {
   const e = ent(co), c = C.co[co] || {}, f = c.folders || [], l = c.links || [];
   return `<div class="cols3"><div class="view">${pn("fold", "--c-folders", e.n + " folders", f.length || "", f.map(x => `<div class="link"><span>${esc(x[0])}</span><a class="btn sm" href="${esc(x[1])}" target="_blank" rel="noreferrer">Open ↗</a></div>`).join("") || `<div class="empty">No ${esc(e.n)} folder on file yet.</div>`)}</div><div class="view">${pn("lnk", "--c-links", e.n + " links to send", l.length || "", l.map(x => `<div class="link"><span>${esc(x[0])}<small>${esc(x[1])}</small></span><button type="button" class="opt" data-copy="${esc(x[1])}">Copy</button></div>`).join("") || `<div class="empty">No approved ${esc(e.n)} link yet.</div>`)}</div>
-    <div class="view">${pn("nda", "--c-nda", "Agreement, pay and codes", "", `<p style="margin:4px 0 0">Your signed agreement, pay terms and team codes load here with the team records.</p>`)}</div></div>`;
+    <div class="view">${pn("nda", "--c-nda", "Agreement and sizes", SIGN.me && SIGN.me.signed ? "Signed" : "", window.KSign && SIGN.me && SIGN.me.signed ? window.KSign.panel(SIGN.me) : `<p style="margin:4px 0 0">Your signed agreement and clothing sizes show here once Dr. Dorsey opens signing.</p>`)}</div></div>`;
 }
 
 /* ---------- page ---------- */
@@ -479,6 +480,7 @@ function fromHash() {
 }
 const val = id => ($(id) ? $(id).value.trim() : "");
 document.addEventListener("click", async ev => {
+  if (!P) return;
   const g = (a, f) => { const b = ev.target.closest("[data-" + a + "]"); if (!b) return false; f(b); return true; };
   if (g("co", b => { const same = b.dataset.co === co; co = b.dataset.co; lane = 0; open = ""; if (!same && !co) tab = "today"; const y = window.scrollY, inCard = b.classList.contains("coc") || b.closest(".wk"); render(); window.scrollTo(0, inCard ? 0 : y); })) return;
   if (g("tab", b => { tab = b.dataset.tab; open = ""; redraw(); const on = document.querySelector(".tab.on"); if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" }); })) return;
@@ -489,12 +491,14 @@ document.addEventListener("click", async ev => {
   if (g("logmove", b => { logOf(co)[+b.dataset.logmove].next = addDays(today(), 1); save("Moved to tomorrow"); redraw(); })) return;
   if (g("logdel", b => { logOf(co).splice(+b.dataset.logdel, 1); save("Removed"); redraw(); })) return;
   const cp = ev.target.closest("[data-copy]"); if (cp) { try { await navigator.clipboard.writeText(cp.dataset.copy); toast("Copied"); } catch (_) { toast(cp.dataset.copy); } return; }
+  if (ev.target.closest("[data-ksign]")) { window.KSign.act(ev.target.closest("[data-ksign]").dataset.ksign, SIGN, redraw); return; }
   const a = ev.target.closest("[data-act]"); if (!a) return;
   if (a.dataset.act === "open") { const v = val("op-plan"); if (!v) { toast("Write what you'll get done today."); return; } D.open[today()] = { plan: v, need: val("op-need") }; open = ""; save("Open report saved"); redraw(); }
   if (a.dataset.act === "close") { const v = val("cl-done"); if (!v) { toast("Write what you got done today."); return; } if (val("cl-to") && !val("cl-h")) { toast("Write what they need to pick up."); return; } D.close[today()] = { done: v, not: val("cl-not"), q: val("cl-q"), to: val("cl-to"), h: val("cl-h") }; open = ""; save("Close report saved"); redraw(); }
   if (a.dataset.act === "log") { const n = val("lg-n"); if (!n) { toast("Write who you contacted."); return; } logOf(co).push({ lane, name: n, result: val("lg-r"), note: val("lg-t"), next: val("lg-d"), day: today() }); save("Contact saved"); redraw(); }
 });
 document.addEventListener("change", ev => {
+  if (!P) return;
   const t = ev.target;
   const n = () => { if (t.value === "") return null; const v = Number(t.value); return Number.isInteger(v) && v >= 0 ? v : undefined; };
   if (t.dataset.goal || t.dataset.score || t.dataset.soc) {
@@ -505,26 +509,40 @@ document.addEventListener("change", ev => {
     save("Saved");
   }
 });
-document.addEventListener("keydown", ev => { const c = ev.target.closest && ev.target.closest("[data-check]"); if (c && (ev.key === " " || ev.key === "Enter")) { ev.preventDefault(); c.click(); } });
+document.addEventListener("keydown", ev => { if (!P) return; const c = ev.target.closest && ev.target.closest("[data-check]"); if (c && (ev.key === " " || ev.key === "Enter")) { ev.preventDefault(); c.click(); } });
 window.addEventListener("hashchange", () => { if (P) { fromHash(); window.scrollTo(0, 0); } });
 /* ---------- opening the page: the link itself is the key ---------- */
 const note = (h, t) => { app.innerHTML = `<main class="nolink"><img src="/my/logo.png" alt="The Kollective" width="92" height="120"><h1>${esc(h)}</h1><p>${esc(t)}</p></main>`; };
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 (async () => {
   const link = decodeURIComponent(location.pathname.split("/my/")[1] || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
-  if (!/^[a-z0-9-]+-[a-z0-9]{12}$/.test(link)) return note("This link isn't complete", "Open the full link Dr. Dorsey sent you.");
-  let d;
+  if (!/^[a-z0-9-]+-[a-z0-9]{12,24}$/.test(link)) return note("This link isn't complete", "Open the full link Dr. Dorsey sent you.");
+  let d, sign = null;
   try {
     const raw = await crypto.subtle.importKey("raw", new TextEncoder().encode(link), "PBKDF2", false, ["deriveBits"]);
     const b = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode("kollective-team-pages-v1"), iterations: 300000 }, raw, 384));
     const id = [...b.slice(0, 16)].map(x => x.toString(16).padStart(2, "0")).join("");
+    const hex = u => [...new Uint8Array(u)].map(x => x.toString(16).padStart(2, "0")).join(""), pass = { id, token: hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kollective-sign-v1:" + hex(b.slice(16))))) };
+    SIGN.ask = more => fetch("/api/my/sign", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({}, more, pass)), signal: AbortSignal.timeout(30000) }).then(async x => { const j = await x.json().catch(() => ({})); if (!x.ok) throw Object.assign(new Error(j.error || "It didn't go through. Try again."), { told: !!j.error, status: x.status }); return j; }, () => { throw new Error("Check your connection and try again."); });
     const r = await fetch("/my/d/" + id + ".json", { cache: "no-cache" });
     if (r.status === 404) return note("This link doesn't work", "Check that you have the whole link, or ask Dr. Dorsey for a new one.");
     if (!r.ok) throw 0;
     const j = await r.json(), key = await crypto.subtle.importKey("raw", b.slice(16), "AES-GCM", false, ["decrypt"]);
     d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(j.iv) }, key, bytes(j.data))));
   } catch (_) { return note("The page didn't open", "Check your connection and reload."); }
-  P = d.plan; C = d.custom; fromHash();
+  const script = f => new Promise((ok, no) => { const x = document.createElement("script"); x.src = f; x.onload = ok; x.onerror = no; document.head.appendChild(x); });
+  if (d.owner) { try { await script("/my/sign.js?v=1"); await script("/my/signups.js?v=1"); } catch (_) { return note("The page didn't open", "Check your connection and reload."); } return window.KSignups(app, d, SIGN.ask); }
+  const start = () => { P = d.plan; C = d.custom; fromHash(); };
+  // The sign-up step shows only when Dr. Dorsey has turned it on for this person.
+  const MARK = "kollective.sign.v1." + slug(d.plan.who), had = () => { try { return localStorage.getItem(MARK); } catch (_) { return ""; } }, mark = v => { try { localStorage.setItem(MARK, v); } catch (_) {} };
+  const check = async () => {
+    try { SIGN.me = await SIGN.ask({ action: "status" }); } catch (_) { if (had() === "waiting") { note("Your paperwork didn't load", "Check your connection, then try again."); app.querySelector("main").insertAdjacentHTML("beforeend", '<button type="button" class="btn">Try again</button>'); app.querySelector(".btn").onclick = () => { app.innerHTML = '<div class="empty">Opening your dashboard…</div>'; check(); }; return; } return start(); }
+    if (SIGN.me.need || SIGN.me.signed) try { await script("/my/sign.js?v=1"); } catch (_) { if (SIGN.me.need) return note("The page didn't open", "Check your connection and reload."); }
+    if (!SIGN.me.need) { mark(SIGN.me.signed ? "signed" : ""); return start(); }
+    mark("waiting"); document.title = d.plan.who + " · Welcome to The Kollective";
+    window.KSign.gate(app, d.plan.who, SIGN, () => { mark("signed"); window.scrollTo(0, 0); start(); });
+  };
+  await check();
 })();
 })();
 </script>
