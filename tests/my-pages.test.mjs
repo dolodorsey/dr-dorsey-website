@@ -31,3 +31,10 @@ test('the Non-Disclosure version leaves out only the compete line', () => {
   const only = a.sections.flatMap(s => s.p).filter(x => typeof x !== 'string')
   assert.equal(only.length, 1); assert.equal(only[0].only, 'full'); assert.match(only[0].t, /^# Compete/)
 })
+
+test('the database sync only holds fingerprints and never asks for signed papers', () => {
+  const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8')
+  for (const v of Object.values(JSON.parse(read('src/lib/team-sign/sync.json')))) assert.match(v, /^([0-9a-f]{64})?$/)
+  const pick = /\^\(state\\\/\[0-9a-f\]\{32\}\|plan\\\/\[0-9a-z\]\+\|live\)/
+  assert.match(read('src/lib/team-sign/sync.js'), pick); assert.doesNotMatch(read('src/lib/team-sign/sync.js'), /read\((['`"])(signed|profile|counter)/)
+})

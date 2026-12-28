@@ -1,7 +1,7 @@
 /* Private storage for the team pages. On Vercel it is the private Blob store; TEAM_SIGN_DIR is for tests on a computer. */
-import { get, put, del } from '@vercel/blob'
+import { get, put, del, list as blobs } from '@vercel/blob'
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, writeFile, rm } from 'node:fs/promises'
+import { mkdir, readFile, writeFile, rm, readdir, stat } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 
 const dir = () => process.env.VERCEL ? '' : process.env.TEAM_SIGN_DIR || ''
@@ -36,5 +36,12 @@ export async function update(name, change) {
     await new Promise(r => setTimeout(r, 60 + Math.random() * 200 * (i + 1)))
   }
   throw new Error('busy')
+}
+/* Every file's name and when it last changed (never what is in it). */
+export async function list() {
+  if (dir()) { const names = (await readdir(dir(), { recursive: true }).catch(() => [])).filter(n => n.endsWith('.json')); return Promise.all(names.map(async n => ({ name: n, at: (await stat(join(dir(), n))).mtime.toISOString() }))) }
+  const out = []; let cursor
+  do { const r = await blobs({ cursor, limit: 1000 }); out.push(...r.blobs.map(b => ({ name: b.pathname, at: new Date(b.uploadedAt).toISOString() }))); cursor = r.hasMore ? r.cursor : undefined } while (cursor)
+  return out
 }
 export async function remove(name) { if (dir()) return rm(join(dir(), name), { force: true }); await del(name) }

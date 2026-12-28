@@ -111,10 +111,18 @@ async function owner(body) {
   if (body.action === 'list') {
     const live = await readLive()
     const rows = await Promise.all(ids.map(async id => { const state = await store.read(`state/${id}.json`), mode = modeOf(live, id), p = await paper(id, mode, state); return [id, { mode, need: needs(mode, p), signed: p.signed, counter: p.counter, profile: p.profile, state: state ? { at: state.at || '', d: state.d || {} } : null }] }))
-    return { status: 200, body: { sizes: SIZES, docs: { nda: agreement('nda'), full: agreement('full') }, live, people: Object.fromEntries(rows) } }
+    const [plan, boh, gateway] = await Promise.all(['plan/index.json', 'db/boh.json', 'db/gateway.json'].map(store.read))
+    return { status: 200, body: { plan: plan || {}, db: { boh, gateway }, sizes: SIZES, docs: { nda: agreement('nda'), full: agreement('full') }, live, people: Object.fromEntries(rows) } }
   }
   if (body.action === 'live') {
     try { const at = new Date().toISOString(); return { status: 200, body: { live: await store.update('live.json', now => apply(now, body.ops, known, e => companies.has(e), at)) } } } catch (e) { if (e.told) return bad(e.message); throw e }
+  }
+  // His page hands over the company plan it already opened, so the database can hold it too. Only his link can do this.
+  if (body.action === 'plan') {
+    const e = String(body.e || ''), v = String(body.v || '')
+    if (!(companies.has(e) || e === 'people' || e === 'own') || !/^[0-9a-f]{12}$/.test(v) || !body.data || typeof body.data !== 'object') return bad('That plan is not complete.')
+    await store.write(`plan/${e}.json`, { v, k: clean(body.k, 60), at: new Date().toISOString(), data: body.data }, true)
+    return { status: 200, body: { plan: await store.update('plan/index.json', now => ({ ...now, [e]: v })) } }
   }
   if (body.action === 'countersign') {
     if (!Array.isArray(body.ids) || !body.ids.length || !body.ids.every(known)) return bad('Nobody is waiting for your signature.')

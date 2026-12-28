@@ -39,7 +39,7 @@ if (planFile) {
     const b = B.e[e.k], base = { k: e.k, week: B.week, formsDown: B.formsDown, aud: b.aud, purpose: b.purpose, links: b.links.filter(l => ['form', 'site', 'social'].includes(l.k)) }
     const plan = l => { const only = o => Object.fromEntries(Object.entries(o).filter(([n]) => Number(n) >= l)); return { duties: only(e.duties), lanes: e.lanes.map(x => ({ ...x, st: only(x.st) })) } }
     const two = { ...base, days: b.days, slots: b.slots, links: b.links }
-    box[e.k] = { 0: seal(e.k + ':0', base), 3: seal(e.k + ':3', { ...base, plan: plan(3) }), 2: seal(e.k + ':2', { ...two, plan: plan(2) }), 1: seal(e.k + ':1', { ...two, mail: b.mail, art: b.art, plan: plan(1) }), own: seal(e.k + ':own', { ...base, ...b }) }
+    box[e.k] = { 0: seal(e.k + ':0', base), 3: seal(e.k + ':3', { ...base, plan: plan(3) }), 2: seal(e.k + ':2', { ...two, plan: plan(2) }), 1: seal(e.k + ':1', { ...two, mail: b.mail, art: b.art, plan: plan(1) }), own: seal(e.k + ':own', { ...base, ...b }), v: mac('v:' + JSON.stringify({ ...base, ...b })).toString('hex').slice(0, 12) }
   }
   const made = new Set(), access = { people: {}, owners: {} }, roster = []
   // Unchanged pages keep their file, so a rebuild only touches what is different.
@@ -66,7 +66,7 @@ if (planFile) {
   }
   if (S.owner) {
     roster.sort((a, b) => a.at - b.at || a.who.localeCompare(b.who)); roster.forEach(r => delete r.at)
-    const o = write(S.owner.split('/my/')[1], JSON.stringify({ owner: true, people: roster, ...(B ? { cos: P.entities.map(e => ({ k: e.k, id: eid(e.k), n: e.n, c: (C.co[e.k] || {}).c || '#94a3b8', stage: e.stage, goal: e.goal, next: e.next, now: e.now, msg: e.msg, never: e.never, box: box[e.k] })), sections: P.sections, x: B.x } : {}) })); access.owners[o.id] = o.print
+    const o = write(S.owner.split('/my/')[1], JSON.stringify({ owner: true, v: mac('v:people:' + JSON.stringify(roster.map(r => [r.id, r.who, r.seats, r.test]))).toString('hex').slice(0, 12), people: roster, ...(B ? { cos: P.entities.map(e => ({ k: e.k, id: eid(e.k), n: e.n, c: (C.co[e.k] || {}).c || '#94a3b8', stage: e.stage, goal: e.goal, next: e.next, now: e.now, msg: e.msg, never: e.never, box: box[e.k] })), sections: P.sections, x: B.x } : {}) })); access.owners[o.id] = o.print
     writeFileSync(new URL('../../src/lib/team-sign/access.json', import.meta.url), JSON.stringify(access) + '\n')
   }
   if (B) for (const f of readdirSync(outE)) if (!madeE.has(f)) rmSync(new URL(f, outE))

@@ -7,8 +7,8 @@ const css = document.createElement("style");
 css.textContent = `
 .kb{display:grid;gap:14px}.kb h2,.kb h3,.kb h4{margin:0}
 .kb-pn{background:var(--panel,#0f1218);border:1px solid var(--line,#232a37);border-top:4px solid var(--c);border-radius:14px;padding:15px 16px;min-width:0}
-.kb-pn>h2{font-size:20px;font-weight:800;line-height:1.2;color:var(--c);display:flex;justify-content:space-between;gap:10px;align-items:center}
-.kb-n{font-size:13px;font-weight:600;color:var(--ink,#f4f6fa);background:var(--panel2,#151922);border:1px solid var(--line,#232a37);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.kb-pn>h2{font-size:20px;font-weight:800;line-height:1.2;color:var(--c);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.kb-n{font-size:13px;font-weight:600;color:var(--ink,#f4f6fa);background:var(--panel2,#151922);border:1px solid var(--line,#232a37);border-radius:99px;padding:4px 10px;;max-width:100%;line-height:1.25}
 .kb-h{color:var(--mute,#a1aabb);font-size:14px;margin:5px 0 10px;line-height:1.45}
 .kb-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
 .kb-day{display:grid;gap:2px;text-align:left;border:1px solid var(--line,#232a37);border-top:4px solid var(--c);background:var(--panel,#0f1218);border-radius:11px;padding:9px 11px;cursor:pointer;color:var(--ink,#f4f6fa);font:inherit;min-width:0}

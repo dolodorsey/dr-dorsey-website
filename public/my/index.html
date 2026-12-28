@@ -352,7 +352,7 @@ function live() {
 }
 async function openBox(k) {
   const b = boxOf(k); if (!b || !b.f || (BOX[k] && BOX[k].f === b.f)) return; BOX[k] = { f: b.f };
-  try { if (!window.KB) await LOAD("/my/board.js?v=1"); const j = await window.KBox(b.f, b.k); BOX[k].b = Object.assign(j, { id: b.id || bid(k) }); if (j.plan) Object.assign(ent(k), j.plan); if (co === k) redraw(); } catch (_) { BOX[k] = null; }
+  try { if (!window.KB) await LOAD("/my/board.js?v=2"); const j = await window.KBox(b.f, b.k); BOX[k].b = Object.assign(j, { id: b.id || bid(k) }); if (j.plan) Object.assign(ent(k), j.plan); if (co === k) redraw(); } catch (_) { BOX[k] = null; }
 }
 const bx = k => { openBox(k); return (BOX[k] || {}).b; };
 const ctx = () => Object.assign(X, { today: today(), ok: M().ok || {}, target: M().target || {} });
