@@ -291,9 +291,11 @@ details.more>summary::before{content:"▸ ";color:var(--mute)}details.more[open]
 </head>
 <body>
 <div class="wrap" id="app"><div class="empty">Opening your dashboard…</div></div>
+<script src="/my/phone.js?v=1"></script>
 <script>
 (function () {
 "use strict";
+const KP = window.KPhone;
 const TZ = "America/New_York";
 const LV = { 1: ["Level 1", "Creates, executes and promotes", "#f2b93b"], 2: ["Level 2", "Executes and promotes", "#60a5fa"], 3: ["Level 3", "Promotes", "#34d399"] };
 const STAGE = { 1: ["Create", "--c-calls"], 2: ["Execute", "--c-open"], 3: ["Promote", "--c-tasks"] };
@@ -325,7 +327,7 @@ const viewed = () => window.parent === window ? Promise.resolve(false) : new Pro
   window.addEventListener("message", e => { if (e.source === window.parent && HOME.includes(e.origin) && e.data === "kollective-view-yes") { clearTimeout(t); ok(true); } });
   HOME.forEach(o => { try { window.parent.postMessage("kollective-view", o); } catch (_) {} });
 });
-let P = null, C = null, who = "", co = "", tab = "today", lane = 0, D = null, open = "", saveOk = true;
+let P = null, C = null, who = "", co = "", tab = "today", lane = 0, D = null, open = "", htab = "week", saveOk = true;
 
 /* ---------- where typed things save: this browser, one entry per person ---------- */
 const KEY = () => "kollective.team.v1." + slug(who);
@@ -419,10 +421,16 @@ function homeView() {
   const cards = all.map(s => { const e = ent(s.e); return `<button type="button" class="coc" data-co="${s.e}" style="--c:${col(s.e)}"><h3>${esc(e.n)}</h3><div class="chips">${s.l ? lvl(s.l) : ""}${state(s) ? `<span class="chip">${state(s)}</span>` : ""}</div><p>${esc(e.goal)}</p></button>`; }).join("");
   const week = [0, 1, 2, 3, 4, 5, 6].map(i => { const k = addDays(ws, i); return `<div class="dy ${k === t ? "t" : ""}"><h3>${WD[dow(k)]}${k === t ? " · today" : ""}</h3>${dayPlan(k).map(b => `<button type="button" data-co="${b.k}" style="--c:${col(b.k)}">${esc(b.t)}<small>${clock(b.s)}</small></button>`).join("") || `<small class="hint">No meetings</small>`}</div>`; }).join("");
   const kp = [["Companies", all.length, "Tap one to open it", "--c-home"], ["Levels set", all.filter(s => s.l).length + "/" + all.length, all.some(s => !s.l) ? "Dr. Dorsey sets the rest" : "Every company is set", "--c-tasks"], ["Assigned work", n, n ? "Listed below" : "Specifics come later", "--c-open"], ["Follow-ups due", d.length, "Today and past due", late ? "--c-close" : "--c-calls"], ["Reports", D.close[t] ? "Closed out" : D.open[t] ? "Open saved" : "Not started", "Today", "--c-close"]];
+  const wkHTML = pn("wk", "--c-week", "Team meetings this week", "", `<div class="wk" style="margin-top:10px">${week}</div>`), cosHTML = pn("cos", "--c-home", "Your companies", "", `<div class="cols3" style="margin-top:10px">${cards}</div>`);
+  if (KP.on()) {
+    if (htab === "cos") return cosHTML; if (htab === "meet") return wkHTML; if (htab === "close") return closeView();
+    const st = [["Assigned to you", n, n ? "Listed below" : "Specifics come later", "--c-open"], ["Follow-ups due", d.length, "Today and past due", late ? "--c-close" : "--c-calls"], ["Companies", all.length, "See all of them", "--c-home", "cos"], ["Reports", D.close[t] ? "Closed out" : D.open[t] ? "Open saved" : "Not started", "Go to close out", "--c-close", "close"]];
+    return `<div class="cards five">${st.map(x => x[4] ? `<button type="button" class="sc" data-home="${x[4]}" style="--c:var(${x[3]})"><span class="k">${x[0]}</span><b class="${/[a-z]{3}/i.test(x[1]) ? "txt" : ""}">${x[1]}</b><span>${x[2]}</span></button>` : `<div class="sc" style="--c:var(${x[3]});cursor:default"><span class="k">${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join("")}</div>${assignedHTML("")}${reportOpen()}${checklist()}${rhythm()}`;
+  }
   return `<div class="cards five">${kp.map(x => `<div class="sc" style="--c:var(${x[3]});cursor:default"><span class="k">${x[0]}</span><b class="${/[a-z]{3}/i.test(x[1]) ? "txt" : ""}">${x[1]}</b><span>${x[2]}</span></div>`).join("")}</div>
-    ${pn("cos", "--c-home", "Your companies", "", `<div class="cols3" style="margin-top:10px">${cards}</div>`)}
+    ${cosHTML}
     <div class="cols"><div class="view">${assignedHTML("")}${reportOpen()}</div><div class="view">${checklist()}${rhythm()}</div></div>
-    ${pn("wk", "--c-week", "Team meetings this week", "", `<div class="wk" style="margin-top:10px">${week}</div>`)}`;
+    ${wkHTML}`;
 }
 
 /* ---------- today ---------- */
@@ -519,23 +527,51 @@ function tabsHTML() {
   const sub = { today: "Assigned work and team", outreach: late ? `<em>${late} past due</em>` : plural(d.length, "follow-up") + " due", plan: s.l ? "For " + LV[s.l][0] : "Level to be set", score: s.l ? "Today and this week" : "Level to be set", social: "Share and engage", close: D.close[today()] ? "Saved today" : "End of day", info: "Folders and links" };
   return `<nav class="tabs" aria-label="Sections">${TABS.map(([id, l, c]) => `<button type="button" class="tab ${tab === id ? "on" : ""}" aria-pressed="${tab === id}" data-tab="${id}" style="--c:var(${c})"><b>${l}</b><small>${sub[id]}</small></button>`).join("")}</nav>`;
 }
+const HOMES = [["week", "My week", "home", "#f2b93b"], ["cos", "Companies", "grid", "#60a5fa"], ["meet", "Meetings", "cal", "#fbbf24"], ["close", "Close out", "check", "#f87171"]];
+const ICON = { today: "flag", outreach: "phone", plan: "book", score: "chart", social: "share", close: "check", info: "link" }, HEX = { today: "#3b82f6", outreach: "#f2b93b", plan: "#34d399", score: "#a78bfa", social: "#f472b6", close: "#f87171", info: "#2dd4bf" };
+const LOGO = () => co === "sos" ? `<img src="/team-dashboard/sos-logo.webp" alt="S.O.S.">` : co ? `<b class="mono" style="--co:${col(co)}">${esc(mono(ent(co).n))}</b>` : `<img src="/my/logo.png" alt="The Kollective">`;
+const lateIn = k => due(k).filter(x => x.next < today()).length;
+/* The phone layout: Back and the company at the top, sections along the bottom, everything else under More. */
+function phoneHTML() {
+  const p = Math.round(checkDone() / checkAll * 100), s = co && seat(co), n = co ? due(co).length : 0, d = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: TZ });
+  const top = co ? KP.bar({ back: 1, c: col(co), k: ent(co).n, t: TABS.find(t => t[0] === tab)[1], pick: "data-sheet=\"co\"" }) : KP.bar({ back: htab !== "week" || NAV.deep(), logo: "/my/logo.png", k: "The Kollective · " + who, t: HOMES.find(h => h[0] === htab)[1], pick: "data-sheet=\"co\"" });
+  const hero = co && tab === "today" ? KP.hero({ c: col(co), logo: LOGO(), t: ent(co).n, s: (s.l ? `<b>${LV[s.l][0]}.</b> ${LV[s.l][1]}` : esc(state(s))) + (s.l && state(s) ? `<br>${esc(state(s))}` : ""), p: [p, `${checkDone()} of ${checkAll} done today`], sync: 1 }) : !co && htab === "week" ? KP.hero({ c: "#f2b93b", logo: LOGO(), t: who, s: `${esc(d)}<br>${plural(seats().length, "company", "companies")}`, p: [p, `${checkDone()} of ${checkAll} done today`], sync: 1 }) : "";
+  const dock = co ? KP.dock(["today", "outreach", "score", "close"].map(id => ({ a: `data-tab="${id}"`, on: tab === id, i: ICON[id], c: HEX[id], t: TABS.find(t => t[0] === id)[1], n: id === "outreach" ? n || "" : "" })).concat({ a: 'data-sheet="more"', on: ["plan", "social", "info"].includes(tab), i: "more", c: "#f2b93b", t: "More" })) : KP.dock(HOMES.map(h => ({ a: `data-home="${h[0]}"`, on: htab === h[0], i: h[2], c: h[3], t: h[1] })));
+  return top + hero + (co ? (tab === "today" ? focusHTML() : "") : htab === "week" ? focusHTML() : "") + `<main class="view">${co ? VIEW[tab]() : homeView()}</main>` + (hero ? "" : `<div class="foot"><span id="sync"></span></div>`) + `<div class="foot">Dr. Dorsey sees your reports, numbers and finished work here. You don't have to text them.</div>` + dock;
+}
+const coList = () => [KP.item({ a: 'data-co=""', on: !co, i: "home", t: "My week", s: "All your companies together" })].concat(seats().map(s => KP.item({ a: `data-co="${s.e}"`, on: s.e === co, i: "flag", c: col(s.e), t: ent(s.e).n, s: s.l ? LV[s.l][0] + ". " + LV[s.l][1] : "Level to be set", n: lateIn(s.e) ? lateIn(s.e) + " past due" : "" }))).join("");
+const moreList = () => TABS.map(([id, l]) => KP.item({ a: `data-tab="${id}"`, on: tab === id, i: ICON[id], c: HEX[id], t: l, s: { today: "Assigned work and team", outreach: "Who to contact and your log", plan: "What your level does", score: "Your numbers today and this week", social: "What to share and where", close: "Close report, questions and handoff", info: "Folders, links and your agreement" }[id] })).join("") + "<h3>Go somewhere else</h3>" + KP.item({ a: 'data-sheet="co"', i: "grid", t: "Switch company", s: plural(seats().length, "company", "companies") }) + KP.item({ a: 'data-co=""', i: "home", t: "My week", s: "Back to everything" });
+const SHUT = { week: ["rhythm"], today: ["stand", "lvl", "role", "dept", "team"], plan: 1, score: 1, social: ["share", "rules"], info: 1 };
+const NAV = KP.nav({
+  get: () => ({ co, tab, htab }), local: () => LOOK, hash: () => co ? co + (tab !== "today" ? "--" + tab : "") : "my-" + htab,
+  set: s => { co = s.co && seat(s.co) ? s.co : ""; tab = VIEW[s.tab] ? s.tab : "today"; htab = HOMES.some(h => h[0] === s.htab) ? s.htab : "week"; lane = 0; open = ""; },
+  up: () => { if (co && tab !== "today") tab = "today"; else { co = ""; tab = "today"; htab = "week"; } open = ""; },
+  top: y => { const m = document.querySelector("main.view"), t = document.querySelector(".tabs"); return m && t ? Math.min(y, m.offsetTop - t.offsetHeight - 14) : 0; },
+  draw: () => render()
+});
+const DRAFT = KP.drafts(["op-plan", "op-need", "cl-done", "cl-not", "cl-q", "cl-to", "cl-h", "lg-n", "lg-r", "lg-d", "lg-t"], id => (id.startsWith("lg") ? co + "|" + lane + "|" : "") + id);
 function render() {
-  app.innerHTML = bandHTML() + coBar() + focusHTML() + (co ? tabsHTML() + `<main class="view">${VIEW[tab]()}</main>` : `<main class="view">${homeView()}</main>`) + `<div class="foot">Dr. Dorsey sees your reports, numbers and finished work here. You don't have to text them.</div>`; say();
+  if (KP.on()) app.innerHTML = phoneHTML();
+  else app.innerHTML = bandHTML() + coBar() + focusHTML() + (co ? tabsHTML() + `<main class="view">${VIEW[tab]()}</main>` : `<main class="view">${homeView()}</main>`) + `<div class="foot">Dr. Dorsey sees your reports, numbers and finished work here. You don't have to text them.</div>`;
+  say(); DRAFT.put(); const v = co ? tab : htab, f = SHUT[v]; if (f) KP.fold(document.querySelector("main.view"), (co || "home") + "|" + v, (id, t, i) => f === 1 ? i === 0 : !f.includes(id));
   document.title = who + " · " + (co ? ent(co).n : "The Kollective");
   const cb = document.querySelector(".cob.on"); if (cb && cb.parentNode.scrollWidth > cb.parentNode.clientWidth) cb.parentNode.scrollLeft = cb.offsetLeft - 12;
-  const h = "#" + (co ? co + (tab !== "today" ? "--" + tab : "") : "my-week"); if (location.hash !== h) history.replaceState(null, "", h);
+  const h = "#" + (co ? co + (tab !== "today" ? "--" + tab : "") : "my-" + htab); if (location.hash !== h) history.replaceState(history.state, "", h);
 }
-function redraw() { const y = window.scrollY; render(); window.scrollTo(0, y); }
+function redraw() { const y = window.scrollY, a = document.activeElement, id = a && a.id && app.contains(a) ? a.id : "", sel = id && a.selectionStart != null ? [a.selectionStart, a.selectionEnd] : null; render(); window.scrollTo(0, y); const e = id && $(id); if (e) { e.focus({ preventScroll: true }); if (sel) try { e.setSelectionRange(sel[0], sel[1]); } catch (_) {} } }
 function fromHash() {
   const [c, t] = location.hash.slice(1).split("--");
-  who = P.who; co = c && seat(c) ? c : ""; tab = VIEW[t] ? t : "today"; lane = 0; open = ""; load(); live(); render();
+  who = P.who; co = c && seat(c) ? c : ""; tab = VIEW[t] ? t : "today"; htab = HOMES.some(h => "my-" + h[0] === c) ? c.slice(3) : "week"; lane = 0; open = ""; load(); live(); render(); NAV.start();
 }
 const val = id => ($(id) ? $(id).value.trim() : "");
 document.addEventListener("click", async ev => {
   if (!P) return;
   const g = (a, f) => { const b = ev.target.closest("[data-" + a + "]"); if (!b) return false; f(b); return true; };
-  if (g("co", b => { const same = b.dataset.co === co; co = b.dataset.co; lane = 0; open = ""; if (!same && !co) tab = "today"; const y = window.scrollY, inCard = b.classList.contains("coc") || b.closest(".wk"); render(); window.scrollTo(0, inCard ? 0 : y); })) return;
-  if (g("tab", b => { tab = b.dataset.tab; open = ""; redraw(); const on = document.querySelector(".tab.on"); if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" }); })) return;
+  if (g("kpback", () => NAV.back())) return;
+  if (g("sheet", b => { if (b.dataset.sheet === "co") NAV.sheet("Switch company", coList()); else NAV.sheet(ent(co).n, moreList()); })) return;
+  if (g("home", b => NAV.go(() => { co = ""; tab = "today"; htab = b.dataset.home; open = ""; }))) return;
+  if (g("co", b => NAV.go(() => { const k = b.dataset.co; if (k !== co) { lane = 0; open = ""; } co = k; if (!co) { tab = "today"; htab = "week"; } }))) return;
+  if (g("tab", b => NAV.go(() => { tab = b.dataset.tab; open = ""; }))) return;
   if (g("lane", b => { lane = +b.dataset.lane; redraw(); })) return;
   if (g("open", b => { open = b.dataset.open; redraw(); const f = document.querySelector("#op-plan"); if (open && f) f.focus(); })) return;
   if (g("workdone", b => { const k = b.dataset.workdone; if (D.done[k]) delete D.done[k]; else D.done[k] = today(); save(D.done[k] ? "Marked done" : "Put back on your list"); redraw(); })) return;
@@ -547,9 +583,9 @@ document.addEventListener("click", async ev => {
   const cp = ev.target.closest("[data-copy]"); if (cp) { try { await navigator.clipboard.writeText(cp.dataset.copy); toast("Copied"); } catch (_) { toast(cp.dataset.copy); } return; }
   if (ev.target.closest("[data-ksign]")) { window.KSign.act(ev.target.closest("[data-ksign]").dataset.ksign, SIGN, redraw); return; }
   const a = ev.target.closest("[data-act]"); if (!a) return;
-  if (a.dataset.act === "open") { const v = val("op-plan"); if (!v) { toast("Write what you'll get done today."); return; } D.open[today()] = { plan: v, need: val("op-need") }; open = ""; save("Open report saved"); redraw(); }
-  if (a.dataset.act === "close") { const v = val("cl-done"); if (!v) { toast("Write what you got done today."); return; } if (val("cl-to") && !val("cl-h")) { toast("Write what they need to pick up."); return; } D.close[today()] = { done: v, not: val("cl-not"), q: val("cl-q"), to: val("cl-to"), h: val("cl-h") }; open = ""; save("Close report saved"); redraw(); }
-  if (a.dataset.act === "log") { const n = val("lg-n"); if (!n) { toast("Write who you contacted."); return; } logOf(co).push({ lane, name: n, result: val("lg-r"), note: val("lg-t"), next: val("lg-d"), day: today() }); save("Contact saved"); redraw(); }
+  if (a.dataset.act === "open") { const v = val("op-plan"); if (!v) { toast("Write what you'll get done today."); return; } D.open[today()] = { plan: v, need: val("op-need") }; DRAFT.drop(/^op-/); open = ""; save("Open report saved"); redraw(); }
+  if (a.dataset.act === "close") { const v = val("cl-done"); if (!v) { toast("Write what you got done today."); return; } if (val("cl-to") && !val("cl-h")) { toast("Write what they need to pick up."); return; } D.close[today()] = { done: v, not: val("cl-not"), q: val("cl-q"), to: val("cl-to"), h: val("cl-h") }; DRAFT.drop(/^cl-/); open = ""; save("Close report saved"); redraw(); }
+  if (a.dataset.act === "log") { const n = val("lg-n"); if (!n) { toast("Write who you contacted."); return; } logOf(co).push({ lane, name: n, result: val("lg-r"), note: val("lg-t"), next: val("lg-d"), day: today() }); DRAFT.drop(/\|lg-/); save("Contact saved"); redraw(); }
 });
 document.addEventListener("change", ev => {
   if (!P) return;
@@ -564,7 +600,7 @@ document.addEventListener("change", ev => {
   }
 });
 document.addEventListener("keydown", ev => { if (!P) return; const c = ev.target.closest && ev.target.closest("[data-check]"); if (c && (ev.key === " " || ev.key === "Enter")) { ev.preventDefault(); c.click(); } });
-window.addEventListener("hashchange", () => { if (P) { fromHash(); window.scrollTo(0, 0); } });
+window.addEventListener("hashchange", () => { if (P && !NAV.here()) { fromHash(); window.scrollTo(0, 0); } });
 /* ---------- opening the page: the link itself is the key ---------- */
 const note = (h, t) => { app.innerHTML = `<main class="nolink"><img src="/my/logo.png" alt="The Kollective" width="92" height="120"><h1>${esc(h)}</h1><p>${esc(t)}</p></main>`; };
 const LOAD = f => new Promise((ok, no) => { const x = document.createElement("script"); x.src = f; x.onload = ok; x.onerror = no; document.head.appendChild(x); });
@@ -586,7 +622,7 @@ const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
     const j = await r.json(), key = await crypto.subtle.importKey("raw", b.slice(16), "AES-GCM", false, ["decrypt"]);
     d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(j.iv) }, key, bytes(j.data))));
   } catch (_) { return note("The page didn't open", "Check your connection and reload."); }
-  if (d.owner) { try { for (const f of ["sign", "signups", "board", "hq"]) await LOAD("/my/" + f + ".js?v=2"); } catch (_) { return note("The page didn't open", "Check your connection and reload."); } return window.KHQ(app, d, SIGN.ask); }
+  if (d.owner) { try { for (const f of ["sign", "signups", "board", "hq"]) await LOAD("/my/" + f + ".js?v=3"); } catch (_) { return note("The page didn't open", "Check your connection and reload."); } return window.KHQ(app, d, SIGN.ask); }
   const start = () => {
     P = d.plan; P.box = d.box; C = d.custom; who = P.who; LIVE.seen = Date.now();
     if (LOOK) return fromHash();
