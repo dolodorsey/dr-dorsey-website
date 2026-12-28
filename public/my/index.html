@@ -316,19 +316,29 @@ const weekStart = () => { const t = today(); return addDays(t, -((dow(t) + 6) % 
 const dayText = () => new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: TZ });
 const app = $("app");
 const SIGN = { ask: null, me: null };
+/* View only: Dr. Dorsey opening someone's page inside his own command center. Only that site can put this page in a frame
+   (frame-ancestors in src/middleware.ts), and it has to answer from its own address. Nothing typed in this view is saved. */
+let LOOK = false;
+const HOME = ["https://thedoctordorsey.com", "https://www.thedoctordorsey.com"];
+const viewed = () => window.parent === window ? Promise.resolve(false) : new Promise(ok => {
+  const t = setTimeout(() => ok(false), 4000);
+  window.addEventListener("message", e => { if (e.source === window.parent && HOME.includes(e.origin) && e.data === "kollective-view-yes") { clearTimeout(t); ok(true); } });
+  HOME.forEach(o => { try { window.parent.postMessage("kollective-view", o); } catch (_) {} });
+});
 let P = null, C = null, who = "", co = "", tab = "today", lane = 0, D = null, open = "", saveOk = true;
 
 /* ---------- where typed things save: this browser, one entry per person ---------- */
 const KEY = () => "kollective.team.v1." + slug(who);
-function load() { D = {}; try { D = JSON.parse(localStorage.getItem(KEY()) || "{}") || {}; } catch (_) { saveOk = false; } ["check", "score", "goal", "social", "log", "open", "close", "done"].forEach(k => { if (!D[k]) D[k] = {}; }); }
-function save(m) { try { localStorage.setItem(KEY(), JSON.stringify(D)); localStorage.setItem(KEY() + ".unsent", "1"); saveOk = true; } catch (_) { saveOk = false; } LIVE.n++; clearTimeout(LIVE.t); LIVE.t = setTimeout(push, 1500); say(); if (m) toast(m); }
+function load() { D = {}; if (LOOK) D = JSON.parse(JSON.stringify((SIGN.me && SIGN.me.state && SIGN.me.state.d) || {})); else try { D = JSON.parse(localStorage.getItem(KEY()) || "{}") || {}; } catch (_) { saveOk = false; } ["check", "score", "goal", "social", "log", "open", "close", "done"].forEach(k => { if (!D[k]) D[k] = {}; }); }
+function save(m) { if (LOOK) { toast("View only. Nothing was saved."); return; } try { localStorage.setItem(KEY(), JSON.stringify(D)); localStorage.setItem(KEY() + ".unsent", "1"); saveOk = true; } catch (_) { saveOk = false; } LIVE.n++; clearTimeout(LIVE.t); LIVE.t = setTimeout(push, 1500); say(); if (m) toast(m); }
 
 /* ---------- saving live: the server copy is the real one, this browser keeps a backup until it's sent ---------- */
 const LIVE = { rev: -1, n: 0, sent: 0, busy: false, err: "", at: "", t: 0, seen: 0 };
 const mix = (a, b) => { if (Array.isArray(a) && Array.isArray(b)) { const seen = new Set(a.map(x => JSON.stringify([x.name, x.day, x.note]))); return a.map(x => b.find(y => y.name === x.name && y.day === x.day && y.note === x.note) || x).concat(b.filter(x => !seen.has(JSON.stringify([x.name, x.day, x.note])))); } if (a && b && typeof a === "object" && typeof b === "object") { const o = Object.assign({}, a); Object.keys(b).forEach(k => { o[k] = k in a ? mix(a[k], b[k]) : b[k]; }); return o; } return b === undefined ? a : b; };
 const full = d => Object.values(d || {}).some(v => v && Object.keys(v).length);
-function say() { const e = $("sync"); if (!e) return; const w = LIVE.n > LIVE.sent; e.className = LIVE.err ? "bad" : ""; e.textContent = LIVE.err ? "Not sent yet. It's kept on this device and will try again." : w || LIVE.busy ? "Saving…" : LIVE.at ? "Saved for Dr. Dorsey at " + new Date(LIVE.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Everything you type here saves for Dr. Dorsey."; }
+function say() { const e = $("sync"); if (!e) return; if (LOOK) { e.className = ""; e.textContent = "View only. This is what " + who + " sees. Nothing you type here is saved."; return; } const w = LIVE.n > LIVE.sent; e.className = LIVE.err ? "bad" : ""; e.textContent = LIVE.err ? "Not sent yet. It's kept on this device and will try again." : w || LIVE.busy ? "Saving…" : LIVE.at ? "Saved for Dr. Dorsey at " + new Date(LIVE.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "Everything you type here saves for Dr. Dorsey."; }
 async function push(quick) {
+  if (LOOK) return;
   if (LIVE.busy || LIVE.n === LIVE.sent || !SIGN.ask) return; LIVE.busy = true; const n = LIVE.n; clearTimeout(LIVE.t); say();
   try {
     if (LIVE.rev < 0) { const me = await SIGN.ask({ action: "status" }); SIGN.me = me; D = mix(me.state.d, D); LIVE.rev = me.state.rev; }
@@ -339,7 +349,7 @@ async function push(quick) {
   LIVE.busy = false; say(); if (!LIVE.err && LIVE.n > LIVE.sent) LIVE.t = setTimeout(push, 1500);
 }
 window.addEventListener("online", () => push()); window.addEventListener("pagehide", () => push(true));
-document.addEventListener("visibilitychange", async () => { if (document.hidden) return push(true); if (!P || LIVE.n > LIVE.sent || Date.now() - LIVE.seen < 120000) return; LIVE.seen = Date.now(); try { const me = await SIGN.ask({ action: "status" }); if (LIVE.n > LIVE.sent || (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) return; if (me.need) return location.reload(); SIGN.me = me; if (LIVE.rev >= 0) { D = me.state.d; LIVE.rev = me.state.rev; try { localStorage.setItem(KEY(), JSON.stringify(D)); } catch (_) {} load(); } live(); redraw(); } catch (_) {} });
+document.addEventListener("visibilitychange", async () => { if (LOOK) return; if (document.hidden) return push(true); if (!P || LIVE.n > LIVE.sent || Date.now() - LIVE.seen < 120000) return; LIVE.seen = Date.now(); try { const me = await SIGN.ask({ action: "status" }); if (LIVE.n > LIVE.sent || (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) return; if (me.need) return location.reload(); SIGN.me = me; if (LIVE.rev >= 0) { D = me.state.d; LIVE.rev = me.state.rev; try { localStorage.setItem(KEY(), JSON.stringify(D)); } catch (_) {} load(); } live(); redraw(); } catch (_) {} });
 
 /* ---------- each company's file, and what Dr. Dorsey changed for this person ---------- */
 const BOX = {}, X = { today: "", day: "" };
@@ -579,12 +589,15 @@ const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   if (d.owner) { try { for (const f of ["sign", "signups", "board", "hq"]) await LOAD("/my/" + f + ".js?v=2"); } catch (_) { return note("The page didn't open", "Check your connection and reload."); } return window.KHQ(app, d, SIGN.ask); }
   const start = () => {
     P = d.plan; P.box = d.box; C = d.custom; who = P.who; LIVE.seen = Date.now();
+    if (LOOK) return fromHash();
     if (SIGN.me) { let mineD = {}, un = null; try { mineD = JSON.parse(localStorage.getItem(KEY()) || "{}") || {}; un = localStorage.getItem(KEY() + ".unsent"); } catch (_) {} const sv = SIGN.me.state || { rev: 0, d: {} }; LIVE.rev = sv.rev; LIVE.at = sv.at || ""; const keep = un || (!sv.rev && full(mineD)) || (sv.rev && !full(sv.d) && full(mineD)), all = keep ? mix(sv.d, mineD) : sv.d; try { localStorage.setItem(KEY(), JSON.stringify(all)); } catch (_) {} if (keep) { LIVE.n = 1; LIVE.t = setTimeout(push, 800); } }
     else { LIVE.err = "offline"; try { if (localStorage.getItem(KEY() + ".unsent")) LIVE.n = 1; } catch (_) {} LIVE.t = setTimeout(push, 20000); }
     fromHash();
   };
   // The sign-up step shows only when Dr. Dorsey has turned it on for this person.
   const MARK = "kollective.sign.v1." + slug(d.plan.who), had = () => { try { return localStorage.getItem(MARK); } catch (_) { return ""; } }, mark = v => { try { localStorage.setItem(MARK, v); } catch (_) {} };
+  LOOK = await viewed();
+  if (LOOK) { try { SIGN.me = await SIGN.ask({ action: "status" }); } catch (_) {} if (SIGN.me && SIGN.me.signed) try { await LOAD("/my/sign.js?v=2"); } catch (_) {} const ask = SIGN.ask; SIGN.ask = m => m.action === "status" ? ask(m) : Promise.reject(new Error("View only. Nothing was saved.")); return start(); }
   const check = async () => {
     try { SIGN.me = await SIGN.ask({ action: "status" }); } catch (_) { if (had() === "waiting") { note("Your paperwork didn't load", "Check your connection, then try again."); app.querySelector("main").insertAdjacentHTML("beforeend", '<button type="button" class="btn">Try again</button>'); app.querySelector(".btn").onclick = () => { app.innerHTML = '<div class="empty">Opening your dashboard…</div>'; check(); }; return; } return start(); }
     if (SIGN.me.need || SIGN.me.signed) try { await LOAD("/my/sign.js?v=2"); } catch (_) { if (SIGN.me.need) return note("The page didn't open", "Check your connection and reload."); }

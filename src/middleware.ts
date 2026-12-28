@@ -56,7 +56,8 @@ export function middleware(request: NextRequest) {
     const page = NextResponse.rewrite(url);
     page.headers.set('X-Robots-Tag', 'noindex, nofollow');
     page.headers.set('Referrer-Policy', 'no-referrer');
-    page.headers.set('X-Frame-Options', 'DENY');
+    // Only Dr. Dorsey's own command center may show a page inside a frame (view only, see public/my/index.html).
+    page.headers.set('Content-Security-Policy', "frame-ancestors https://thedoctordorsey.com https://www.thedoctordorsey.com");
     page.headers.set('Cache-Control', 'no-store');
     return page;
   }
