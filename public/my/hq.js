@@ -14,8 +14,11 @@ css.textContent = `
 .hq-ro{display:block;font-size:13.5px;color:#f2d28a;margin-top:2px}.hq-dp{margin:0;display:flex;flex-wrap:wrap;gap:5px;font-size:14px;color:var(--mute)}.hq-dp span{background:color-mix(in srgb,#34d399 16%,transparent);color:#a7f3d0;border-radius:7px;padding:4px 8px;font-weight:600;font-size:13px}.hq-p details summary{cursor:pointer;color:#7dd3fc;font-weight:650;font-size:14px;padding:9px 0 3px}.hq-back{justify-self:start}.kb .form label{color:var(--ink);font-size:14px}
 @media (max-width:1300px){.tabs.hq9{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (max-width:1100px){.cards.hq5{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:800px){.cards.hq5{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs.hq4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;position:static;background:none}.tabs.hq4 .tab{min-width:0}.tabs.hq9{display:flex}.hq-p{grid-template-columns:minmax(0,1fr) 150px}.hq-p>:last-child{grid-column:1/-1}.hq-g{grid-template-columns:minmax(0,1fr)}}`;
+@media (max-width:800px){.cards.hq5{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs.hq4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;position:static;background:none}.tabs.hq4 .tab{min-width:0}.tabs.hq9{display:flex}.hq-p{grid-template-columns:minmax(0,1fr) 150px}.hq-p>:last-child{grid-column:1/-1}.hq-g{grid-template-columns:minmax(0,1fr)}}
+.ph .hq-g{gap:10px}.ph .hq-co p{display:none}.ph .hq-p{grid-template-columns:minmax(0,1fr) 148px}
+.hq-sec9{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.hq-sec9 button{min-height:50px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:11px;background:var(--panel);color:var(--c);font-family:inherit;font-weight:700;font-size:14px;line-height:1.2;padding:6px 5px;cursor:pointer}.hq-sec9 button.on{background:color-mix(in srgb,var(--c) 26%,var(--panel));color:#fff;border-color:var(--c)}`;
 document.head.appendChild(css);
+const KP = window.KPhone;
 const LV = ["Level not set", "Level 1", "Level 2", "Level 3"];
 window.KHQ = async function (app, d, ask) {
   const KB = window.KB, esc = KB.esc, pn = KB.pn, none = KB.none, many = KB.many, cos = d.cos, co = k => cos.find(c => c.k === k), real = d.people.filter(p => !p.test);
@@ -68,6 +71,7 @@ window.KHQ = async function (app, d, ask) {
   const company = () => {
     const c = co(k), b = box(c); X.id = c.id;
     const V = { week: () => `<div class="kb-2">${pn("Where it stands", c.c, esc(c.stage), `<ul class="clean">${c.now.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p style="margin:10px 0 0"><b>Goal:</b> ${esc(c.goal)}</p>`)}${pn("What comes first", "#f2b93b", "", `<ul class="clean">${c.next.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}</div>` + now(c) + KB.week(b, ctx()), cal: () => KB.calendar(b, ctx()), art: () => KB.art(b, ctx()), out: () => KB.outreach(b, ctx()), mail: () => KB.email(b, ctx()), links: () => KB.links(b, ctx()), goal: () => KB.targets(b, ctx()), team: () => teamView(c, b), gaps: () => KB.gaps(b) };
+    if (KP.on()) return `<nav class="kp-only hq-sec9" aria-label="${esc(c.n)} sections">${TABS.map(t => `<button type="button" class="${tab === t[0] ? "on" : ""}" aria-pressed="${tab === t[0]}" data-tab2="${t[0]}" style="--c:${t[2]}">${t[1]}</button>`).join("")}</nav>${b ? V[tab]() : '<div class="empty">Loading…</div>'}`;
     return `<button type="button" class="opt hq-back" data-co="">← All 17 companies</button><header class="band" style="--co:${c.c}"><div class="logo">${k === "sos" ? '<img src="/team-dashboard/sos-logo.webp" alt="S.O.S.">' : `<b class="mono">${esc(c.n.replace(/[^A-Za-z &]/g, "").split(/[\s&]+/).filter(Boolean).slice(0, 3).map(w => w[0]).join("").toUpperCase())}</b>`}</div><div><div class="eyebrow">Company dashboard</div><h1>${esc(c.n)}</h1><div class="role">${many(on(k).length, "teammate")}${soft(k).length ? " · " + soft(k).length + " ambassadors, athletes and partners" : ""} · ${approved(c)} approved · ${many(L().work.filter(w => w.e === c.id).length, "task")}</div></div><div class="meta"><button type="button" class="opt" data-fresh>Refresh</button></div></header>
       <nav class="tabs hq9" aria-label="${esc(c.n)} sections">${TABS.map(t => `<button type="button" class="tab ${tab === t[0] ? "on" : ""}" aria-pressed="${tab === t[0]}" data-tab2="${t[0]}" style="--c:${t[2]}"><b>${t[1]}</b></button>`).join("")}</nav>${b ? V[tab]() : '<div class="empty">Loading…</div>'}`;
   };
@@ -100,28 +104,44 @@ window.KHQ = async function (app, d, ask) {
   const host = document.createElement("div"); host.className = "view";
   const draw = () => {
     const t = today(), rp = real.filter(p => sd(p, "open", t)).length, cl = real.filter(p => sd(p, "close", t)).length, sg = real.filter(p => data.people[p.id].signed && !data.people[p.id].need).length, w = L().work, dn = w.filter(x => { const p = d.people.find(p => p.id === x.p); return p && sd(p, "done", x.id); }).length;
-    app.innerHTML = `${k && top === "cos" ? "" : `<header class="band k"><div class="logo"><img src="/my/logo.png" alt="The Kollective"></div><div><div class="eyebrow">The Kollective</div><h1>Live dashboard</h1><div class="role">${cos.length} companies · ${real.length} teammates</div><div class="role" style="font-size:14px;margin-top:4px">${link()}</div></div><div class="meta"><button type="button" class="opt" data-fresh>Refresh</button></div></header>`}
+    const inCo = top === "cos" && k, left = levelsLeft().length + pairsLeft().length, tops = [["cos", "Companies", "grid", "#f2b93b"], ["team", "Team today", "people", "#38bdf8"], ["calls", "Decisions", "star", "#fbbf24"], ["sign", "Sign-ups", "pen", "#fb923c"]], fresh = '<button type="button" class="kp-act" data-fresh>Refresh</button>';
+    const mini = (l, n, s, c) => `<div class="sc" style="--c:${c};cursor:default"><span class="k">${l}</span><b>${n}</b><span>${s}</span></div>`;
+    if (KP.on()) app.innerHTML = (inCo ? KP.bar({ back: 1, c: co(k).c, k: co(k).n, t: TABS.find(t => t[0] === tab)[1], pick: 'data-sheet="co"', right: fresh }) : KP.bar({ back: top !== "cos" || NAV.deep(), logo: "/my/logo.png", k: "The Kollective", t: top === "cos" ? "17 companies" : top === "calls" ? "Your decisions" : top === "sign" ? "Sign-ups" : "Team today", pick: 'data-sheet="co"', right: fresh }))
+      + (top === "cos" && !k ? `<div class="cards hq5">${mini("Open reports", rp + "/" + real.length, "In today", "#38bdf8")}${mini("Close reports", cl + "/" + real.length, "In today", "#a78bfa")}${mini("Tasks done", dn + "/" + w.length, "Given by you", "#34d399")}${mini("Waiting on you", left, "Levels and programs", "#fbbf24")}</div><div class="foot" style="text-align:left">${link()}</div>` : "")
+      + `<main class="view kb" id="hq-main">${top === "cos" ? (k ? company() : home()) : top === "team" ? team() : top === "calls" ? calls() : ""}</main><div class="foot">Private to Dr. Dorsey. Anyone with this link can see and change everything here, so never share it.</div>`
+      + KP.dock(tops.map(x => ({ a: `data-top="${x[0]}"`, on: top === x[0], i: x[2], c: x[3], t: x[1], n: x[0] === "calls" && left ? left : "" })));
+    else app.innerHTML = `${k && top === "cos" ? "" : `<header class="band k"><div class="logo"><img src="/my/logo.png" alt="The Kollective"></div><div><div class="eyebrow">The Kollective</div><h1>Live dashboard</h1><div class="role">${cos.length} companies · ${real.length} teammates</div><div class="role" style="font-size:14px;margin-top:4px">${link()}</div></div><div class="meta"><button type="button" class="opt" data-fresh>Refresh</button></div></header>`}
       ${k && top === "cos" ? "" : `<div class="cards hq5">${[["Open reports today", rp + " of " + real.length, "Teammates", "#38bdf8"], ["Close reports today", cl + " of " + real.length, "Teammates", "#a78bfa"], ["Tasks done", dn + " of " + w.length, "Given by you", "#34d399"], ["Waiting on you", levelsLeft().length + pairsLeft().length, "Levels and programs", "#fbbf24"], ["Signed", sg + " of " + real.length, "Agreements", "#fb923c"]].map(c => `<div class="sc" style="--c:${c[3]};cursor:default"><span class="k">${c[0]}</span><b>${c[1]}</b><span>${c[2]}</span></div>`).join("")}</div>`}
       <nav class="tabs hq4" aria-label="Main sections">${[["cos", "Companies", "17 dashboards", "#f2b93b"], ["team", "Team today", "Reports and needs", "#38bdf8"], ["calls", "Your decisions", levelsLeft().length + pairsLeft().length + " to pick, " + sort().length + " to sort", "#fbbf24"], ["sign", "Sign-ups and sizes", "Agreements and gear", "#fb923c"]].map(x => `<button type="button" class="tab ${top === x[0] ? "on" : ""}" aria-pressed="${top === x[0]}" data-top="${x[0]}" style="--c:${x[3]}"><b>${x[1]}</b><small>${x[2]}</small></button>`).join("")}</nav>
       <main class="view kb" id="hq-main">${top === "cos" ? (k ? company() : home()) : top === "team" ? team() : top === "calls" ? calls() : ""}</main><div class="foot">Private to Dr. Dorsey. Anyone with this link can see and change everything here, so never share it.</div>`;
     if (top === "sign") { document.getElementById("hq-main").appendChild(host); if (!sign) sign = window.KSignups(host, d, S); sign.draw(); }
     document.title = (top === "cos" && k ? co(k).n : "Live dashboard") + " · The Kollective";
-    const h = "#" + (top === "cos" ? (k ? k + (tab !== "week" ? "--" + tab : "") : "companies") : top); if (location.hash !== h) history.replaceState(null, "", h);
+    if (top === "team" || top === "calls" || inCo) KP.fold(document.getElementById("hq-main"), top + "|" + k + "|" + tab, (id, t, i) => inCo ? ["art", "links", "gaps", "out"].includes(tab) ? i < 2 : true : i === 0);
+    const h = "#" + hash(); if (location.hash !== h) history.replaceState(history.state, "", h);
     const o = document.querySelector(".hq9 .on"), day = document.querySelector(".kb-day.on"); [o, day].forEach(e => { if (e && e.parentNode.scrollWidth > e.parentNode.clientWidth) e.parentNode.scrollLeft = e.offsetLeft - 12; });
   };
+  const hash = () => top === "cos" ? (k ? k + (tab !== "week" ? "--" + tab : "") : "companies") : top, clear = () => { X.day = ""; X.edit = ""; X.sure = ""; form = { to: [], t: "", due: "", url: "" }; };
+  const NAV = KP.nav({
+    get: () => ({ top, k: top === "cos" ? k : "", tab: top === "cos" && k ? tab : "week" }), hash, draw: () => draw(),
+    set: s => { top = s.top; k = s.k; tab = s.tab; clear(); }, up: () => { if (top === "cos" && k && tab !== "week") tab = "week"; else { top = "cos"; k = ""; tab = "week"; } clear(); },
+    top: y => { const m = document.getElementById("hq-main"); return k && m ? Math.min(y, m.offsetTop) : 0; }
+  });
+  const coList = () => KP.item({ a: 'data-co=""', on: !k && top === "cos", i: "grid", t: "All 17 companies", s: "Every dashboard" }) + d.sections.map(s => `<h3>${esc(s.n)}</h3>` + s.e.map(e => KP.item({ a: `data-co="${e}"`, on: e === k && top === "cos", i: "flag", c: co(e).c, t: co(e).n, s: many(on(e).length, "teammate") })).join("")).join("");
   const redraw = () => { const y = window.scrollY; draw(); window.scrollTo(0, y); };
   const route = () => { const [a, b] = location.hash.slice(1).split("--"); if (["team", "calls", "sign"].includes(a)) { top = a; } else { top = "cos"; k = co(a) ? a : ""; tab = TABS.some(t => t[0] === b) ? b : "week"; } };
   const grab = () => { const t = document.getElementById("hq-t"); if (t) { form.t = t.value; form.due = document.getElementById("hq-d").value; form.url = document.getElementById("hq-u").value.trim(); } };
   const setLevel = (id, e, v) => { const c = co(e), g = c.box[v]; return { op: "level", p: id, e: c.id, v, g: { f: g.f, k: g.k } }; };
   const name = id => d.people.find(p => p.id === id).who;
   const snap = (c, id, el) => { const b = BOX[c.k].b, s = KB.find(b, id), a = (L().ok[c.id] || {})[id] || {}, f = n => { const e = el && el.querySelector(`[data-kbt="${n}"]`); return e ? e.value.trim() : undefined; }, or = (x, y) => x === undefined ? y : x; return { op: "ok", e: c.id, id, d: s.d, t: s.t, a: s.a, f: s.f, kind: s.kind, n: or(f("n"), a.n || s.n), cap: or(f("cap"), a.cap || s.cap), ask: a.ask || s.ask, url: s.url, art: or(f("art"), a.art || "") }; };
-  app.addEventListener("click", ev => {
+  const tap = ev => {
     if (host.contains(ev.target)) return; const b = ev.target.closest("button"); if (!b) return; const x = b.dataset;
     if (x.copy) { navigator.clipboard.writeText(x.copy).then(() => toast("Copied"), () => toast("Copying isn't allowed in this browser.")); return; }
     if ("fresh" in x) { S.load().then(() => { redraw(); toast("Up to date"); }, e => toast(e.message)); return; }
-    if (x.top) { top = x.top; if (x.top === "cos") k = ""; X.sure = ""; draw(); return; }
-    if ("co" in x) { k = x.co; tab = "week"; X.day = ""; X.edit = ""; form = { to: [], t: "", due: "", url: "" }; draw(); window.scrollTo(0, 0); return; }
-    if (x.tab2) { tab = x.tab2; X.edit = ""; X.sure = ""; redraw(); return; }
+    if ("kpback" in x) return NAV.back();
+    if (x.sheet) return NAV.sheet("Switch company", coList());
+    if (x.top) return NAV.go(() => { top = x.top; if (x.top === "cos") k = ""; X.sure = ""; });
+    if ("co" in x) return NAV.go(() => { top = "cos"; if (x.co !== k) tab = "week"; k = x.co; clear(); });
+    if (x.tab2) return NAV.go(() => { tab = x.tab2; X.edit = ""; X.sure = ""; });
     if (x.to) { grab(); form.to = form.to.includes(x.to) ? form.to.filter(i => i !== x.to) : form.to.concat(x.to); redraw(); return; }
     if ("give" in x) { grab(); if (!form.to.length) return toast("Pick who it's for."); if (!form.t.trim()) return toast("Write what needs to get done."); if (form.url && !/^https:\/\//.test(form.url)) return toast("The link has to start with https://"); const n = form.to.length, f = form; run([{ op: "work", to: f.to, e: co(k).id, t: f.t, due: f.due, url: f.url }], "Added for " + many(n, "person", "people")).then(g => { if (g) { form = { to: [], t: "", due: "", url: "" }; redraw(); } }); return; }
     if (x.unwork) return run([{ op: "unwork", id: x.unwork }], "Task removed");
@@ -141,16 +161,18 @@ window.KHQ = async function (app, d, ask) {
       case "note": X.note = x.v; X.more = true; return redraw();
       case "savenote": return run([{ op: "lead", id: x.v, st: (L().lead[x.v] || {}).st || "", note: el.querySelector("textarea").value }], "Note saved");
     }
-  });
+  };
+  app.addEventListener("click", tap);
+  document.addEventListener("click", ev => { if (ev.target.closest(".kp-sheet")) tap(ev); });
   app.addEventListener("toggle", ev => { const e = ev.target, id = e.dataset && e.dataset.dpo; if (!id) return; if (e.open && X.dpo !== id) { X.dpo = id; redraw(); } else if (!e.open && X.dpo === id) X.dpo = ""; }, true);
   app.addEventListener("change", ev => {
     if (host.contains(ev.target)) return; const e = ev.target, x = e.dataset;
     if (x.lv) run([setLevel(x.lv, k, +e.value)], name(x.lv) + ": " + LV[+e.value]);
     if (x.kbs) { X.more = true; run([{ op: "lead", id: x.kbs, st: e.value, note: (L().lead[x.kbs] || {}).note || "" }], "Saved"); }
   });
-  window.addEventListener("hashchange", () => { route(); draw(); window.scrollTo(0, 0); });
+  window.addEventListener("hashchange", () => { if (NAV.here()) return; route(); draw(); NAV.start(); window.scrollTo(0, 0); });
   document.addEventListener("visibilitychange", () => { if (document.hidden || busy || X.edit || X.note || !data || Date.now() - (S.seen || 0) < 90000) return; const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return; S.seen = Date.now(); grab(); S.load().then(redraw, () => {}); });
   try { await S.load(); S.seen = Date.now(); } catch (e) { app.innerHTML = `<main class="nolink"><h1>The live dashboard didn't load</h1><p>${esc(e.message)}</p><button type="button" class="btn">Try again</button></main>`; app.querySelector("button").onclick = () => location.reload(); return; }
-  route(); draw(); setTimeout(hand, 1500);
+  route(); draw(); NAV.start(); setTimeout(hand, 1500);
 };
 })();
