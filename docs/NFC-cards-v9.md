@@ -17,3 +17,12 @@ Fonts in `public/tap/fonts` are SIL Open Font License. Icons are Lucide (ISC).
 - Phone cards are about half their earlier height. All phone sizing is in the "Phones: compact cards" block at the end of `card.css`.
 - Explore shows two companies across on a phone and four on a wide screen.
 - The American Track & Field logo is cut from the official crest (`assets/atf-brand.webp`), gold on oxblood.
+
+## Clothing cards: STUSH, MAGA, FĚNYX
+
+`stush.html`, `maga.html` and `fenyx.html` use the same `card.css` and `card.js`, plus `wear.css` for the three brand looks and the clothes tiles.
+
+- They are also served at stushusa.com/tap, thaoldatlanta.com/tap and bodegabodegabodega.com/tap/fenyx. `/tap/*` files do not exist on those domains, so every stylesheet, script, image and video address in these pages must be a full `https://doctordorsey.com/tap/...` address.
+- Header films (`motion/stush|maga|fenyx.mp4`) are Dr. Dorsey's own animations: the STUSH storefront film, "MAGA ANII" and "FENIX ANI".
+- `wear/` holds product photos from each brand's own store. MAGA and FĚNYX products are cut out so each sits on its own color.
+- When `card.css`, `card.js` or `wear.css` changes, raise the `?v=` number in these pages too.
