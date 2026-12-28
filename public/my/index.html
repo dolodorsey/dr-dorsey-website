@@ -433,9 +433,9 @@ function reportOpen() {
 }
 function todayView() {
   const e = ent(co), s = seat(co), ms = mates(co);
-  const dp = (M().dept || {})[bid(co)] || [], b = P.box && s.l && s.l < 3 ? kb("week", co) : "";
+  const dp = (M().dept || {})[bid(co)] || s.dp || [], ro = s.ro || [], b = P.box && s.l && s.l < 3 ? kb("week", co) : "";
   return `<div class="cols"><div class="view">${assignedHTML(co)}${pn("stand", "--c-open", "Where " + e.n + " stands", esc(e.stage), ul(e.now) + `<div class="sub">What comes first</div>` + ul(e.next) + `<p style="margin:12px 0 0"><b>Goal:</b> ${esc(e.goal)}</p>`)}${schedule()}</div>
-    <div class="view">${pn("lvl", col(co), "Your level", s.l ? LV[s.l][0] : "", s.l ? `<p style="margin:4px 0 0">${LV[s.l][0]} ${LV[s.l][1].toLowerCase()}.${state(s) ? " " + state(s) + "." : ""}</p><div class="btns" style="margin-top:10px"><button type="button" class="opt" data-tab="plan">Read the ${LV[s.l][0]} instructions</button></div>` : `<div class="empty">${state(s)}.</div>`) + (dp.length ? pn("dept", "--c-week", "Your departments", "", `<div class="chips" style="margin-top:6px">${dp.map(x => `<span class="mchip">${esc(x)}</span>`).join("")}</div>`) : "")}
+    <div class="view">${pn("lvl", col(co), "Your level", s.l ? LV[s.l][0] : "", s.l ? `<p style="margin:4px 0 0">${LV[s.l][0]} ${LV[s.l][1].toLowerCase()}.${state(s) ? " " + state(s) + "." : ""}</p><div class="btns" style="margin-top:10px"><button type="button" class="opt" data-tab="plan">Read the ${LV[s.l][0]} instructions</button></div>` : `<div class="empty">${state(s)}.</div>`) + (ro.length ? pn("role", "--c-open", ro.length > 1 ? "Your roles" : "Your role", "", `<div class="chips" style="margin-top:6px">${ro.map(x => `<span class="mchip">${esc(x)}</span>`).join("")}</div>`) : "") + (dp.length ? pn("dept", "--c-week", "Your departments", "", `<div class="chips" style="margin-top:6px">${dp.map(x => `<span class="mchip">${esc(x)}</span>`).join("")}</div>`) : "")}
     ${pn("team", "--c-links", "Your " + e.n + " team", ms.length || "", ms.length ? `<div class="chips" style="margin-top:6px">${ms.map(x => `<span class="mchip">${esc(x.p)}</span>`).join("")}</div>` : `<div class="empty">Nobody else is assigned here yet.</div>`)}${checklist()}</div></div>${b}`;
 }
 

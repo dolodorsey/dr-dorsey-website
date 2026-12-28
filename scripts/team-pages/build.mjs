@@ -58,15 +58,15 @@ if (planFile) {
       const has = n => lv[e.k] && Number(n) >= lv[e.k], only = (o, f) => Object.fromEntries(Object.entries(o).filter(([n]) => f(n)))
       return { ...e, duties: only(e.duties, n => has(n) || n === '3'), lanes: e.lanes.map(x => ({ ...x, st: only(x.st, has) })) }
     })
-    const seats = mine.map(({ p, e, l, s }) => ({ p, e, l, s })).concat(P.seats.filter(s => ks.has(s.e) && s.p !== who && !tests[s.p] && !tests[who]).map(({ p, e }) => ({ p, e })))
+    const seats = mine.map(({ p, e, l, s, dp, ro }) => ({ p, e, l, s, ...(dp && dp.length ? { dp } : {}), ...(ro && ro.length ? { ro } : {}) })).concat(P.seats.filter(s => ks.has(s.e) && s.p !== who && !tests[s.p] && !tests[who]).map(({ p, e }) => ({ p, e })))
     const data = JSON.stringify({ plan: { who, entities, seats }, custom: { meet: pick(C.meet, ks), co: pick(C.co, ks), assigned: { [who]: (C.assigned || {})[who] || {} }, focus: (C.focus || {})[who] || {} }, ...(B ? { box: Object.fromEntries(mine.map(s => [s.e, { id: eid(s.e), ...box[s.e][s.l || 0] }])), rhythm: B.x.rhythm } : {}) })
     const { id, print } = write(L[slug(who)].split('/my/')[1], data), first = P.entities.find(e => ks.has(e.k))
     access.people[id] = { print, ...(tests[who] ? { start: tests[who] } : {}), ...(B ? { e: mine.map(s => eid(s.e)) } : {}) }
-    roster.push({ id, who, seats: mine.map(s => [s.e, s.l || 0, s.s]), link: L[slug(who)], group: first.n, color: (C.co[first.k] || {}).c || '#94a3b8', at: P.entities.indexOf(first), ...(tests[who] ? { test: true } : {}) })
+    roster.push({ id, who, seats: mine.map(s => [s.e, s.l || 0, s.s, ...(s.dp ? [s.dp, (s.ro || []).concat(s.cand || [])] : [])]), link: L[slug(who)], group: first.n, color: (C.co[first.k] || {}).c || '#94a3b8', at: P.entities.indexOf(first), ...(tests[who] ? { test: true } : {}) })
   }
   if (S.owner) {
     roster.sort((a, b) => a.at - b.at || a.who.localeCompare(b.who)); roster.forEach(r => delete r.at)
-    const o = write(S.owner.split('/my/')[1], JSON.stringify({ owner: true, v: mac('v:people:' + JSON.stringify(roster.map(r => [r.id, r.who, r.seats, r.test]))).toString('hex').slice(0, 12), people: roster, ...(B ? { cos: P.entities.map(e => ({ k: e.k, id: eid(e.k), n: e.n, c: (C.co[e.k] || {}).c || '#94a3b8', stage: e.stage, goal: e.goal, next: e.next, now: e.now, msg: e.msg, never: e.never, box: box[e.k] })), sections: P.sections, x: B.x } : {}) })); access.owners[o.id] = o.print
+    const o = write(S.owner.split('/my/')[1], JSON.stringify({ owner: true, v: mac('v:people:' + JSON.stringify(roster.map(r => [r.id, r.who, r.seats, r.test])) + JSON.stringify((B && B.x.reviews) || [])).toString('hex').slice(0, 12), people: roster, ...(B ? { cos: P.entities.map(e => ({ k: e.k, id: eid(e.k), n: e.n, c: (C.co[e.k] || {}).c || '#94a3b8', stage: e.stage, goal: e.goal, next: e.next, now: e.now, msg: e.msg, never: e.never, box: box[e.k] })), sections: P.sections, x: B.x } : {}) })); access.owners[o.id] = o.print
     writeFileSync(new URL('../../src/lib/team-sign/access.json', import.meta.url), JSON.stringify(access) + '\n')
   }
   if (B) for (const f of readdirSync(outE)) if (!madeE.has(f)) rmSync(new URL(f, outE))
