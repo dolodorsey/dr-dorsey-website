@@ -3,13 +3,13 @@
 .page-head{padding-top:max(14px,env(safe-area-inset-top))}
 .portfolio-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-6px;font-weight:600}
 .portfolio-back .ic{width:22px;height:22px}
-.page-head h1{font:var(--h1);font-size:clamp(39px,11vw,68px);margin-top:10px;text-wrap:balance}
-.page-head p{margin-top:8px;color:var(--mute);font-size:16px}
-.page-body h2{font:var(--sect);font-size:28px;margin:30px 0 13px;scroll-margin-top:72px}
+.page-head h1{font:var(--h1);font-size:clamp(32px,9vw,60px);margin-top:2px;text-wrap:balance}
+.page-head p{margin-top:5px;color:var(--mute);font-size:16px}
+.page-body h2{font:var(--sect);font-size:23px;margin:20px 0 9px;scroll-margin-top:72px}
 .booking-page .page-body h2{scroll-margin-top:16px}
 .portfolio-page>.footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}
-.companies,.tickets{display:grid;gap:12px}
-.solid,.ghost{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 12px;border-radius:10px;font-weight:600;font-size:15.5px;line-height:1.15;text-align:center}
+.companies,.tickets{display:grid;gap:10px}
+.solid,.ghost{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:10px;font-weight:600;font-size:15.5px;line-height:1.15;text-align:center}
 .solid{background:var(--btn);color:var(--btn-ink)}
 .ghost{color:var(--on,#fff);border:1.5px solid color-mix(in srgb,var(--on,#fff) 45%,transparent)}
 .solid .ic,.ghost .ic{width:19px;height:19px}
@@ -19,27 +19,41 @@
 .jump::-webkit-scrollbar{display:none}
 .jump a{flex:none;display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid #dcb97099;color:#f3d9a2;font-weight:600}
 .jump+main section:first-child h2{margin-top:12px}
-.company{padding:16px;border-radius:var(--r);color:var(--on,#fff);background:radial-gradient(circle at 20% 24%,var(--c2),var(--c) 66%)}
-[data-company=goodfellas],[data-company=atf]{--on:#1a0c06}
-.company-top{display:grid;grid-template-columns:42% minmax(0,1fr);gap:18px;align-items:center;min-height:124px}
-.company-logo{position:relative;height:124px}
-.company-logo img{position:absolute;inset:4px 0;width:100%;height:116px;object-fit:contain}
-.company h3,.ticket h3{font:var(--sect);font-size:24px;text-wrap:balance}
-.company p{margin-top:5px;font-size:15px}
-.company-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.company-actions .solid{grid-column:1/-1}
-.company-actions .ghost:last-child:nth-child(2){grid-column:1/-1}
+/* Compact company cards: two across on a phone, four across on a wide screen */
+.explore-page .page-head h1{font-size:clamp(27px,8.1vw,56px);margin-top:2px}
+.explore-page .page-head p{margin-top:5px;font-size:15px}
+.explore-page .jump{padding-block:8px;margin-top:6px}
+.explore-page .page-body h2{scroll-margin-top:66px}
+.explore-page .page-body section:first-child h2{margin-top:6px}
+.companies{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.company{display:flex;flex-direction:column;min-width:0;padding:10px 10px 2px;border-radius:min(var(--r),14px);color:var(--on,#fff);background:radial-gradient(circle at 50% 22%,var(--c2),var(--c) 74%)}
+[data-company=goodfellas]{--on:#1a0c06}
+[data-company=atf] .company-logo img{inset:-4px 0;height:calc(100% + 8px)}
+.company-logo{position:relative;height:58px}
+.company-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.company h3{font:var(--sect);font-size:17px;line-height:1.1;margin:7px 0 8px;text-align:center}
+.ticket h3{font:var(--sect);font-size:20px;text-wrap:balance}
+.company-actions{display:flex;flex-wrap:wrap;justify-content:space-around;margin-top:auto}
+.company .solid{width:100%;min-height:44px;font-size:15px}
+.text-link{display:grid;place-items:center;min-height:44px;padding-inline:3px;font-weight:600;font-size:13.5px;white-space:nowrap}
+.company.wide{grid-column:1/-1;display:grid;grid-template-columns:74px minmax(0,1fr);column-gap:14px;padding:10px 12px 2px;background:radial-gradient(circle at 12% 40%,var(--c2),var(--c) 60%)}
+.company.wide .company-logo{grid-row:1/3;height:auto;margin-bottom:8px}
+.company.wide h3{text-align:left;font-size:20px;margin:4px 0 7px}
+.company.wide{align-content:center}
+.company.wide .company-actions{margin-top:0;justify-content:flex-start;column-gap:22px}
 
 /* RSVP tickets */
-.ticket{--n:11px;--stub:82px;color:#fff;background:radial-gradient(circle at 22% 20%,var(--c2),var(--c) 68%);border-radius:var(--r);-webkit-mask:radial-gradient(circle var(--n) at 0 calc(100% - var(--stub)),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% calc(100% - var(--stub)),#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 calc(100% - var(--stub)),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% calc(100% - var(--stub)),#0000 97%,#000) right/51% 100% no-repeat}
-.ticket-main{display:grid;grid-template-columns:38% minmax(0,1fr);gap:18px;align-items:center;min-height:142px;padding:16px 18px}
-.ticket-main img{width:100%;height:104px;object-fit:contain}
-.ticket-main p{margin-top:4px;font-size:15px;line-height:1.35}
+.ticket{--n:11px;--stub:64px;color:#fff;background:radial-gradient(circle at 22% 20%,var(--c2),var(--c) 68%);border-radius:var(--r);-webkit-mask:radial-gradient(circle var(--n) at 0 calc(100% - var(--stub)),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% calc(100% - var(--stub)),#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 calc(100% - var(--stub)),#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% calc(100% - var(--stub)),#0000 97%,#000) right/51% 100% no-repeat}
+.ticket-main{display:grid;grid-template-columns:38% minmax(0,1fr);gap:16px;align-items:center;min-height:98px;padding:11px 16px}
+.ticket-main img{width:100%;height:76px;object-fit:contain}
+.ticket-main p{margin-top:2px;font-size:14.5px;line-height:1.3}
 .ticket-stub{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;align-items:center;height:var(--stub);margin-inline:20px;border-top:2px dashed #ffffff80}
 
 @media(min-width:760px){
 .page-head,.page-body,.jump,.portfolio-page>.footer{padding-inline:36px}
-.companies,.tickets{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tickets{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.companies{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.company.wide{grid-column:span 2}
 }
-@media(min-width:1120px){.companies,.tickets{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:345px){.company-top,.ticket-main{gap:12px}.solid,.ghost{font-size:14px;padding-inline:6px}}
+@media(min-width:1120px){.tickets{grid-template-columns:repeat(3,minmax(0,1fr))}.company{padding:16px 16px 6px}.company-logo{height:96px}.company h3{font-size:22px}.company.wide{grid-template-columns:120px minmax(0,1fr);padding:16px 18px 6px}}
+@media(max-width:345px){.ticket-main{gap:12px}.text-link{font-size:13px;padding-inline:0}.solid,.ghost{font-size:14px;padding-inline:6px}}

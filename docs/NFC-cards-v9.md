@@ -12,3 +12,8 @@ Pages: /tap/{dorsey,kollective,sos,atf,good-times,sole-exchange}.html plus /tap/
 
 Checks: `node scripts/test-nfc-playback.cjs`.
 Fonts in `public/tap/fonts` are SIL Open Font License. Icons are Lucide (ISC).
+
+## Compact pass (2026-12-27, evening)
+- Phone cards are about half their earlier height. All phone sizing is in the "Phones: compact cards" block at the end of `card.css`.
+- Explore shows two companies across on a phone and four on a wide screen.
+- The American Track & Field logo is cut from the official crest (`assets/atf-brand.webp`), gold on oxblood.
