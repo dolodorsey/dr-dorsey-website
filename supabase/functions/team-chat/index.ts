@@ -23,7 +23,7 @@ Deno.serve(async (req) => {
   const text = await req.text(); if (text.length > 20000) return say({ ok: false, error: "That is too long to send." }, 413);
   let b: Record<string, unknown>; try { b = JSON.parse(text); if (!b || typeof b !== "object") throw 0; } catch { return say({ ok: false, error: "Not understood." }, 400); }
   const s = (v: unknown) => String(v ?? ""), action = s(b.action), link = s(b.link).toLowerCase(), id = s(b.id), token = s(b.token);
-  if (!["home", "count", "open", "send", "remove"].includes(action)) return say({ ok: false, error: "Not understood." }, 400);
+  if (!["home", "count", "open", "send", "remove", "texts"].includes(action)) return say({ ok: false, error: "Not understood." }, 400);
   const old = /^[0-9a-f]{48}$/.test(link), page = /^[0-9a-f]{32}$/.test(id) && /^[0-9a-f]{64}$/.test(token);
   if (!old && !page) return say({ ok: false, error: "This link does not work." }, 401);
   try {
