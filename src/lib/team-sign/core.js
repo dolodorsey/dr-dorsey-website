@@ -71,6 +71,8 @@ export async function handle(body, from) {
   const id = String(body?.id || ''), token = String(body?.token || ''), print = /^[0-9a-f]{64}$/.test(token) ? sha(token) : ''
   const own = Object.hasOwn(ACCESS.owners, id) && ACCESS.owners[id] === print, me = Object.hasOwn(ACCESS.people, id) && ACCESS.people[id].print === print
   if (!print || (!own && !me)) return bad('This link does not work.', 403)
+  // Team chat asks who a link belongs to. It only ever learns the page id it already sent, and whether it is Dr. Dorsey's.
+  if (body.action === 'who') return { status: 200, body: { id, owner: own } }
   return own ? owner(body) : teammate(id, body, from)
 }
 
