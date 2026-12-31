@@ -24,3 +24,10 @@ test('the server only tells chat whose link it is', () => {
   assert.match(core, /action === 'who'\) return \{ status: 200, body: \{ id, owner: own \} \}/)
   assert.ok(core.indexOf("return bad('This link does not work.', 403)") < core.indexOf("action === 'who'"), 'only after the link is checked')
 })
+test('text alerts never carry the message, a link or an unconfirmed number', () => {
+  const sql = read('supabase/migrations/20261231100000_team_chat_texts.sql')
+  const tick = sql.slice(sql.indexOf('function private.team_chat_text_tick'), sql.indexOf('create or replace function public.team_chat_do'))
+  assert.doesNotMatch(tick, /https?:|\/my\/|token|q\.body|m\.body/)
+  assert.match(sql, /k\.status = 'ok'/); assert.match(sql, /public\.contact_never/); assert.match(sql, /public\.sms_suppression/)
+  assert.match(read('supabase/functions/team-chat/index.ts'), /"remove", "texts"\]/)
+})
