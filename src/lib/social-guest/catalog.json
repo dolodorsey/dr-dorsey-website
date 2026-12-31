@@ -1,0 +1,173 @@
+[
+  {
+    "id": "d099540a-ec7f-4b0a-85e0-8864cd72174e",
+    "entity": "ATF — American Track & Field",
+    "entity_key": "american-track-field",
+    "platform": "instagram",
+    "handle": "@americantnf",
+    "bio": "American Track & Field — professional track & field built for athletes, teams and fans. 2027 season news, tryouts and partnerships.",
+    "profile_url": "https://www.instagram.com/americantnf/"
+  },
+  {
+    "id": "91846879-cc2a-4e54-a71b-b3815b50d25d",
+    "entity": "Casper Group",
+    "entity_key": "casper-group",
+    "platform": "instagram",
+    "handle": "@THECASPERGROUPWORLDWIDE",
+    "bio": "Casper Group | Food and hospitality concepts. Discover our brands and partnership opportunities.",
+    "profile_url": "https://instagram.com/thecaspergroupworldwide"
+  },
+  {
+    "id": "3666c87c-a45f-4ea3-9c9c-fe90ec987af0",
+    "entity": "Casper Group",
+    "entity_key": "casper-group",
+    "platform": "tiktok",
+    "handle": "@caspergroupworldwide",
+    "bio": "Casper Group | Food and hospitality concepts. Discover our brands and partnership opportunities.",
+    "profile_url": "https://www.tiktok.com/@caspergroupworldwide"
+  },
+  {
+    "id": "a8174ca3-466d-489c-a470-3bbeb337045f",
+    "entity": "Dr. Dorsey",
+    "entity_key": "dr-dorsey",
+    "platform": "instagram",
+    "handle": "@dolodorsey",
+    "bio": "Dr. Dolo Dorsey | Founder, The Kollective Hospitality Group. Business, culture, experiences and the next chapter.",
+    "profile_url": "https://instagram.com/dolodorsey"
+  },
+  {
+    "id": "52a87a33-8cd5-466b-8fc8-3f0f30db73d5",
+    "entity": "Dr. Dorsey",
+    "entity_key": "dr-dorsey",
+    "platform": "tiktok",
+    "handle": "@dolodorsey",
+    "bio": "Dr. Dolo Dorsey | Founder, The Kollective Hospitality Group. Business, culture, experiences and the next chapter.",
+    "profile_url": "https://www.tiktok.com/@dolodorsey"
+  },
+  {
+    "id": "dbd932a5-68be-43a4-88df-8fb406a254e7",
+    "entity": "FĚNYX",
+    "entity_key": "fenyx",
+    "platform": "instagram",
+    "handle": "@FENYXWORLD",
+    "bio": "FĚNYX — fashion rooted in reinvention. Discover the collection and follow the next chapter.",
+    "profile_url": "https://instagram.com/fenyxworld"
+  },
+  {
+    "id": "4af2f66c-9dfa-4cfa-b016-285ac18b2a2a",
+    "entity": "Good Times",
+    "entity_key": "good-times",
+    "platform": "instagram",
+    "handle": "@GOODTIMESWORLDWIDE",
+    "bio": "Discover Atlanta's good times. Events, experiences, entertainment and local finds — find your next plan.",
+    "profile_url": "https://instagram.com/goodtimesworldwide"
+  },
+  {
+    "id": "409ba523-7331-4978-af33-a492cd7feb74",
+    "entity": "Make Atlanta Great Again",
+    "entity_key": "make-atlanta-great-again",
+    "platform": "instagram",
+    "handle": "@makeatlanta.greatagain",
+    "bio": "A celebration of Atlanta's culture, history and future. Discover the movement and merchandise.",
+    "profile_url": "https://instagram.com/makeatlanta.greatagain"
+  },
+  {
+    "id": "08be7695-55ea-46ef-acf4-98f9152839b8",
+    "entity": "On Call",
+    "entity_key": "on-call",
+    "platform": "instagram",
+    "handle": "@oncall.allday",
+    "bio": "On Call All Day — convenient access to service professionals. Follow for launch updates and provider opportunities.",
+    "profile_url": "https://www.instagram.com/oncall.allday/"
+  },
+  {
+    "id": "85864e31-1a2c-475d-bab9-d3a9ca4be5c2",
+    "entity": "S.O.S.",
+    "entity_key": "s-o-s",
+    "platform": "instagram",
+    "handle": "@atlsuperheros",
+    "bio": "SUPERHEROS ON STANDBY • Atlanta roadside assistance. Tow, lockout, fuel, tire & jump support. Get help or join the Superhero network.",
+    "profile_url": "https://www.instagram.com/atlsuperheros/"
+  },
+  {
+    "id": "eb30ffb8-ed7f-4fb2-94e5-c90bc282d563",
+    "entity": "S.O.S.",
+    "entity_key": "s-o-s",
+    "platform": "instagram",
+    "handle": "@sos.atl",
+    "bio": "SUPERHEROS ON STANDBY • Atlanta roadside assistance. Tow, lockout, fuel, tire & jump support. Get help or join the Superhero network.",
+    "profile_url": "https://www.instagram.com/sos.atl/"
+  },
+  {
+    "id": "4b1caafa-15c0-467a-b8b7-c993f8a42006",
+    "entity": "S.O.S.",
+    "entity_key": "s-o-s",
+    "platform": "instagram",
+    "handle": "@superheros.onstandby",
+    "bio": "SUPERHEROS ON STANDBY • Atlanta roadside assistance. Tow, lockout, fuel, tire & jump support. Get help or join the Superhero network.",
+    "profile_url": "https://instagram.com/superheros.onstandby"
+  },
+  {
+    "id": "56146a87-8c16-4166-96dc-0f02a83df01d",
+    "entity": "S.O.S.",
+    "entity_key": "s-o-s",
+    "platform": "instagram",
+    "handle": "@superherosonstandby",
+    "bio": "SUPERHEROS ON STANDBY • Atlanta roadside assistance. Tow, lockout, fuel, tire & jump support. Get help or join the Superhero network.",
+    "profile_url": "https://www.instagram.com/superherosonstandby/"
+  },
+  {
+    "id": "bd667ece-9620-41a4-a1b0-16a77c83fdf0",
+    "entity": "Sole Exchange",
+    "entity_key": "sole-exchange",
+    "platform": "instagram",
+    "handle": "@THESOLEEXCHANGEWORLDWIDE",
+    "bio": "A national shoe drive connecting gently worn shoes with communities in need. Donate, volunteer or become a collection partner.",
+    "profile_url": "https://instagram.com/thesoleexchangeworldwide"
+  },
+  {
+    "id": "0668e25e-3656-4453-b8b8-cad9a1d474a2",
+    "entity": "Sole Exchange",
+    "entity_key": "sole-exchange",
+    "platform": "tiktok",
+    "handle": "@thesoleexchangeworldwide",
+    "bio": "A national shoe drive connecting gently worn shoes with communities in need. Donate, volunteer or become a collection partner.",
+    "profile_url": "https://www.tiktok.com/@thesoleexchangeworldwide"
+  },
+  {
+    "id": "52889014-3117-4dd6-93f4-daee8f647b2b",
+    "entity": "STUSH",
+    "entity_key": "stush",
+    "platform": "instagram",
+    "handle": "@STUSHUSA",
+    "bio": "STUSH — a culture-led clothing label. Discover collections, new drops and the world of STUSH.",
+    "profile_url": "https://instagram.com/stushusa"
+  },
+  {
+    "id": "abb195f1-924c-4eb1-a28d-889f8d1216f8",
+    "entity": "STUSH",
+    "entity_key": "stush",
+    "platform": "tiktok",
+    "handle": "@thestush",
+    "bio": "STUSH — a culture-led clothing label. Discover collections, new drops and the world of STUSH.",
+    "profile_url": "https://www.tiktok.com/@thestush"
+  },
+  {
+    "id": "74ad8b55-e8ae-4ed5-8d52-62946a745c6c",
+    "entity": "The Kollective",
+    "entity_key": "the-kollective",
+    "platform": "instagram",
+    "handle": "@KOLLECTIVEHOSPITALITY",
+    "bio": "The Kollective Hospitality Group — an independent portfolio of hospitality, culture, consumer brands and experiences.",
+    "profile_url": "https://instagram.com/kollectivehospitality"
+  },
+  {
+    "id": "424a82c5-3694-4a15-a7e7-99a080128498",
+    "entity": "The Kollective",
+    "entity_key": "the-kollective",
+    "platform": "tiktok",
+    "handle": "@thekollective.worldwide",
+    "bio": "The Kollective Hospitality Group — an independent portfolio of hospitality, culture, consumer brands and experiences.",
+    "profile_url": "https://www.tiktok.com/@thekollective.worldwide"
+  }
+]

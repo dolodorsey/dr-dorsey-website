@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Social account workspace | The Kollective</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#090b0f;color:#f5f7fa;font:15px system-ui,sans-serif}header{border-bottom:1px solid #2b303a;background:#101319}header div,main{max-width:980px;margin:auto;padding:22px}a{color:#a8caff}h1{font-size:24px;margin:0}h2{font-size:20px;margin-top:0}h3{font-size:15px;margin:0 0 10px}p{line-height:1.55;color:#c4ccd8}label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;background:#11151b;color:#fff;padding:12px;border:1px solid #404956;border-radius:9px}textarea{min-height:110px;resize:vertical}button{cursor:pointer;background:#e8bb58;color:#13110d;border:0;border-radius:9px;font-weight:700;padding:11px 15px;margin:10px 6px 0 0}button.secondary{background:#222b37;color:#f5f7fa}button:disabled{opacity:.45;cursor:not-allowed}.panel{background:#141920;border:1px solid #29313d;border-radius:14px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.small{font-size:12px;color:#9eabba}.error{color:#ffb0ac}.tag{display:inline-block;font-size:12px;color:#e8bb58;margin-top:4px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.record{border-top:1px solid #29313d;padding:10px 0;white-space:pre-wrap}.hide,[hidden]{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #e8bb58;outline-offset:3px}
+</style></head><body><header><div><h1>Social account workspace</h1></div></header><main><section class="panel" id="sign"><h2>Open your assigned accounts</h2><p>Use your existing private Kollective team link. Account access is granted separately by Dr. Dorsey. This workspace never asks for social-media passwords.</p><form id="auth"><label for="link">Private team link</label><input id="link" type="password" autocomplete="off" spellcheck="false" required placeholder="Paste the link Dr. Dorsey provided"><button>Open workspace</button></form></section><div id="status" role="status" aria-live="polite"></div><section id="workspace" hidden><div class="row"><button class="secondary" id="logout">Close session</button></div><h2>Assigned social accounts</h2><div id="accounts" class="grid"></div><section id="detail" class="panel" hidden></section></section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),el=(name,text)=>{const e=document.createElement(name);if(text!=null)e.textContent=text;return e},status=(m,bad=false)=>{$('status').textContent=m;$('status').className=bad?'error':''};
+let session=null,owner=false,current=null;
+const hex=u=>Array.from(new Uint8Array(u),x=>x.toString(16).padStart(2,'0')).join('');
+async function identity(value){
+ let link=value.trim();if(link.includes('://')){const u=new URL(link);if(!['thekollectivehospitality.com','www.thekollectivehospitality.com'].includes(u.hostname)||u.protocol!=='https:')throw Error('Use the original Kollective team link.');link=decodeURIComponent(u.pathname.split('/my/')[1]||'');}
+ link=link.toLowerCase();if(!/^[a-z0-9-]+-[a-z0-9]{12,24}$/.test(link))throw Error('Enter the full team link.');
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(link),'PBKDF2',false,['deriveBits']);
+ const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('kollective-team-pages-v1'),iterations:300000},key,384));
+ return {id:hex(b.slice(0,16)),token:hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kollective-sign-v1:'+hex(b.slice(16)))))};
+}
+async function api(m){if(!session)throw Error('Open your workspace first.');const r=await fetch('/api/social/guest',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({...m,...session})});const j=await r.json();if(!r.ok)throw Error(j.error||'Request failed.');return j}
+const add=(root,tag,text,cls)=>{const x=el(tag,text);if(cls)x.className=cls;root.append(x);return x};
+const btn=(root,text,fn,secondary=false)=>{const b=add(root,'button',text,secondary?'secondary':'');b.type='button';b.onclick=()=>Promise.resolve(fn()).catch(e=>status(e.message,true));return b};
+function field(root,name,kind='input',initial=''){const l=add(root,'label',name),x=el(kind);x.id='f-'+Math.random().toString(36).slice(2);l.htmlFor=x.id;x.value=initial;root.append(x);return x}
+async function openAccount(id){
+ const j=await api({action:'get',account:id});current=j.account;const a=current,d=$('detail');d.replaceChildren();d.hidden=false;history.replaceState(null,'','#account='+encodeURIComponent(a.id));
+ add(d,'h2',a.entity+' — '+a.handle);add(d,'div',a.platform.toUpperCase()+' · '+a.role,'tag');
+ const link=add(d,'a','Open public profile');link.href=a.profile_url;link.target='_blank';link.rel='noreferrer noopener';
+ add(d,'h3','Proposed bio');add(d,'p',a.bio+' (Draft for review.)');
+ add(d,'h3','Account instructions and approved content');add(d,'p',a.brief?.text||'No account brief has been approved yet.');
+ if(owner){
+  const brief=field(d,'Edit account instructions / approved copy','textarea',a.brief?.text||'');
+  btn(d,'Save brief',async()=>{await api({action:'brief',account:a.id,text:brief.value});await openAccount(a.id);status('Brief saved.');});
+  add(d,'h3','Account-specific team access');add(d,'p','Paste the teammate’s existing private link. This grants only this workspace, not access to the social media platform.');
+  const member=field(d,'Teammate private link');member.type='password';member.autocomplete='off';const role=field(d,'Access level','select');for(const [v,t] of [['review','Read only'],['work','Work and report']]){const o=el('option',t);o.value=v;role.append(o)}
+  for(const action of ['grant','revoke'])btn(d,action==='grant'?'Grant selected account':'Revoke selected account',async()=>{const person=await identity(member.value);member.value='';await api({action,account:a.id,member:person.id,role:role.value});await openAccount(a.id);status(action==='grant'?'Account access granted.':'Account access revoked.');},action==='revoke');
+  const grants=Object.entries(a.grants||{});add(d,'p',grants.length+' explicit grant(s). No automatic grants from team membership.','small');
+ }else if(a.role==='work'){
+  const report=field(d,'Completion / outcome','textarea'),proof=field(d,'Proof link (optional)');
+  btn(d,'Save report',async()=>{await api({action:'report',account:a.id,text:report.value,proof:proof.value});await openAccount(a.id);status('Report saved.');});
+ }
+ add(d,'h3','Reports');const reports=a.reports||[];if(!reports.length)add(d,'p','No reports yet.','small');for(const r of reports.slice().reverse()){const block=add(d,'div',r.text,'record');add(block,'div',new Date(r.at).toLocaleString(),'small');if(r.proof){const p=add(block,'a','View proof');p.href=r.proof;p.target='_blank';p.rel='noreferrer noopener';}}
+ d.scrollIntoView({block:'start'});
+}
+$('auth').onsubmit=async ev=>{ev.preventDefault();status('Checking access…');try{session=await identity($('link').value);$('link').value='';const j=await api({action:'list'});owner=j.owner;$('sign').hidden=true;$('workspace').hidden=false;const root=$('accounts');root.replaceChildren();for(const a of j.accounts){const card=add(root,'article',null,'panel');add(card,'h3',a.entity);add(card,'p',a.platform+' · '+a.handle);btn(card,'Open account',()=>openAccount(a.id));}if(!j.accounts.length)add(root,'p','No social accounts have been assigned to your guest link yet.');status('');const id=new URLSearchParams(location.hash.slice(1)).get('account');if(id&&j.accounts.some(a=>a.id===id))await openAccount(id)}catch(e){session=null;status(e.message,true)}};
+$('logout').onclick=()=>{session=null;owner=false;current=null;$('workspace').hidden=true;$('detail').replaceChildren();$('detail').hidden=true;$('accounts').replaceChildren();$('sign').hidden=false;$('link').value='';history.replaceState(null,'',location.pathname);status('Session closed.');};
+</script></body></html>
