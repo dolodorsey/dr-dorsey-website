@@ -177,7 +177,7 @@ function PhotoPlaceholder({ name }: { name: string }) {
       aria-label={approved ? `${name} team portrait` : `${name} temporary placeholder portrait`}
       style={placeholderStyle(name)}
     >
-      {!approved ? <small>TEMPORARY PLACEHOLDER</small> : null}
+      {!approved ? <small>Photo coming soon</small> : null}
       {!approved ? <span className={styles.initialBadge}>{initials(name)}</span> : null}
     </div>
   );

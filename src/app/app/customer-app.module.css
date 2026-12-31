@@ -2,7 +2,7 @@
   min-height: 100dvh;
   background: #050505;
   color: #fff;
-  font-family: Inter, sans-serif;
+  font-family: var(--type-text);
 }
 
 .appFrame {
@@ -46,7 +46,7 @@
   animation: emblemFloat 4.8s ease-in-out infinite;
 }
 .emblem img { width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 5px 12px rgba(216,176,76,.2)); }
-.brandName { font-family: Manrope, sans-serif; font-weight: 900; letter-spacing: .18em; font-size: 13px; }
+.brandName { font-family: var(--type-sans); font-weight: 900; letter-spacing: .18em; font-size: 13px; }
 .location { display: flex; align-items: center; gap: 4px; color: #7d7d7d; margin: 5px 0 0 40px; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
 .headerActions { display: flex; gap: 9px; }
 .iconButton, .installMini {
@@ -143,7 +143,7 @@
   letter-spacing: .16em;
   text-transform: uppercase;
 }
-.heroCopy h1 { margin: 10px 0 12px; max-width: 540px; font: 900 clamp(38px, 10vw, 62px)/.96 Manrope, sans-serif; letter-spacing: -.055em; text-shadow: 0 8px 32px rgba(0,0,0,.55); }
+.heroCopy h1 { margin: 10px 0 12px; max-width: 540px; font: 900 clamp(38px, 10vw, 62px)/.96 var(--type-sans); letter-spacing: -.055em; text-shadow: 0 8px 32px rgba(0,0,0,.55); }
 .heroCopy > span { display: block; max-width: 520px; color: #d2d2d2; font-size: 14px; line-height: 1.55; text-shadow: 0 4px 18px rgba(0,0,0,.65); }
 .heroAction {
   margin-top: 22px;
@@ -163,7 +163,7 @@
 }
 
 .sectionHeading { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 14px; }
-.sectionHeading h2 { margin: 5px 0 0; font: 800 25px/1.05 Manrope, sans-serif; letter-spacing: -.04em; }
+.sectionHeading h2 { margin: 5px 0 0; font: 800 25px/1.05 var(--type-sans); letter-spacing: -.04em; }
 .sectionHeading button { border: 0; background: transparent; color: #d8b04c; font-size: 9px; font-weight: 900; letter-spacing: .13em; cursor: pointer; }
 .quickGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
 .quickGrid button, .quickGrid a {
@@ -210,20 +210,20 @@
 .eventImage span { background: #d8b04c; color: #060606; border-radius: 99px; padding: 7px 9px; font-size: 8px; font-weight: 900; letter-spacing: .1em; }
 .eventBody { padding: 14px 15px 16px; }
 .eventBody p { margin: 0; color: #d8b04c; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; }
-.eventBody h3 { margin: 7px 0 10px; font: 800 18px/1.08 Manrope, sans-serif; letter-spacing: -.025em; }
+.eventBody h3 { margin: 7px 0 10px; font: 800 18px/1.08 var(--type-sans); letter-spacing: -.025em; }
 .eventBody > span, .eventListCard > div > span { display: flex; align-items: center; gap: 5px; color: #888; font-size: 10px; }
 
 .brandGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .brandCard { min-width: 0; border: 1px solid #242424; border-radius: 20px; background: #111; color: #fff; padding: 10px 10px 15px; text-decoration: none; }
 .brandVisual { height: 156px; border-radius: 14px; display: grid; place-items: center; background: radial-gradient(circle at top right, #382b0d, #0b0b0b 56%); background-size: cover; background-position: center; margin-bottom: 12px; overflow: hidden; }
 .brandVisual img { width: 68%; height: 68%; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
-.brandVisual > span { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 19px; background: #d8b04c; color: #080808; font: 900 25px Manrope, sans-serif; }
-.brandCard h3 { margin: 5px 2px 0; font: 800 17px/1.1 Manrope, sans-serif; letter-spacing: -.025em; }
+.brandVisual > span { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 19px; background: #d8b04c; color: #080808; font: 900 25px var(--type-sans); }
+.brandCard h3 { margin: 5px 2px 0; font: 800 17px/1.1 var(--type-sans); letter-spacing: -.025em; }
 .brandCard > p { margin-left: 2px; }
 .dataNotice { margin: -8px 0 0; color: #777; font-size: 11px; line-height: 1.5; }
 
 .pageIntro { padding: 26px 4px 4px; }
-.pageIntro h1 { margin: 10px 0 14px; max-width: 600px; font: 900 clamp(38px, 10vw, 58px)/.97 Manrope, sans-serif; letter-spacing: -.055em; }
+.pageIntro h1 { margin: 10px 0 14px; max-width: 600px; font: 900 clamp(38px, 10vw, 58px)/.97 var(--type-sans); letter-spacing: -.055em; }
 .pageIntro > span { display: block; color: #999; font-size: 14px; line-height: 1.6; max-width: 560px; }
 .filterRow { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-top: -16px; }
 .filterRow::-webkit-scrollbar { display: none; }
@@ -243,19 +243,19 @@
   text-decoration: none;
 }
 .eventListImage { height: 96px; border-radius: 13px; background: radial-gradient(circle at top right, #3b2d0f, #090909); background-size: cover; background-position: center; }
-.eventListCard h2, .entityCard h2 { margin: 5px 0 8px; font: 800 17px/1.08 Manrope, sans-serif; letter-spacing: -.025em; }
+.eventListCard h2, .entityCard h2 { margin: 5px 0 8px; font: 800 17px/1.08 var(--type-sans); letter-spacing: -.025em; }
 .eventListCard small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 8px; color: #696969; font-size: 10px; line-height: 1.45; }
 .eventListCard > svg, .entityCard > svg { color: #d8b04c; }
 .entityCard { grid-template-columns: 76px minmax(0, 1fr) 20px; padding: 11px; }
 .entityLogo { height: 76px; border-radius: 16px; display: grid; place-items: center; background: radial-gradient(circle at top right, #392b0e, #090909); background-size: cover; background-position: center; overflow: hidden; }
 .entityLogo img { width: 70%; height: 70%; object-fit: contain; }
-.entityLogo span { font: 900 24px Manrope, sans-serif; color: #d8b04c; }
+.entityLogo span { font: 900 24px var(--type-sans); color: #d8b04c; }
 .entityCard > div:nth-child(2) > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #7e7e7e; font-size: 11px; line-height: 1.45; }
 
 .profileHero { border: 1px solid #292929; border-radius: 26px; padding: 26px 22px; background: radial-gradient(circle at 80% 0%, rgba(216,176,76,.25), transparent 17rem), #101010; }
 .profileMark { width: 68px; height: 68px; display: grid; place-items: center; border-radius: 22px; background: #090909; color: transparent; font-size: 0; margin-bottom: 28px; overflow: hidden; border: 1px solid rgba(216,176,76,.34); animation: emblemFloat 5.4s ease-in-out infinite; }
 .profileMark img { width: 78%; height: 78%; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(216,176,76,.18)); }
-.profileHero h1 { margin: 10px 0 14px; font: 900 38px/.98 Manrope, sans-serif; letter-spacing: -.055em; }
+.profileHero h1 { margin: 10px 0 14px; font: 900 38px/.98 var(--type-sans); letter-spacing: -.055em; }
 .profileHero > span:last-child { display: block; color: #8a8a8a; font-size: 13px; line-height: 1.6; }
 .installCard, .profileLink { width: 100%; display: flex; align-items: center; gap: 14px; padding: 17px; border: 1px solid #292929; border-radius: 18px; background: #111; color: #fff; text-align: left; text-decoration: none; cursor: pointer; }
 .installCard { background: #d8b04c; color: #080808; border-color: #d8b04c; }
@@ -269,7 +269,7 @@
 .loader { width: 34px; height: 34px; border: 3px solid #262626; border-top-color: #d8b04c; border-radius: 50%; animation: spin .8s linear infinite; }
 .loadingState p { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 .errorState svg { color: #d8b04c; }
-.errorState h1 { color: #fff; margin: 14px 0 8px; font: 900 34px/1 Manrope, sans-serif; letter-spacing: -.05em; }
+.errorState h1 { color: #fff; margin: 14px 0 8px; font: 900 34px/1 var(--type-sans); letter-spacing: -.05em; }
 .errorState p { max-width: 360px; line-height: 1.6; }
 .errorState button { margin-top: 14px; border: 0; border-radius: 99px; background: #d8b04c; color: #080808; padding: 12px 17px; font-weight: 900; }
 .emptyState { border: 1px dashed #323232; border-radius: 18px; padding: 28px; text-align: center; color: #777; font-size: 12px; }

@@ -40,16 +40,16 @@
 }
 
 .actionBar strong {
-  font: 800 24px/1 Manrope, Inter, sans-serif;
+  font: 800 24px/1 var(--type-sans);
   color: #f0d37e;
 }
 
 .actionBar span {
   margin-top: 7px;
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
   color: rgba(255, 255, 255, 0.55);
   line-height: 1.45;
 }
@@ -83,26 +83,26 @@
 .currentBandHead p {
   margin: 0 0 10px;
   color: #f0d37e;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
 }
 
 .currentBandHead h2 {
   margin: 0;
-  font: 800 clamp(42px, 5vw, 72px)/0.92 Manrope, Inter, sans-serif;
-  letter-spacing: -0.055em;
+  font: 800 clamp(42px, 5vw, 72px)/1 var(--type-sans);
+  letter-spacing: -.028em;
 }
 
 .currentBandHead > a {
   flex-shrink: 0;
   color: #f0d37e;
   text-decoration: none;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
 }
 
 .currentGrid {
@@ -141,27 +141,27 @@
 .currentCopy small {
   display: block;
   color: #d8b04c;
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
 }
 
 .currentCopy strong {
   display: block;
   margin-top: 8px;
-  font: 800 clamp(23px, 2.2vw, 32px)/0.95 Manrope, Inter, sans-serif;
-  letter-spacing: -0.04em;
+  font: 800 clamp(23px, 2.2vw, 32px)/1 var(--type-sans);
+  letter-spacing: -.028em;
 }
 
 .currentCopy span {
   display: block;
   margin-top: 16px;
   color: rgba(255, 255, 255, 0.55);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
 }
 
 .bookPromo {
@@ -207,15 +207,6 @@
   filter: drop-shadow(0 30px 38px rgba(0, 0, 0, 0.72));
 }
 
-.bookVisual img {
-  position: relative;
-  z-index: 2;
-  max-width: min(340px, 78%);
-  max-height: 475px;
-  object-fit: contain;
-  filter: drop-shadow(0 30px 38px rgba(0, 0, 0, 0.72));
-  transform: rotate(-3deg);
-}
 
 .bookCopy {
   padding: clamp(58px, 7vw, 100px) clamp(34px, 6vw, 94px);
@@ -226,16 +217,16 @@
 
 .bookCopy > span,
 .bookPrice {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
   color: #f0d37e;
 }
 
 .bookCopy h2 {
-  font: 800 clamp(46px, 5.6vw, 78px)/0.9 Manrope, Inter, sans-serif;
-  letter-spacing: -0.055em;
+  font: 800 clamp(46px, 5.6vw, 78px)/1 var(--type-sans);
+  letter-spacing: -.028em;
   margin: 15px 0 22px;
 }
 
@@ -261,10 +252,10 @@
 .lineButton {
   padding: 14px 18px;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 10px;
-  font-weight: 800;
+  text-transform:none;
+  letter-spacing:0;
+  font-size: 15px;
+  font-weight:600;
 }
 
 .goldButton {
@@ -296,7 +287,7 @@
 }
 
 .compactAccessGrid span {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .compactAccessButtons {
@@ -373,9 +364,6 @@
     width: min(330px, 80%);
   }
 
-  .bookVisual img {
-    max-height: 380px;
-  }
 
   .bookCopy {
     padding: 45px 25px 60px;
@@ -417,3 +405,29 @@
     font-size: 43px;
   }
 }
+
+
+/* ---------- Enterprise type pass ---------- */
+.actionBar strong{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.actionBar span{font-size:15px;font-weight:450;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.72)}
+.actionBar a{min-height:112px}
+.currentBandHead p,.currentCopy small,.bookCopy>span,.bookPrice{font-size:16px;font-weight:550;letter-spacing:0;text-transform:none}
+.currentBandHead>a,.currentCopy span,.goldButton,.lineButton{font-size:16px;font-weight:650;letter-spacing:0;text-transform:none}
+.goldButton,.lineButton{padding:16px 22px}
+.goldButton:hover{background:#f3d67d}.lineButton:hover{border-color:#f3d67d;color:#f3d67d}
+.currentCopy{padding:20px 20px 22px}
+.currentCopy strong{font-weight:700;line-height:1.05;letter-spacing:-.03em}
+.currentCopy span{color:#f0d37e}
+.currentBandHead h2,.bookCopy h2,.compactSectionHead h2,.compactAccess h2{font-weight:700;line-height:1.02;letter-spacing:-.04em}
+.compactSectionHead h2{font-size:clamp(42px,6vw,104px)}
+.bookCopy p{color:rgba(255,255,255,.76);font-size:18px}
+.compactAccessGrid b{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.compactAccessGrid span{font-size:16px;color:rgba(255,255,255,.7)}
+/* The film is landscape. A portrait frame left more than half of it empty. */
+.bookFilm{width:min(100%,560px);aspect-ratio:16/10}
+.bookVisual::after{display:none}
+.bookFilm{border:1px solid rgba(240,211,126,.3)}
+/* An odd number of links leaves no empty grey cell. */
+.compactAccessGrid a:last-child:nth-child(odd){grid-column:1/-1}
+.currentGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.compactAccess h2+p{margin-top:24px}

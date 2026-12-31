@@ -3,7 +3,7 @@
   --gold2: #efd492;
   min-height: 100vh;
   color: #f4efe6;
-  font-family: var(--font-geist), Arial, sans-serif;
+  font-family: var(--type-text);
 }
 
 .nav {
@@ -38,10 +38,10 @@
 }
 
 .nav div a {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
 }
 
 .hero {
@@ -54,17 +54,17 @@
 .kicker {
   margin: 0 0 16px;
   color: var(--gold2);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
 }
 
 .hero h1 {
   max-width: 1180px;
   margin-inline: auto;
-  font: 400 clamp(52px, 7.4vw, 118px) / 0.84 Georgia, serif;
-  letter-spacing: -0.06em;
+  font: 400 clamp(52px, 7.4vw, 118px) / 1 var(--type-serif);
+  letter-spacing: -.028em;
 }
 
 .hero h1 em {
@@ -76,7 +76,7 @@
   max-width: 640px;
   margin: 26px auto 0;
   color: #ffffff9c;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.75;
 }
 
@@ -111,18 +111,18 @@
 .footer p {
   margin: 0;
   color: #ffffff7a;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
 }
 
 .footer a {
   color: var(--gold);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
   text-decoration: none;
 }
 
@@ -150,3 +150,6 @@
     text-align: center;
   }
 }
+
+/* Crop the square logo file to the mark. */
+.navLogo,.footerLogo{width:132px;height:50px;max-width:none;object-fit:cover;mix-blend-mode:screen}

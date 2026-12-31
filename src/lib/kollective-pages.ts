@@ -243,9 +243,9 @@ export const kollectivePages: Record<string, KollectivePage> = {
   events: {
     eyebrow: 'CURRENT CULTURE',
     title: 'What is moving now.',
-    description: 'The current promoted season: Black Ball, Snow Ball, Santa in Atlanta and Champagne Ball.',
-    intro: 'The current season: Black Ball, Snow Ball, Santa in Atlanta and Champagne Ball.',
-    facts: [['NOV 21', 'Black Ball'], ['DEC 19', 'Snow Ball'], ['DEC 22', 'Santa in Atlanta'], ['DEC 31', 'Champagne Ball']],
+    description: 'The current promoted season: Santa in Atlanta and Champagne Ball.',
+    intro: 'The current season: Santa in Atlanta and Champagne Ball.',
+    facts: [['DEC 22', 'Santa in Atlanta'], ['DEC 31', 'Champagne Ball']],
     sections: [
       { title: 'The current season', body: ['Use the official event listing for current time, location, availability, and ticket terms.'], links: [['Black Ball · Nov 21', 'https://black-ball.eventbrite.com'], ['All current events', '/events']] },
       { title: 'Complete live calendar', body: ['111ATL and GOOD TIMES remain the public hubs for current experiences, reservations, and discovery.'], links: [['111ATL', 'https://111atl.com'], ['GOOD TIMES', 'https://www.thegoodtimesworldwide.com']] },

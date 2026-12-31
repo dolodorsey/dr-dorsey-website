@@ -35,7 +35,7 @@ export default function InnerCircleBrief(){
   }
 
   return (
-    <main style={{minHeight:'100vh',padding:'90px 20px',background:'#080706',color:'#f5f0e8',fontFamily:'Arial,sans-serif'}}>
+    <main style={{minHeight:'100vh',padding:'90px 20px',background:'#080706',color:'#f5f0e8',fontFamily:'var(--type-text)'}}>
       <section style={{width:'min(720px,100%)',margin:'0 auto',border:'1px solid rgba(255,255,255,.15)',borderRadius:22,padding:'clamp(28px,5vw,50px)',background:'linear-gradient(180deg,#11100e,#090807)'}}>
         <a href="/inner-circle" style={{color:'#d7c49a',textDecoration:'none',fontSize:11,letterSpacing:2,textTransform:'uppercase'}}>← The Inner Circle</a>
         <p style={{margin:'36px 0 10px',fontSize:10,letterSpacing:2.5,textTransform:'uppercase',color:'#d7c49a'}}>Venue operator intelligence</p>

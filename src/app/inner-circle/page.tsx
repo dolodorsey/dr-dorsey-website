@@ -94,7 +94,7 @@ export default function InnerCirclePage(){
         <div className={styles.heroShade} />
         <div className={styles.heroCopy}>
           <span className={styles.kicker}>THE INNER CIRCLE / VENUE REVENUE ECOSYSTEM</span>
-          <h1>MORE VALUE.<br/>SAME FOUR WALLS.</h1>
+          <h1>More value.<br/>Same four walls.</h1>
           <p>
             One front door into the platforms and operating companies that can activate underused
             venue assets, improve guest experience, create media, add commerce, expand food and

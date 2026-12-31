@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import "./type.css";
 import "./globals.css";
 import "./kollective-surface.css";
 import "./founder-hero-polish.css";

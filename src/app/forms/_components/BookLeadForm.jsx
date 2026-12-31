@@ -74,7 +74,7 @@ function Shell({ children }) {
   return <main style={{ minHeight: '100vh', position: 'relative', padding: '90px 20px', display: 'grid', placeItems: 'center', color: '#fff' }}><div style={{ position: 'fixed', inset: 0, background: `linear-gradient(rgba(0,0,0,.76),rgba(0,0,0,.88)),url(${BG_IMG}) center/cover`, zIndex: -1 }} /><section style={{ width: 'min(580px,100%)', padding: 'clamp(28px,5vw,48px)', border: '1px solid rgba(255,255,255,.15)', borderRadius: 20, background: 'rgba(0,0,0,.56)', backdropFilter: 'blur(24px)', boxShadow: '0 24px 90px rgba(0,0,0,.55)' }}>{children}</section></main>;
 }
 
-const titleStyle = { fontFamily: "'Cormorant Garamond',serif", fontSize: 'clamp(34px,6vw,54px)', fontWeight: 400, lineHeight: 1, margin: '0 0 12px' };
+const titleStyle = { fontFamily: 'var(--type-serif)', fontSize: 'clamp(34px,6vw,54px)', fontWeight: 400, lineHeight: 1, margin: '0 0 12px' };
 const copyStyle = { color: 'rgba(255,255,255,.72)', lineHeight: 1.65, margin: 0 };
 const labelStyle = { display: 'block', marginBottom: 8, fontSize: 11, letterSpacing: 2, textTransform: 'uppercase', color: 'rgba(255,255,255,.9)', fontWeight: 600 };
 const submitButton = { width: '100%', marginTop: 28, padding: '16px 24px', border: 0, borderRadius: 8, background: ACCENT, color: '#080604', fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', cursor: 'pointer' };
