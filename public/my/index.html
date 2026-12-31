@@ -291,7 +291,8 @@ details.more>summary::before{content:"▸ ";color:var(--mute)}details.more[open]
 </head>
 <body>
 <div class="wrap" id="app"><div class="empty">Opening your dashboard…</div></div>
-<script src="/my/phone.js?v=1"></script>
+<script src="/my/phone.js?v=2"></script>
+<script src="/my/chat.js?v=1"></script>
 <script>
 (function () {
 "use strict";
@@ -327,7 +328,7 @@ const viewed = () => window.parent === window ? Promise.resolve(false) : new Pro
   window.addEventListener("message", e => { if (e.source === window.parent && HOME.includes(e.origin) && e.data === "kollective-view-yes") { clearTimeout(t); ok(true); } });
   HOME.forEach(o => { try { window.parent.postMessage("kollective-view", o); } catch (_) {} });
 });
-let P = null, C = null, who = "", co = "", tab = "today", lane = 0, D = null, open = "", htab = "week", saveOk = true;
+let P = null, C = null, who = "", co = "", tab = "today", lane = 0, D = null, open = "", htab = "week", room = "", CH = null, saveOk = true;
 
 /* ---------- where typed things save: this browser, one entry per person ---------- */
 const KEY = () => "kollective.team.v1." + slug(who);
@@ -403,7 +404,7 @@ function bandHTML() {
     <div class="meta"><div class="ring">${ring(p)}<small>${checkDone()} of ${checkAll} done today</small></div><div class="when"><b>${esc(d)}</b><span id="sync"></span></div></div></header>`;
 }
 function coBar() {
-  return `<nav class="cos" aria-label="Companies"><button type="button" class="cob ${co ? "" : "on"}" aria-pressed="${!co}" data-co="" style="--c:#f2b93b"><b>My week</b><small>${plural(seats().length, "company", "companies")}</small></button>${seats().map(s => `<button type="button" class="cob ${s.e === co ? "on" : ""}" aria-pressed="${s.e === co}" data-co="${s.e}" style="--c:${col(s.e)}"><b>${esc(ent(s.e).n)}</b><small>${s.l ? LV[s.l][0] : "Level to be set"}</small></button>`).join("")}</nav>`;
+  return `<nav class="cos" aria-label="Companies"><button type="button" class="cob ${co || htab === "chat" ? "" : "on"}" aria-pressed="${!co && htab !== "chat"}" data-co="" style="--c:#f2b93b"><b>My week</b><small>${plural(seats().length, "company", "companies")}</small></button>${LOOK ? "" : `<button type="button" class="cob ${!co && htab === "chat" ? "on" : ""}" aria-pressed="${!co && htab === "chat"}" data-chat="${co}" style="--c:#22d3ee"><b>Chat</b><small>${co ? "Message this team" : "Message your team"}</small></button>`}${seats().map(s => `<button type="button" class="cob ${s.e === co ? "on" : ""}" aria-pressed="${s.e === co}" data-co="${s.e}" style="--c:${col(s.e)}"><b>${esc(ent(s.e).n)}</b><small>${s.l ? LV[s.l][0] : "Level to be set"}</small></button>`).join("")}</nav>`;
 }
 function focusHTML() {
   const f = (C.focus || {})[co || "all"]; if (!f && !co) return "";
@@ -454,7 +455,7 @@ function todayView() {
   const dp = (M().dept || {})[bid(co)] || s.dp || [], ro = s.ro || [], b = P.box && s.l && s.l < 3 ? kb("week", co) : "";
   return `<div class="cols"><div class="view">${assignedHTML(co)}${pn("stand", "--c-open", "Where " + e.n + " stands", esc(e.stage), ul(e.now) + `<div class="sub">What comes first</div>` + ul(e.next) + `<p style="margin:12px 0 0"><b>Goal:</b> ${esc(e.goal)}</p>`)}${schedule()}</div>
     <div class="view">${pn("lvl", col(co), "Your level", s.l ? LV[s.l][0] : "", s.l ? `<p style="margin:4px 0 0">${LV[s.l][0]} ${LV[s.l][1].toLowerCase()}.${state(s) ? " " + state(s) + "." : ""}</p><div class="btns" style="margin-top:10px"><button type="button" class="opt" data-tab="plan">Read the ${LV[s.l][0]} instructions</button></div>` : `<div class="empty">${state(s)}.</div>`) + (ro.length ? pn("role", "--c-open", ro.length > 1 ? "Your roles" : "Your role", "", `<div class="chips" style="margin-top:6px">${ro.map(x => `<span class="mchip">${esc(x)}</span>`).join("")}</div>`) : "") + (dp.length ? pn("dept", "--c-week", "Your departments", "", `<div class="chips" style="margin-top:6px">${dp.map(x => `<span class="mchip">${esc(x)}</span>`).join("")}</div>`) : "")}
-    ${pn("team", "--c-links", "Your " + e.n + " team", ms.length || "", ms.length ? `<div class="chips" style="margin-top:6px">${ms.map(x => `<span class="mchip">${esc(x.p)}</span>`).join("")}</div>` : `<div class="empty">Nobody else is assigned here yet.</div>`)}${checklist()}</div></div>${b}`;
+    ${pn("team", "--c-links", "Your " + e.n + " team", ms.length || "", ms.length ? `<div class="chips" style="margin-top:6px">${ms.map(x => `<span class="mchip">${esc(x.p)}</span>`).join("")}</div>${LOOK ? "" : `<div class="btns" style="margin-top:12px"><button type="button" class="opt" data-chat="${co}">Message this team</button></div>`}` : `<div class="empty">Nobody else is assigned here yet.</div>`)}${checklist()}</div></div>${b}`;
 }
 
 /* ---------- outreach ---------- */
@@ -527,41 +528,44 @@ function tabsHTML() {
   const sub = { today: "Assigned work and team", outreach: late ? `<em>${late} past due</em>` : plural(d.length, "follow-up") + " due", plan: s.l ? "For " + LV[s.l][0] : "Level to be set", score: s.l ? "Today and this week" : "Level to be set", social: "Share and engage", close: D.close[today()] ? "Saved today" : "End of day", info: "Folders and links" };
   return `<nav class="tabs" aria-label="Sections">${TABS.map(([id, l, c]) => `<button type="button" class="tab ${tab === id ? "on" : ""}" aria-pressed="${tab === id}" data-tab="${id}" style="--c:var(${c})"><b>${l}</b><small>${sub[id]}</small></button>`).join("")}</nav>`;
 }
-const HOMES = [["week", "My week", "home", "#f2b93b"], ["cos", "Companies", "grid", "#60a5fa"], ["meet", "Meetings", "cal", "#fbbf24"], ["close", "Close out", "check", "#f87171"]];
+const HOMES = [["week", "My week", "home", "#f2b93b"], ["cos", "Companies", "grid", "#60a5fa"], ["chat", "Chat", "chat", "#22d3ee"], ["meet", "Meetings", "cal", "#fbbf24"], ["close", "Close out", "check", "#f87171"]];
 const ICON = { today: "flag", outreach: "phone", plan: "book", score: "chart", social: "share", close: "check", info: "link" }, HEX = { today: "#3b82f6", outreach: "#f2b93b", plan: "#34d399", score: "#a78bfa", social: "#f472b6", close: "#f87171", info: "#2dd4bf" };
+const chatB = k => LOOK ? "" : `<button type="button" class="kp-act kc-go" data-chat="${k}" aria-label="Team chat">${KP.ico("chat", 22)}Chat</button>`;
 const LOGO = () => co === "sos" ? `<img src="/team-dashboard/sos-logo.webp" alt="S.O.S.">` : co ? `<b class="mono" style="--co:${col(co)}">${esc(mono(ent(co).n))}</b>` : `<img src="/my/logo.png" alt="The Kollective">`;
 const lateIn = k => due(k).filter(x => x.next < today()).length;
 /* The phone layout: Back and the company at the top, sections along the bottom, everything else under More. */
 function phoneHTML() {
   const p = Math.round(checkDone() / checkAll * 100), s = co && seat(co), n = co ? due(co).length : 0, d = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: TZ });
-  const top = co ? KP.bar({ back: 1, c: col(co), k: ent(co).n, t: TABS.find(t => t[0] === tab)[1], pick: "data-sheet=\"co\"" }) : KP.bar({ back: htab !== "week" || NAV.deep(), logo: "/my/logo.png", k: "The Kollective · " + who, t: HOMES.find(h => h[0] === htab)[1], pick: "data-sheet=\"co\"" });
+  const top = co ? KP.bar({ back: 1, c: col(co), k: ent(co).n, t: TABS.find(t => t[0] === tab)[1], pick: "data-sheet=\"co\"", right: chatB(co) }) : htab === "chat" ? KP.bar({ back: 1, c: CH ? CH.color(room) : "#22d3ee", k: room ? "Chat" : "The Kollective · " + who, t: (CH && CH.name(room)) || "Chat" }) : KP.bar({ back: htab !== "week" || NAV.deep(), logo: "/my/logo.png", k: "The Kollective · " + who, t: HOMES.find(h => h[0] === htab)[1], pick: "data-sheet=\"co\"" });
   const hero = co && tab === "today" ? KP.hero({ c: col(co), logo: LOGO(), t: ent(co).n, s: (s.l ? `<b>${LV[s.l][0]}.</b> ${LV[s.l][1]}` : esc(state(s))) + (s.l && state(s) ? `<br>${esc(state(s))}` : ""), p: [p, `${checkDone()} of ${checkAll} done today`], sync: 1 }) : !co && htab === "week" ? KP.hero({ c: "#f2b93b", logo: LOGO(), t: who, s: `${esc(d)}<br>${plural(seats().length, "company", "companies")}`, p: [p, `${checkDone()} of ${checkAll} done today`], sync: 1 }) : "";
-  const dock = co ? KP.dock(["today", "outreach", "score", "close"].map(id => ({ a: `data-tab="${id}"`, on: tab === id, i: ICON[id], c: HEX[id], t: TABS.find(t => t[0] === id)[1], n: id === "outreach" ? n || "" : "" })).concat({ a: 'data-sheet="more"', on: ["plan", "social", "info"].includes(tab), i: "more", c: "#f2b93b", t: "More" })) : KP.dock(HOMES.map(h => ({ a: `data-home="${h[0]}"`, on: htab === h[0], i: h[2], c: h[3], t: h[1] })));
+  const dock = co ? KP.dock(["today", "outreach", "score", "close"].map(id => ({ a: `data-tab="${id}"`, on: tab === id, i: ICON[id], c: HEX[id], t: TABS.find(t => t[0] === id)[1], n: id === "outreach" ? n || "" : "" })).concat({ a: 'data-sheet="more"', on: ["plan", "social", "info"].includes(tab), i: "more", c: "#f2b93b", t: "More" })) : KP.dock(HOMES.map(h => ({ a: h[0] === "chat" ? 'data-chat=""' : `data-home="${h[0]}"`, on: htab === h[0], i: h[2], c: h[3], t: h[1] })));
+  if (!co && htab === "chat") return top + `<main class="view" id="kchat"></main>` + dock;
   return top + hero + (co ? (tab === "today" ? focusHTML() : "") : htab === "week" ? focusHTML() : "") + `<main class="view">${co ? VIEW[tab]() : homeView()}</main>` + (hero ? "" : `<div class="foot"><span id="sync"></span></div>`) + `<div class="foot">Dr. Dorsey sees your reports, numbers and finished work here. You don't have to text them.</div>` + dock;
 }
 const coList = () => [KP.item({ a: 'data-co=""', on: !co, i: "home", t: "My week", s: "All your companies together" })].concat(seats().map(s => KP.item({ a: `data-co="${s.e}"`, on: s.e === co, i: "flag", c: col(s.e), t: ent(s.e).n, s: s.l ? LV[s.l][0] + ". " + LV[s.l][1] : "Level to be set", n: lateIn(s.e) ? lateIn(s.e) + " past due" : "" }))).join("");
 const moreList = () => TABS.map(([id, l]) => KP.item({ a: `data-tab="${id}"`, on: tab === id, i: ICON[id], c: HEX[id], t: l, s: { today: "Assigned work and team", outreach: "Who to contact and your log", plan: "What your level does", score: "Your numbers today and this week", social: "What to share and where", close: "Close report, questions and handoff", info: "Folders, links and your agreement" }[id] })).join("") + "<h3>Go somewhere else</h3>" + KP.item({ a: 'data-sheet="co"', i: "grid", t: "Switch company", s: plural(seats().length, "company", "companies") }) + KP.item({ a: 'data-co=""', i: "home", t: "My week", s: "Back to everything" });
 const SHUT = { week: ["rhythm"], today: ["stand", "lvl", "role", "dept", "team"], plan: 1, score: 1, social: ["share", "rules"], info: 1 };
 const NAV = KP.nav({
-  get: () => ({ co, tab, htab }), local: () => LOOK, hash: () => co ? co + (tab !== "today" ? "--" + tab : "") : "my-" + htab,
-  set: s => { co = s.co && seat(s.co) ? s.co : ""; tab = VIEW[s.tab] ? s.tab : "today"; htab = HOMES.some(h => h[0] === s.htab) ? s.htab : "week"; lane = 0; open = ""; },
-  up: () => { if (co && tab !== "today") tab = "today"; else { co = ""; tab = "today"; htab = "week"; } open = ""; },
-  top: y => { const m = document.querySelector("main.view"), t = document.querySelector(".tabs"); return m && t ? Math.min(y, m.offsetTop - t.offsetHeight - 14) : 0; },
+  get: () => ({ co, tab, htab, room: !co && htab === "chat" ? room : "" }), local: () => LOOK, hash: () => co ? co + (tab !== "today" ? "--" + tab : "") : "my-" + htab,
+  set: s => { co = s.co && seat(s.co) ? s.co : ""; tab = VIEW[s.tab] ? s.tab : "today"; htab = HOMES.some(h => h[0] === s.htab) ? s.htab : "week"; room = s.room || ""; lane = 0; open = ""; },
+  up: () => { if (!co && htab === "chat" && room) { room = ""; return; } if (co && tab !== "today") tab = "today"; else { co = ""; tab = "today"; htab = "week"; } open = ""; },
+  top: y => { if (!co && htab === "chat") return y; const m = document.querySelector("main.view"), t = document.querySelector(".tabs"); return m && t ? Math.min(y, m.offsetTop - t.offsetHeight - 14) : 0; },
   draw: () => render()
 });
 const DRAFT = KP.drafts(["op-plan", "op-need", "cl-done", "cl-not", "cl-q", "cl-to", "cl-h", "lg-n", "lg-r", "lg-d", "lg-t"], id => (id.startsWith("lg") ? co + "|" + lane + "|" : "") + id);
 function render() {
   if (KP.on()) app.innerHTML = phoneHTML();
-  else app.innerHTML = bandHTML() + coBar() + focusHTML() + (co ? tabsHTML() + `<main class="view">${VIEW[tab]()}</main>` : `<main class="view">${homeView()}</main>`) + `<div class="foot">Dr. Dorsey sees your reports, numbers and finished work here. You don't have to text them.</div>`;
+  else app.innerHTML = !co && htab === "chat" ? bandHTML() + coBar() + `<main class="view" id="kchat"></main>` : bandHTML() + coBar() + focusHTML() + (co ? tabsHTML() + `<main class="view">${VIEW[tab]()}</main>` : `<main class="view">${homeView()}</main>`) + `<div class="foot">Dr. Dorsey sees your reports, numbers and finished work here. You don't have to text them.</div>`;
   say(); DRAFT.put(); const v = co ? tab : htab, f = SHUT[v]; if (f) KP.fold(document.querySelector("main.view"), (co || "home") + "|" + v, (id, t, i) => f === 1 ? i === 0 : !f.includes(id));
   document.title = who + " · " + (co ? ent(co).n : "The Kollective");
+  if (CH) { const k = $("kchat"); if (k) CH.put(k, room); else CH.out(); } else if ($("kchat")) $("kchat").innerHTML = `<div class="empty">${LOOK ? esc(who) + "'s chats are private. Use Chat on your own dashboard." : "Opening chat…"}</div>`;
   const cb = document.querySelector(".cob.on"); if (cb && cb.parentNode.scrollWidth > cb.parentNode.clientWidth) cb.parentNode.scrollLeft = cb.offsetLeft - 12;
   const h = "#" + (co ? co + (tab !== "today" ? "--" + tab : "") : "my-" + htab); if (location.hash !== h) history.replaceState(history.state, "", h);
 }
 function redraw() { const y = window.scrollY, a = document.activeElement, id = a && a.id && app.contains(a) ? a.id : "", sel = id && a.selectionStart != null ? [a.selectionStart, a.selectionEnd] : null; render(); window.scrollTo(0, y); const e = id && $(id); if (e) { e.focus({ preventScroll: true }); if (sel) try { e.setSelectionRange(sel[0], sel[1]); } catch (_) {} } }
 function fromHash() {
   const [c, t] = location.hash.slice(1).split("--");
-  who = P.who; co = c && seat(c) ? c : ""; tab = VIEW[t] ? t : "today"; htab = HOMES.some(h => "my-" + h[0] === c) ? c.slice(3) : "week"; lane = 0; open = ""; load(); live(); render(); NAV.start();
+  who = P.who; co = c && seat(c) ? c : ""; tab = VIEW[t] ? t : "today"; htab = HOMES.some(h => "my-" + h[0] === c) ? c.slice(3) : "week"; room = !co && htab === "chat" && history.state && history.state.s && history.state.s.room || ""; lane = 0; open = ""; load(); live(); render(); NAV.start();
 }
 const val = id => ($(id) ? $(id).value.trim() : "");
 document.addEventListener("click", async ev => {
@@ -569,6 +573,7 @@ document.addEventListener("click", async ev => {
   const g = (a, f) => { const b = ev.target.closest("[data-" + a + "]"); if (!b) return false; f(b); return true; };
   if (g("kpback", () => NAV.back())) return;
   if (g("sheet", b => { if (b.dataset.sheet === "co") NAV.sheet("Switch company", coList()); else NAV.sheet(ent(co).n, moreList()); })) return;
+  if (g("chat", b => NAV.go(() => { co = ""; tab = "today"; htab = "chat"; room = b.dataset.chat ? "key:" + b.dataset.chat : ""; open = ""; }))) return;
   if (g("home", b => NAV.go(() => { co = ""; tab = "today"; htab = b.dataset.home; open = ""; }))) return;
   if (g("co", b => NAV.go(() => { const k = b.dataset.co; if (k !== co) { lane = 0; open = ""; } co = k; if (!co) { tab = "today"; htab = "week"; } }))) return;
   if (g("tab", b => NAV.go(() => { tab = b.dataset.tab; open = ""; }))) return;
@@ -609,12 +614,13 @@ const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 (async () => {
   const link = decodeURIComponent(location.pathname.split("/my/")[1] || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
   if (!/^[a-z0-9-]+-[a-z0-9]{12,24}$/.test(link)) return note("This link isn't complete", "Open the full link Dr. Dorsey sent you.");
-  let d, sign = null;
+  let d, sign = null, PASS = null;
   try {
     const raw = await crypto.subtle.importKey("raw", new TextEncoder().encode(link), "PBKDF2", false, ["deriveBits"]);
     const b = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode("kollective-team-pages-v1"), iterations: 300000 }, raw, 384));
     const id = [...b.slice(0, 16)].map(x => x.toString(16).padStart(2, "0")).join("");
     const hex = u => [...new Uint8Array(u)].map(x => x.toString(16).padStart(2, "0")).join(""), pass = { id, token: hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kollective-sign-v1:" + hex(b.slice(16))))) };
+    PASS = pass;
     SIGN.ask = more => fetch("/api/my/sign", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({}, more, pass)), signal: AbortSignal.timeout(30000), keepalive: !!more.quick }).then(async x => { const j = await x.json().catch(() => ({})); if (!x.ok) throw Object.assign(new Error(j.error || "It didn't go through. Try again."), { told: !!j.error, status: x.status, body: j }); return j; }, () => { throw new Error("Check your connection and try again."); });
     const r = await fetch("/my/d/" + id + ".json", { cache: "no-cache" });
     if (r.status === 404) return note("This link doesn't work", "Check that you have the whole link, or ask Dr. Dorsey for a new one.");
@@ -622,13 +628,14 @@ const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
     const j = await r.json(), key = await crypto.subtle.importKey("raw", b.slice(16), "AES-GCM", false, ["decrypt"]);
     d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(j.iv) }, key, bytes(j.data))));
   } catch (_) { return note("The page didn't open", "Check your connection and reload."); }
-  if (d.owner) { try { for (const f of ["sign", "signups", "board", "hq"]) await LOAD("/my/" + f + ".js?v=3"); } catch (_) { return note("The page didn't open", "Check your connection and reload."); } return window.KHQ(app, d, SIGN.ask); }
+  if (d.owner) { try { for (const f of ["sign", "signups", "board", "hq"]) await LOAD("/my/" + f + ".js?v=4"); } catch (_) { return note("The page didn't open", "Check your connection and reload."); } return window.KHQ(app, d, SIGN.ask, window.KChat.api(PASS)); }
   const start = () => {
     P = d.plan; P.box = d.box; C = d.custom; who = P.who; LIVE.seen = Date.now();
     if (LOOK) return fromHash();
+    CH = window.KChat({ api: window.KChat.api(PASS), phone: () => KP.on(), color: k => k && ent(k) ? col(k) : "", toast, go: r => NAV.go(() => { co = ""; tab = "today"; htab = "chat"; room = r; }), badge: () => { const t = document.querySelector(".kp-t b"); if (t && !co && htab === "chat" && room) t.textContent = CH.name(room) || "Chat"; } });
     if (SIGN.me) { let mineD = {}, un = null; try { mineD = JSON.parse(localStorage.getItem(KEY()) || "{}") || {}; un = localStorage.getItem(KEY() + ".unsent"); } catch (_) {} const sv = SIGN.me.state || { rev: 0, d: {} }; LIVE.rev = sv.rev; LIVE.at = sv.at || ""; const keep = un || (!sv.rev && full(mineD)) || (sv.rev && !full(sv.d) && full(mineD)), all = keep ? mix(sv.d, mineD) : sv.d; try { localStorage.setItem(KEY(), JSON.stringify(all)); } catch (_) {} if (keep) { LIVE.n = 1; LIVE.t = setTimeout(push, 800); } }
     else { LIVE.err = "offline"; try { if (localStorage.getItem(KEY() + ".unsent")) LIVE.n = 1; } catch (_) {} LIVE.t = setTimeout(push, 20000); }
-    fromHash();
+    fromHash(); CH.start();
   };
   // The sign-up step shows only when Dr. Dorsey has turned it on for this person.
   const MARK = "kollective.sign.v1." + slug(d.plan.who), had = () => { try { return localStorage.getItem(MARK); } catch (_) { return ""; } }, mark = v => { try { localStorage.setItem(MARK, v); } catch (_) {} };
