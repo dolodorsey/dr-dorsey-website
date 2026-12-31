@@ -292,7 +292,7 @@ details.more>summary::before{content:"▸ ";color:var(--mute)}details.more[open]
 <body>
 <div class="wrap" id="app"><div class="empty">Opening your dashboard…</div></div>
 <script src="/my/phone.js?v=2"></script>
-<script src="/my/chat.js?v=1"></script>
+<script src="/my/chat.js?v=2"></script>
 <script>
 (function () {
 "use strict";
@@ -628,7 +628,7 @@ const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
     const j = await r.json(), key = await crypto.subtle.importKey("raw", b.slice(16), "AES-GCM", false, ["decrypt"]);
     d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(j.iv) }, key, bytes(j.data))));
   } catch (_) { return note("The page didn't open", "Check your connection and reload."); }
-  if (d.owner) { try { for (const f of ["sign", "signups", "board", "hq"]) await LOAD("/my/" + f + ".js?v=4"); } catch (_) { return note("The page didn't open", "Check your connection and reload."); } return window.KHQ(app, d, SIGN.ask, window.KChat.api(PASS)); }
+  if (d.owner) { try { for (const f of ["sign", "signups", "board", "hq"]) await LOAD("/my/" + f + ".js?v=5"); } catch (_) { return note("The page didn't open", "Check your connection and reload."); } return window.KHQ(app, d, SIGN.ask, window.KChat.api(PASS)); }
   const start = () => {
     P = d.plan; P.box = d.box; C = d.custom; who = P.who; LIVE.seen = Date.now();
     if (LOOK) return fromHash();

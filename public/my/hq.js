@@ -135,7 +135,7 @@ window.KHQ = async function (app, d, ask, chat) {
   const name = id => d.people.find(p => p.id === id).who;
   const snap = (c, id, el) => { const b = BOX[c.k].b, s = KB.find(b, id), a = (L().ok[c.id] || {})[id] || {}, f = n => { const e = el && el.querySelector(`[data-kbt="${n}"]`); return e ? e.value.trim() : undefined; }, or = (x, y) => x === undefined ? y : x; return { op: "ok", e: c.id, id, d: s.d, t: s.t, a: s.a, f: s.f, kind: s.kind, n: or(f("n"), a.n || s.n), cap: or(f("cap"), a.cap || s.cap), ask: a.ask || s.ask, url: s.url, art: or(f("art"), a.art || "") }; };
   const tap = ev => {
-    if (host.contains(ev.target) || ev.target.closest(".kc")) return; const b = ev.target.closest("button"); if (!b) return; const x = b.dataset;
+    if (host.contains(ev.target) || ev.target.closest(".kchat")) return; const b = ev.target.closest("button"); if (!b) return; const x = b.dataset;
     if (x.copy) { navigator.clipboard.writeText(x.copy).then(() => toast("Copied"), () => toast("Copying isn't allowed in this browser.")); return; }
     if ("fresh" in x) { S.load().then(() => { redraw(); toast("Up to date"); }, e => toast(e.message)); return; }
     if ("kpback" in x) return NAV.back();
